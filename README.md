@@ -52,7 +52,8 @@ oliumbi 8004. The full local stack including web containers is
 pnpm check        # Biome style/lint
 pnpm generate     # i18n messages + generated platform client types
 pnpm typecheck    # generate, workspace type checks, test type checks
-pnpm test         # node:test web/contract tests
+pnpm test         # node:test suite (tests/packages, tests/sites, tests/studio)
+pnpm test:coverage # same suite with built-in coverage summary
 pnpm build        # all five sites
 pnpm --filter studio build
 ```

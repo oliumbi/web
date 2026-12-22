@@ -26,9 +26,13 @@ Platform: 8080; Mailpit UI: 8025.
 pnpm check
 pnpm typecheck
 pnpm test
+pnpm test:coverage   # optional coverage summary over loaded modules
 pnpm build
 ```
 
+Tests are grouped by ownership under `tests/packages` (shared packages and
+contracts), `tests/sites` (public site models/forms and cross-site guards) and
+`tests/studio` (Studio models, session, authorization and wiring guards).
 `pnpm generate` owns i18n generated output and the generated platform client
 types. Route trees are committed and regenerate via `pnpm dev`/`pnpm build`
 after route changes.

@@ -21,10 +21,13 @@ Assumptions made while extracting `web` locally from `apps/web`:
   only; platform validation and outcomes are authoritative.
 - Web tests cover pure web behavior, wiring, contract/client mapping and
   degraded/static routes; domain integration/concurrency tests live in
-  platform. A full browser E2E harness against live platform is a remaining gap.
-  Manual local smoke verification covered public pages, Studio login/session
-  cookie flow, platform-down degraded pages, static legal pages and asset/login
-  `503` responses.
+  platform. The suite is grouped by ownership under `tests/packages`,
+  `tests/sites` and `tests/studio`; the current baseline is 143 tests with
+  built-in Node coverage around 82% line / 83% branch over loaded modules
+  (`pnpm test:coverage`). A full browser E2E harness against live platform is
+  a remaining gap. Manual local smoke verification covered public pages, Studio
+  login/session cookie flow, platform-down degraded pages, static legal pages
+  and asset/login `503` responses.
 - Platform OpenAPI schema-name collisions (public vs admin product/variant/
   inquiry/promotion/donation responses) were fixed with explicit schema names
   and the web generated types/schema references were regenerated.
