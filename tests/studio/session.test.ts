@@ -4,6 +4,7 @@ import { AppError } from "../../packages/contracts/src/errors";
 import {
 	isInvalidSession,
 	readSessionToken,
+	secureCookiesEnabled,
 	sessionCookieHeader,
 	sessionCookieName,
 } from "../../sites/studio/src/server/session";
@@ -58,6 +59,12 @@ test("a malformed percent sequence is not a session", () => {
 	assert.equal(readSessionToken("studio_session=%E0%A4%A", false), null);
 });
 
+test("studio cookies are secure unless development explicitly opts out", () => {
+	assert.equal(secureCookiesEnabled(undefined), true);
+	assert.equal(secureCookiesEnabled("true"), true);
+	assert.equal(secureCookiesEnabled("false"), false);
+});
+
 test("only 401 and 404 invalidate the session", () => {
 	assert.equal(isInvalidSession(new AppError("unauthorized", "gone")), true);
 	assert.equal(isInvalidSession(new AppError("not-found", "gone")), true);
@@ -66,4 +73,10 @@ test("only 401 and 404 invalidate the session", () => {
 	assert.equal(isInvalidSession(new AppError("conflict", "stale")), false);
 	assert.equal(isInvalidSession(new Error("boom")), false);
 	assert.equal(isInvalidSession(undefined), false);
+	assert.equal(
+		isInvalidSession(
+			Object.assign(new Error("gone"), { code: "unauthorized" }),
+		),
+		true,
+	);
 });

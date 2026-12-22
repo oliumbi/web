@@ -33,9 +33,14 @@
 - Legal/privacy/terms/imprint routes are static in web. Jublawoma's imprint
   treats platform leadership data as optional.
 - When platform is unreachable or times out, server functions throw
-  `AppError("unavailable")`; route error components detect that code and show
-  the degraded message plus retry instead of the generic failure.
+  `AppError("unavailable")`; route error components detect that code structurally
+  (`isAppError`) and show the degraded message plus retry instead of the generic
+  failure. The same structural check keeps detail loaders returning the site 404
+  flow after TanStack/Seroval serialization on client navigation.
 - Asset/document proxies return `503` when platform cannot be reached.
+- Every site configures explicit TanStack CSRF middleware; Studio's plain login
+  POST route additionally enforces same-origin requests. Session cookies default
+  to Secure/`__Host-` and require an explicit development opt-out.
 
 ## Contract evolution
 
@@ -43,4 +48,7 @@
   and types are generated with `openapi-typescript`; `openapi-fetch` supplies
   typed path/method calls.
 - Additive platform changes require regenerating and committing the schema.
-  Breaking changes need a new platform API version and coordinated web update.
+  Platform CI verifies the checked-in spec matches generated `/v3/api-docs`; web
+  CI verifies generated `schema.d.ts` freshness. Breaking changes need a new
+  platform API version and coordinated web update (automated breaking-change
+  comparison remains open work).

@@ -27,6 +27,7 @@
   "devDependencies": {
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
+    "seroval": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:"
   }

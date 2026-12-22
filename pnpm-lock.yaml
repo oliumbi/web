@@ -215,6 +215,9 @@ catalogs:
     react-dom:
       specifier: ^19.3.1
       version: 19.3.1
+    seroval:
+      specifier: ^1.8.1
+      version: 1.8.1
     tailwindcss:
       specifier: ^4.3.5
       version: 4.3.5
@@ -241,6 +244,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
+      seroval:
+        specifier: 'catalog:'
+        version: 1.8.1
       tsx:
         specifier: 'catalog:'
         version: 4.23.15

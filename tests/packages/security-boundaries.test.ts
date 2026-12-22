@@ -34,6 +34,55 @@ test("safeLinkHref rejects control characters and backslashes inside links", () 
 	assert.equal(safeLinkHref("ftp://example.com/file"), undefined);
 });
 
+import { isSameOriginRequest } from "../../packages/contracts/src/origin";
+
+test("same-origin request detection rejects cross-site and unverifiable POSTs", () => {
+	const url = "https://studio.example.test/api/session/login";
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, { headers: { "Sec-Fetch-Site": "same-origin" } }),
+		),
+		true,
+	);
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, { headers: { "Sec-Fetch-Site": "cross-site" } }),
+		),
+		false,
+	);
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, {
+				headers: { Origin: "https://studio.example.test" },
+			}),
+		),
+		true,
+	);
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, { headers: { Origin: "https://evil.example.test" } }),
+		),
+		false,
+	);
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, {
+				headers: { Referer: "https://studio.example.test/login" },
+			}),
+		),
+		true,
+	);
+	assert.equal(
+		isSameOriginRequest(
+			new Request(url, {
+				headers: { Referer: "https://evil.example.test/login" },
+			}),
+		),
+		false,
+	);
+	assert.equal(isSameOriginRequest(new Request(url)), false);
+});
+
 test("passwordSchema counts UTF-8 bytes, not characters", () => {
 	const bytes = (value: string) => new TextEncoder().encode(value).length;
 	// 38 characters, but the multi-byte Ä's take the payload to the byte limit.

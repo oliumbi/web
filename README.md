@@ -12,9 +12,16 @@ handling.
   platform directly for web pages.
 - Web never receives database credentials, contains Drizzle schemas, or stores
   sessions. The platform-issued opaque session token is forwarded from the
-  TanStack cookie (`__Host-studio_session` in production).
+  TanStack cookie (`__Host-studio_session` by default; local HTTP opts out with
+  `STUDIO_SECURE_COOKIES=false`).
 - Platform error messages are English developer-facing; web translates stable
-  error codes with a mandatory generic fallback.
+  error codes with a mandatory generic fallback. Error identity is structural
+  (`Error` + known `code`) so it survives TanStack Start/Seroval RPC
+  serialization, not class `instanceof` checks.
+- Server functions use explicit TanStack CSRF middleware (`src/start.ts`);
+  Studio's plain login POST route also enforces same-origin checks.
+- Studio session cookies default to Secure + `__Host-`; local HTTP development
+  opts out explicitly with `STUDIO_SECURE_COOKIES=false`.
 - Static/legal pages stay available when platform is down. Dynamic pages render
   a clearly disclosed degraded state instead of hanging or blanking.
 - Generated platform client files are never hand-edited.
@@ -27,7 +34,7 @@ handling.
 ## Local development
 
 Run platform infrastructure from `../infrastructure` (PostgreSQL, Mailpit,
-platform, migrations):
+one-shot migration, platform):
 
 ```sh
 cp ../infrastructure/.env.local.example ../infrastructure/.env.local
@@ -39,8 +46,10 @@ Then from this repo:
 ```sh
 pnpm install
 pnpm generate
-PLATFORM_URL=http://localhost:8080 pnpm dev:studio
+PLATFORM_URL=http://localhost:8080 STUDIO_SECURE_COOKIES=false pnpm dev:studio
 ```
+
+(`STUDIO_SECURE_COOKIES=false` is only for local HTTP; production/default is secure `__Host-` cookies.)
 
 Site ports: studio 8000, jublawoma 8001, unclet 8002, zelglihof 8003,
 oliumbi 8004. The full local stack including web containers is
@@ -62,8 +71,7 @@ pnpm --filter studio build
 
 - `PLATFORM_URL` — platform base URL (default `http://localhost:8080`)
 - `PLATFORM_TIMEOUT_MS` — server-side platform timeout (default `5000`)
-- `STUDIO_SECURE_COOKIES` — `true` in production to use the `__Host-` cookie and
-  `Secure` flag; `false` for local HTTP development
+- `STUDIO_SECURE_COOKIES` — defaults to secure (`__Host-` cookie + `Secure` flag); set `false` only for local HTTP development
 - `ZELGLIHOF_PUBLIC_URL` is only needed by platform email templates, not web
 
 No database credentials are read by web.

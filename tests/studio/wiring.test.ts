@@ -67,6 +67,28 @@ test("the Studio asset route checks the actor", () => {
 	assert.match(route, /requireActor\(/);
 });
 
+test("every site configures explicit CSRF request middleware", () => {
+	for (const site of [
+		"studio",
+		"jublawoma",
+		"unclet",
+		"zelglihof",
+		"oliumbi",
+	]) {
+		const start = fs.readFileSync(
+			path.join(studioRoot, "..", "..", site, "src", "start.ts"),
+			"utf8",
+		);
+		assert.match(start, /createCsrfMiddleware\(/);
+		assert.match(start, /requestMiddleware:\s*\[csrfMiddleware\]/);
+	}
+	const loginRoute = fs.readFileSync(
+		path.join(studioRoot, "routes", "api.session.login.ts"),
+		"utf8",
+	);
+	assert.match(loginRoute, /isSameOriginRequest\(request\)/);
+});
+
 function relative(file: string) {
 	return path.relative(studioRoot, file);
 }

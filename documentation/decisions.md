@@ -22,3 +22,14 @@ Accepted directions from the split ADRs and repo-local decisions.
   shapes so UI behavior and copy stay stable during the split.
 - `PLATFORM_TIMEOUT_MS` defaults to 5 seconds so platform outages fail fast on
   SSR.
+- `AppError` identity is structural across the TanStack server-function boundary:
+  `isAppError` accepts any `Error` with a known code because Seroval reconstructs
+  errors without the class prototype. Wire identity is `code`, not JS class.
+- CSRF is explicit in every site's `src/start.ts` via `createCsrfMiddleware`;
+  Studio's plain login route uses the shared same-origin request helper.
+- Session cookies are secure by default (`STUDIO_SECURE_COOKIES` defaults true);
+  local HTTP development opts out explicitly.
+- Database-driver error helpers were removed from web contracts; web owns no DB
+  concepts. Zod content/form validation remains UX-only; platform is
+  authoritative.
+- Web CI pins GitHub Actions by commit SHA, matching platform/infrastructure.

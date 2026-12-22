@@ -1,4 +1,4 @@
-import { toAppError } from "@oliumbi/contracts";
+import { isSameOriginRequest, toAppError } from "@oliumbi/contracts";
 import { createFileRoute } from "@tanstack/react-router";
 import { getResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
@@ -15,6 +15,9 @@ export const Route = createFileRoute("/api/session/login")({
 	server: {
 		handlers: {
 			POST: async ({ request }) => {
+				if (!isSameOriginRequest(request)) {
+					return Response.json({ error: "forbidden" }, { status: 403 });
+				}
 				let payload: unknown;
 				try {
 					payload = await request.json();

@@ -1,8 +1,8 @@
 import { platform } from "@oliumbi/platform-client/server";
 import { getRequestHeader } from "@tanstack/react-start/server";
-import { readSessionToken } from "./session";
+import { readSessionToken, secureCookiesEnabled } from "./session";
 
-const secure = process.env.STUDIO_SECURE_COOKIES === "true";
+const secure = secureCookiesEnabled();
 
 export function requestSessionToken(): string | null {
 	return readSessionToken(getRequestHeader("cookie") ?? null, secure);

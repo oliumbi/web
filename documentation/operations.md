@@ -7,18 +7,23 @@ cp ../infrastructure/.env.local.example ../infrastructure/.env.local
 docker compose -f ../infrastructure/compose.local.yaml --env-file ../infrastructure/.env.local up -d postgres mailpit platform
 pnpm install
 pnpm generate
-PLATFORM_URL=http://localhost:8080 pnpm dev:studio
+PLATFORM_URL=http://localhost:8080 STUDIO_SECURE_COOKIES=false pnpm dev:studio
 ```
 
 Ports: Studio 8000, Jublawoma 8001, Uncle-T 8002, Zelglihof 8003, Oliumbi 8004.
-Platform: 8080; Mailpit UI: 8025.
+Platform: 8080; Mailpit UI: 8025. `STUDIO_SECURE_COOKIES=false` is the explicit
+local-HTTP opt-out; the default is Secure/`__Host-` cookies.
 
 ## Configuration
 
 - `PLATFORM_URL` — platform base URL.
 - `PLATFORM_TIMEOUT_MS` — server-side request timeout (default 5000).
-- `STUDIO_SECURE_COOKIES` — `true` in production; `false` locally on HTTP.
+- `STUDIO_SECURE_COOKIES` — defaults to secure; set `false` only locally on HTTP.
 - No database credentials are passed to web containers.
+- Server functions use explicit TanStack CSRF middleware (`src/start.ts`); the
+  Studio login POST route additionally enforces same-origin requests.
+- Error identity is structural (`Error` + known `code`) so degraded/not-found
+  branches survive TanStack/Seroval server-function serialization.
 
 ## Verification
 
@@ -39,10 +44,10 @@ after route changes.
 
 ## Contract updates
 
-1. Update platform endpoints and regenerate `platform/openapi/openapi-v1.json`.
+1. Update platform endpoints and regenerate `platform/openapi/openapi-v1.json` (platform CI fails if the generated spec differs from the checked-in file).
 2. Copy it to `packages/platform-client/openapi-v1.json`.
 3. Run `pnpm --filter @oliumbi/platform-client generate`.
-4. Update server functions/mappings and tests; commit the schema change.
+4. Update server functions/mappings and tests; commit the schema change. Web CI checks `schema.d.ts` freshness.
 
 ## Deployment contract
 

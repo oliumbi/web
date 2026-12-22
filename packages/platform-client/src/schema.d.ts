@@ -2157,9 +2157,9 @@ export interface components {
         NotificationPreferenceRequest: {
             /** Format: uuid */
             accountId?: string;
-            event?: string;
-            inApp?: boolean;
-            email?: boolean;
+            event: string;
+            inApp: boolean;
+            email: boolean;
         };
         UnsubscribeResponse: {
             outcome?: string;

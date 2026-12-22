@@ -38,6 +38,7 @@
 ## Current gaps
 
 - Browser E2E suite against a live platform is not yet automated in this repo;
-  local smoke verification and contract/wiring tests cover the split.
+  local smoke verification and contract/wiring tests cover the split. See
+  [documentation/work/open-work.md](documentation/work/open-work.md).
 - Infrastructure production extraction (Ansible/Caddy/monitoring) remains in
   `apps`; local compose lives in `../infrastructure`.

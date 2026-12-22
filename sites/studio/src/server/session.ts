@@ -1,4 +1,4 @@
-import { AppError } from "@oliumbi/contracts";
+import { isAppError } from "@oliumbi/contracts";
 
 /*
  * The session boundary in one place: the cookie contract and the one error
@@ -10,6 +10,15 @@ export const COOKIE_NAME = "studio_session";
 // The __Host- prefix forces Secure, Path=/ and no Domain, so a sibling origin
 // cannot overwrite the cookie.
 export const SECURE_COOKIE_NAME = "__Host-studio_session";
+
+// Secure by default: production must opt out explicitly for local HTTP
+// development instead of silently losing the __Host- prefix when an env var is
+// omitted.
+export function secureCookiesEnabled(
+	value = process.env.STUDIO_SECURE_COOKIES,
+) {
+	return value !== "false";
+}
 
 export function sessionCookieName(secure: boolean) {
 	return secure ? SECURE_COOKIE_NAME : COOKIE_NAME;
@@ -58,7 +67,7 @@ export function readSessionToken(
 // does not sign users out.
 export function isInvalidSession(error: unknown): boolean {
 	return (
-		error instanceof AppError &&
+		isAppError(error) &&
 		(error.code === "unauthorized" || error.code === "not-found")
 	);
 }

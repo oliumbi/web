@@ -9,10 +9,11 @@ import { mayManage } from "./roles";
 import {
 	isInvalidSession,
 	readSessionToken,
+	secureCookiesEnabled,
 	sessionCookieHeader,
 } from "./session";
 
-const secure = process.env.STUDIO_SECURE_COOKIES === "true";
+const secure = secureCookiesEnabled();
 
 function requestToken() {
 	return readSessionToken(getRequestHeader("cookie") ?? null, secure);

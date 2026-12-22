@@ -1,15 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { deserialize, serialize } from "seroval";
 import {
 	AppError,
-	constraintViolation,
 	deriveErrorCode,
 	errorCode,
-	guardRepository,
 	isAppError,
 	mapErrors,
-	recordNotCreatedError,
-	recordNotCreatedMessage,
 	toAppError,
 } from "../../packages/contracts/src";
 
@@ -74,19 +71,36 @@ test("field errors still win as validation unless the status is more specific", 
 	assert.equal(deriveErrorCode(501), "internal");
 });
 
-test("PostgreSQL constraint violations are read through wrapper causes", () => {
-	assert.equal(constraintViolation({ code: "23505" }), "conflict");
-	assert.equal(constraintViolation({ code: "23503" }), "not-found");
+test("AppError survives a Seroval RPC round-trip as a structural error", () => {
+	const original = new AppError("unavailable", "Platform is unavailable", {
+		errorId: "req-1",
+		detail: "internal.unexpected",
+		fields: [{ field: "email", message: "validation.email" }],
+	});
+	const decoded: unknown = deserialize(serialize(original));
+
+	assert.equal(decoded instanceof AppError, false);
+	assert.equal(isAppError(decoded), true);
+	assert.equal(errorCode(decoded), "unavailable");
+	assert.equal((decoded as AppError).message, "Platform is unavailable");
+	assert.equal((decoded as AppError).errorId, "req-1");
+	assert.equal((decoded as AppError).detail, "internal.unexpected");
+	assert.deepEqual((decoded as AppError).fields, [
+		{ field: "email", message: "validation.email" },
+	]);
+});
+
+test("structural error detection rejects plain errors and unknown codes", () => {
+	assert.equal(isAppError(new Error("boom")), false);
 	assert.equal(
-		constraintViolation({ cause: { cause: { code: "23505" } } }),
-		"conflict",
+		isAppError(Object.assign(new Error("boom"), { code: "not-a-code" })),
+		false,
 	);
-	assert.equal(constraintViolation({ cause: { code: "other" } }), null);
-	assert.equal(constraintViolation(null), null);
-	assert.equal(constraintViolation("driver failure"), null);
-	let deep: unknown = { code: "23505" };
-	for (let depth = 0; depth < 9; depth += 1) deep = { cause: deep };
-	assert.equal(constraintViolation(deep), null);
+	assert.equal(isAppError({ code: "unavailable" }), false);
+	assert.equal(
+		errorCode(Object.assign(new Error("gone"), { code: "not-found" })),
+		"not-found",
+	);
 });
 
 test("validation failures with malformed issues ignore unusable entries", () => {
@@ -105,14 +119,6 @@ test("validation failures with malformed issues ignore unusable entries", () => 
 	]);
 });
 
-test("constraint failures become typed conflicts and missing records", () => {
-	const conflict = toAppError({ cause: { code: "23505" } });
-	assert.equal(conflict.code, "conflict");
-	assert.equal(toAppError({ code: "23503" }).code, "not-found");
-	const existing = new AppError("forbidden", "no access");
-	assert.equal(toAppError(existing), existing);
-});
-
 test("mapErrors wraps thrown values and leaves typed errors untouched", async () => {
 	assert.equal(await mapErrors(() => 42), 42);
 	const typed = new AppError("conflict", "stale");
@@ -123,39 +129,17 @@ test("mapErrors wraps thrown values and leaves typed errors untouched", async ()
 			}),
 		(error: unknown) => error === typed,
 	);
+	const decoded = deserialize(
+		serialize(new AppError("unavailable", "Platform is unavailable")),
+	) as unknown;
 	await assert.rejects(
 		() =>
 			mapErrors(() => {
-				throw { code: "23503" };
+				throw decoded;
 			}),
-		(error: unknown) => error instanceof AppError && error.code === "not-found",
-	);
-	assert.equal(recordNotCreatedError().message, recordNotCreatedMessage);
-});
-
-test("guardRepository wraps driver failures while preserving properties and this", async () => {
-	const repository = {
-		prefix: "record",
-		find(id: string) {
-			return `${this.prefix}:${id}`;
-		},
-		fail() {
-			throw { code: "23505" };
-		},
-		typed() {
-			throw new AppError("unauthorized", "sign in");
-		},
-	};
-	const guarded = guardRepository(repository);
-	assert.equal(guarded.prefix, "record");
-	assert.equal(await guarded.find("1"), "record:1");
-	await assert.rejects(
-		async () => guarded.fail(),
-		(error: unknown) => error instanceof AppError && error.code === "conflict",
-	);
-	await assert.rejects(
-		async () => guarded.typed(),
 		(error: unknown) =>
-			error instanceof AppError && error.code === "unauthorized",
+			error === decoded &&
+			errorCode(error) === "unavailable" &&
+			isAppError(error),
 	);
 });

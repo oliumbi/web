@@ -14,9 +14,9 @@ import type {
 } from "../model/collection";
 
 // Platform stale-write conflicts are AppError("conflict"). TanStack's
-// server-function boundary serializes errors from their message alone, so the
-// platform's stable conflict messages are the fallback that keeps the reload
-// prompt working when the code property is stripped.
+// server-function boundary serializes errors through Seroval, which copies the
+// code property but not the AppError prototype; isAppError is structural and
+// the stable conflict messages remain a defensive fallback.
 const UPDATE_CONFLICT_MESSAGES = new Set([
 	"Record changed since it was loaded",
 	"Campaign was modified",

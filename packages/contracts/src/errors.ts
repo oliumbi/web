@@ -45,8 +45,28 @@ export class AppError extends Error {
 	}
 }
 
+const ERROR_CODES = new Set<ErrorCode>([
+	"unauthorized",
+	"forbidden",
+	"not-found",
+	"conflict",
+	"validation",
+	"unavailable",
+	"internal",
+]);
+
+function isErrorCode(value: unknown): value is ErrorCode {
+	return typeof value === "string" && ERROR_CODES.has(value as ErrorCode);
+}
+
 export function isAppError(error: unknown): error is AppError {
-	return error instanceof AppError;
+	// TanStack Start sends server-function errors through Seroval, which
+	// reconstructs an Error with copied own properties rather than preserving
+	// the AppError prototype. Class identity is therefore process-local; the
+	// wire contract is the Error plus its stable code property.
+	return (
+		error instanceof Error && isErrorCode((error as { code?: unknown }).code)
+	);
 }
 
 // The code of a failure as a caller sees it after any boundary: typed errors
@@ -73,25 +93,6 @@ export function deriveErrorCode(
 	return "internal";
 }
 
-// The two PostgreSQL constraint classes with caller-visible meaning, read from
-// the SQLSTATE on the driver error or on a wrapper's `cause` chain (drizzle
-// wraps PostgresError in its own query error). Unique violation is a conflict;
-// foreign-key violation means a referenced record is missing. Structurally
-// detected on purpose: no driver type is needed to classify one.
-export function constraintViolation(
-	error: unknown,
-): "conflict" | "not-found" | null {
-	let failure: unknown = error;
-	for (let depth = 0; depth < 8; depth += 1) {
-		if (typeof failure !== "object" || failure === null) return null;
-		const code = (failure as { code?: unknown }).code;
-		if (code === "23505") return "conflict";
-		if (code === "23503") return "not-found";
-		failure = (failure as { cause?: unknown }).cause;
-	}
-	return null;
-}
-
 // A ZodError-shaped validation failure, read structurally: `issues` entries
 // carry only the field path and the message out of the failure.
 function zodFieldErrors(error: unknown): FieldError[] | null {
@@ -112,28 +113,15 @@ function zodFieldErrors(error: unknown): FieldError[] | null {
 }
 
 // Canonical mapping for anything thrown across a boundary. Typed errors pass
-// through untouched; schema failures become validation, constraint violations
-// become conflict/not-found, and everything else becomes a classified internal
-// failure with the original kept as `cause` for logs, never as the message.
+// through untouched; schema failures become validation, and everything else
+// becomes a classified internal failure with the original kept as `cause` for
+// logs, never as the message.
 export function toAppError(error: unknown): AppError {
-	if (error instanceof AppError) return error;
+	if (isAppError(error)) return error;
 	const fields = zodFieldErrors(error);
 	if (fields)
 		return new AppError("validation", "Request failed validation", {
 			fields,
-			cause: error,
-		});
-	const violation = constraintViolation(error);
-	if (violation === "conflict")
-		return new AppError(
-			"conflict",
-			"Record conflicts with an existing record",
-			{
-				cause: error,
-			},
-		);
-	if (violation === "not-found")
-		return new AppError("not-found", "A related record is missing", {
 			cause: error,
 		});
 	return new AppError("internal", "Unexpected error", { cause: error });
@@ -147,31 +135,4 @@ export async function mapErrors<T>(run: () => T | Promise<T>): Promise<T> {
 	} catch (error) {
 		throw toAppError(error);
 	}
-}
-
-// The create verdict of a repository: an INSERT ... RETURNING that produced no
-// row is a broken invariant, not a caller mistake and not a state the caller
-// can act on, so it maps to the model as internal.
-export const recordNotCreatedMessage = "Record was not created";
-
-export function recordNotCreatedError(): AppError {
-	return new AppError("internal", recordNotCreatedMessage);
-}
-
-// Wraps every method of a repository so raw driver errors never cross the
-// repository boundary: 23505 becomes a conflict, 23503 a missing-class
-// outcome, anything else a classified internal failure. Typed errors raised
-// inside the methods (missing / forbidden / conflict / not-created verdicts)
-// pass through unchanged, instance and message alike.
-export function guardRepository<T extends object>(repository: T): T {
-	const guarded: Record<string, unknown> = {};
-	for (const [name, value] of Object.entries(repository))
-		guarded[name] =
-			typeof value === "function"
-				? (...args: unknown[]) =>
-						mapErrors(() =>
-							(value as (...args: unknown[]) => unknown).apply(guarded, args),
-						)
-				: value;
-	return guarded as T;
 }
