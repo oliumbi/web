@@ -1,0 +1,33 @@
+.studio-table-row:hover {
+	background: var(--surface);
+}
+
+.studio-table-row > td:first-child,
+.studio-table-row > td:last-child {
+	position: relative;
+}
+
+.studio-table-row > td:first-child::before,
+.studio-table-row > td:last-child::after {
+	content: "";
+	position: absolute;
+	top: -1px;
+	bottom: 0;
+	width: 1rem;
+	background: var(--surface);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.studio-table-row > td:first-child::before {
+	left: -1rem;
+}
+
+.studio-table-row > td:last-child::after {
+	right: -1rem;
+}
+
+.studio-table-row:hover > td:first-child::before,
+.studio-table-row:hover > td:last-child::after {
+	opacity: 1;
+}

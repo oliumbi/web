@@ -1,0 +1,23 @@
+{
+  "name": "@oliumbi/platform-client",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./schema": "./src/schema.d.ts"
+  },
+  "scripts": {
+    "generate": "openapi-typescript openapi-v1.json -o src/schema.d.ts",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oliumbi/contracts": "workspace:*",
+    "openapi-fetch": "^0.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "openapi-typescript": "^7.10.1",
+    "typescript": "5.9.3"
+  }
+}

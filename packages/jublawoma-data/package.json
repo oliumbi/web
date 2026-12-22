@@ -1,0 +1,30 @@
+{
+  "name": "@oliumbi/jublawoma-data",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./forms": "./src/forms.ts",
+    "./donation.types": "./src/donation.types.ts",
+    "./content/donation": "./src/content/donation.ts",
+    "./content/donation-commitment": "./src/content/donation-commitment.ts",
+    "./content/donation-item": "./src/content/donation-item.ts",
+    "./content/event": "./src/content/event.ts",
+    "./content/member": "./src/content/member.ts",
+    "./content/promotion": "./src/content/promotion.ts",
+    "./content/story": "./src/content/story.ts",
+    "./content/story-image": "./src/content/story-image.ts",
+    "./document-slot": "./src/document-slot.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oliumbi/contracts": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

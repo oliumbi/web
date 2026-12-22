@@ -1,0 +1,22 @@
+{
+  "name": "@oliumbi/assets",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./public-image.server": "./src/public-image.server.ts",
+    "./public-document.server": "./src/public-document.server.ts",
+    "./urls": "./src/urls.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oliumbi/contracts": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

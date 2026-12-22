@@ -1,0 +1,103 @@
+.studio-calendar {
+	width: calc(var(--rdp-day-width) * 7);
+	color: var(--fg);
+}
+
+.studio-calendar .rdp-month {
+	width: calc(var(--rdp-day-width) * 7);
+}
+
+.studio-calendar .rdp-month_caption {
+	height: var(--rdp-nav-height);
+	margin-bottom: 8px;
+	padding-inline: 0;
+	font-size: var(--text-sm);
+	font-weight: 600;
+	letter-spacing: var(--tracking-tight);
+}
+
+.studio-calendar .rdp-dropdowns {
+	gap: 4px;
+}
+
+.studio-calendar .rdp-month_grid {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+}
+
+.studio-calendar .rdp-weekday {
+	height: 28px;
+	padding: 0 0 6px;
+	color: var(--fg-muted);
+	font-family: var(--font-mono);
+	font-size: var(--text-2xs);
+	font-weight: 500;
+	letter-spacing: var(--tracking-label);
+	text-transform: uppercase;
+}
+
+.studio-calendar .rdp-day {
+	padding: 0;
+}
+
+.studio-calendar .rdp-day_button {
+	margin: 0 auto;
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	font-size: var(--text-sm);
+	font-variant-numeric: tabular-nums;
+	transition:
+		background-color var(--duration-fast) var(--ease-out),
+		border-color var(--duration-fast) var(--ease-out),
+		color var(--duration-fast) var(--ease-out);
+}
+
+.studio-calendar .rdp-day_button:hover:not(:disabled) {
+	background: var(--bg-subtle);
+}
+
+.studio-calendar .rdp-outside {
+	opacity: var(--rdp-outside-opacity);
+	color: var(--fg-muted);
+}
+
+.studio-calendar .rdp-selected {
+	font-size: inherit;
+	font-weight: 600;
+}
+
+.studio-calendar .rdp-selected .rdp-day_button,
+.studio-calendar .rdp-selected .rdp-day_button:hover:not(:disabled) {
+	border-color: var(--fg);
+	color: var(--bg);
+	background: var(--fg);
+}
+
+.studio-calendar
+	.rdp-today:not(.rdp-selected):not(.rdp-outside)
+	.rdp-day_button {
+	border-color: var(--line-control);
+	color: var(--fg);
+	font-weight: 600;
+}
+
+.studio-calendar .rdp-button_next,
+.studio-calendar .rdp-button_previous {
+	border: 1px solid transparent;
+	border-radius: var(--radius-sm);
+	color: var(--fg-muted);
+	transition:
+		background-color var(--duration-fast) var(--ease-out),
+		color var(--duration-fast) var(--ease-out);
+}
+
+.studio-calendar .rdp-button_next:hover:not(:disabled),
+.studio-calendar .rdp-button_previous:hover:not(:disabled) {
+	color: var(--fg);
+	background: var(--bg-subtle);
+}
+
+.studio-calendar .rdp-chevron {
+	fill: currentcolor;
+}

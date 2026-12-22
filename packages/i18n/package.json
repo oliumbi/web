@@ -1,0 +1,22 @@
+{
+  "name": "@oliumbi/i18n",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./messages": "./src/paraglide/messages.js",
+    "./runtime": "./src/paraglide/runtime.js",
+    "./server": "./src/paraglide/server.js",
+    "./vite": "./vite.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "generate": "node ./generate.mjs"
+  },
+  "dependencies": {
+    "@inlang/paraglide-js": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,546 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@font-face {
+	font-family: "sans-geist";
+	src: url("/fonts/sans-geist.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "mono-geist";
+	src: url("/fonts/mono-geist.woff2") format("woff2");
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
+/*
+ * studio.oliumbi — design.oliumbi tokens in Tailwind v4.
+ *
+ * Three roots; every semantic color is an OKLCH relative-color formula on
+ * those roots, copied from design.oliumbi tokens/tokens.css. Studio is
+ * deliberately dark-only (design.oliumbi ADR 0017): fixed data-theme="dark",
+ * no switch and no light branches.
+ */
+:root {
+	color-scheme: dark;
+
+	/* Roots */
+	--ink: #0c0b0a;
+	--paper: #f6f4f1;
+	--signal: #f75800;
+
+	/* Semantic color · dark (default) */
+	--bg: var(--ink);
+	--bg-subtle: oklch(from var(--ink) calc(l + 0.024) c h);
+	--surface: oklch(from var(--ink) calc(l + 0.046) c h);
+	--surface-raised: oklch(from var(--ink) calc(l + 0.1) c h);
+	--surface-overlay: oklch(from var(--ink) calc(l + 0.065) c h);
+
+	--fg: var(--paper);
+	--fg-muted: oklch(from var(--paper) calc(l - 0.264) c h);
+	--fg-subtle: oklch(from var(--paper) calc(l - 0.379) c h);
+	--inverse-bg: var(--paper);
+	--inverse-fg: var(--ink);
+
+	--line: oklch(from var(--paper) l c h / 0.12);
+	--line-strong: oklch(from var(--paper) l c h / 0.26);
+
+	--accent: var(--signal);
+	--accent-fg: var(--ink);
+	--accent-hover: oklch(
+		from var(--signal) calc(l + 0.075) calc(c * 0.8) calc(h + 3)
+	);
+	--accent-text: var(--accent-hover);
+	--accent-subtle: oklch(
+		from var(--signal) calc(l - 0.446) calc(c * 0.29) calc(h - 4)
+	);
+	--focus: var(--accent-text);
+	--focus-inverse: oklch(
+		from var(--signal) calc(l - 0.15) calc(c * 0.855) calc(h - 4.5)
+	);
+	--line-control: var(--fg-subtle);
+
+	--success: oklch(
+		from var(--signal) calc(l + 0.115) calc(c * 0.625) calc(h + 114)
+	);
+	--success-subtle: oklch(
+		from var(--signal) calc(l - 0.427) calc(c * 0.21) calc(h + 115)
+	);
+	--warning: oklch(
+		from var(--signal) calc(l + 0.154) calc(c * 0.6) calc(h + 47)
+	);
+	--warning-subtle: oklch(
+		from var(--signal) calc(l - 0.416) calc(c * 0.19) calc(h + 45)
+	);
+	--danger: oklch(
+		from var(--signal) calc(l + 0.053) calc(c * 0.82) calc(h - 19)
+	);
+	--danger-subtle: oklch(
+		from var(--signal) calc(l - 0.426) calc(c * 0.26) calc(h - 18)
+	);
+
+	--scrim: oklch(from var(--ink) l c h / 0.62);
+
+	/* Atmosphere · one field, built from Signal only */
+	--atmosphere-base: var(--ink);
+	--atmosphere-text: var(--paper);
+	--atmosphere-core: oklch(from var(--signal) calc(l - 0.02) c h);
+	--atmosphere-deep: oklch(from var(--signal) calc(l - 0.13) calc(c * 0.95) h);
+	--atmosphere-bright: oklch(
+		from var(--signal) calc(l + 0.02) calc(c * 0.72) h
+	);
+	--atmosphere-soft: oklch(from var(--signal) calc(l + 0.05) calc(c * 0.42) h);
+	--atmosphere-blur: 80px;
+	--atmosphere-grain-opacity: 0.055;
+	--atmosphere-grid-alpha: 0.08;
+
+	/* Motion */
+	--duration-instant: 90ms;
+	--duration-fast: 140ms;
+	--duration-base: 220ms;
+	--duration-slow: 320ms;
+	--duration-deliberate: 480ms;
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-in: cubic-bezier(0.5, 0, 0.75, 0);
+	--ease-linear: linear;
+	--opacity-disabled: 0.4;
+	--opacity-active: 0.85;
+
+	/* Layers */
+	--z-subnav: 50;
+	--z-sticky: 100;
+	--z-overlay: 200;
+	--z-modal: 300;
+	--z-tooltip: 500;
+	--z-skip-link: 600;
+
+	/* Space (4px base, design.oliumbi scale) */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+	--space-9: 6rem;
+	--space-10: 8rem;
+	--space-section: clamp(6rem, 11vw, 11rem);
+
+	/* Layout */
+	--layout-max: 90rem;
+	--layout-measure: 38rem;
+	--control-height: 2.75rem;
+}
+
+@theme inline {
+	--color-bg: var(--bg);
+	--color-bg-subtle: var(--bg-subtle);
+	--color-surface: var(--surface);
+	--color-surface-raised: var(--surface-raised);
+	--color-surface-overlay: var(--surface-overlay);
+	--color-fg: var(--fg);
+	--color-fg-muted: var(--fg-muted);
+	--color-fg-subtle: var(--fg-subtle);
+	--color-inverse-bg: var(--inverse-bg);
+	--color-inverse-fg: var(--inverse-fg);
+	--color-line: var(--line);
+	--color-line-strong: var(--line-strong);
+	--color-line-control: var(--line-control);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-accent-text: var(--accent-text);
+	--color-accent-subtle: var(--accent-subtle);
+	--color-accent-fg: var(--accent-fg);
+	--color-focus: var(--focus);
+	--color-success: var(--success);
+	--color-success-subtle: var(--success-subtle);
+	--color-warning: var(--warning);
+	--color-warning-subtle: var(--warning-subtle);
+	--color-danger: var(--danger);
+	--color-danger-subtle: var(--danger-subtle);
+	--color-scrim: var(--scrim);
+}
+
+@theme {
+	--font-sans:
+		"sans-geist", "Geist", "Inter", "Helvetica Neue", Helvetica, Arial,
+		sans-serif;
+	--font-mono:
+		"mono-geist", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas,
+		monospace;
+
+	--text-2xs: 0.6875rem;
+	--text-2xs--line-height: 1.4;
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.4;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.5;
+	--text-base: 1rem;
+	--text-base--line-height: 1.55;
+	--text-lg: 1.25rem;
+	--text-lg--line-height: 1.45;
+	--text-xl: 1.5rem;
+	--text-xl--line-height: 1.25;
+	--text-2xl: 2rem;
+	--text-2xl--line-height: 1.15;
+	--text-3xl: 2.5rem;
+	--text-3xl--line-height: 1.1;
+	--text-4xl: 3.5rem;
+	--text-4xl--line-height: 1;
+
+	--leading-display: 0.92;
+	--leading-tight: 1.1;
+	--leading-snug: 1.3;
+	--leading-body: 1.55;
+	--leading-relaxed: 1.65;
+
+	--tracking-display: -0.04em;
+	--tracking-heading: -0.03em;
+	--tracking-title: -0.02em;
+	--tracking-tight: -0.015em;
+	--tracking-normal: 0em;
+	--tracking-meta: 0.04em;
+	--tracking-label: 0.08em;
+
+	--radius-none: 0px;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.5rem;
+	--radius-full: 9999px;
+
+	--container-measure: 38rem;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		min-height: 100%;
+		margin: 0;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		background: var(--bg);
+		color: var(--fg);
+		font-family: var(--font-sans);
+		font-size: var(--text-base);
+		line-height: var(--leading-body);
+		font-synthesis: none;
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+		-moz-osx-font-smoothing: grayscale;
+		overflow-x: clip;
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+
+	button {
+		color: inherit;
+		cursor: pointer;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:where(
+		a,
+		button,
+		input,
+		select,
+		textarea,
+		[tabindex]:not(main)
+	):focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
+	}
+
+	/* `main` is a skip-link focus target, not a control: never draw a ring around it. */
+	main:focus,
+	main:focus-visible {
+		outline: none;
+	}
+
+	::selection {
+		background: var(--accent);
+		color: var(--accent-fg);
+	}
+
+	/* Global token-built scrollbars — same track, thumb and width on every pane. */
+	::-webkit-scrollbar {
+		width: 12px;
+		height: 12px;
+	}
+
+	::-webkit-scrollbar-track {
+		background: var(--bg);
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: var(--line-strong);
+		border: 4px solid var(--bg);
+		border-radius: var(--radius-none);
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: var(--fg-subtle);
+	}
+
+	::-webkit-scrollbar-corner {
+		background: var(--bg);
+	}
+
+	@supports not selector(::-webkit-scrollbar) {
+		html {
+			scrollbar-width: thin;
+			scrollbar-color: var(--line-strong) var(--bg);
+		}
+	}
+}
+
+.field-error {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.field-error::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-top: 4px;
+	background: currentColor;
+}
+
+.field-success {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+}
+
+.field-success::before {
+	content: "";
+	flex: none;
+	width: 8px;
+	height: 8px;
+	margin-top: 4px;
+	border-radius: 9999px;
+	background: currentColor;
+}
+
+/* ---------- Atmosphere · one field, built from Signal only -----------------
+   Recipe from design.oliumbi tokens/atmosphere.css. Always ink-based with
+   paper text; scenery only — controls never sit directly on the field. */
+.atmosphere {
+	--atmosphere-field:
+		radial-gradient(
+			56% 60% at 14% 16%,
+			color-mix(in oklab, var(--atmosphere-core) 92%, transparent),
+			transparent 76%
+		),
+		radial-gradient(
+			44% 50% at 86% 12%,
+			color-mix(in oklab, var(--atmosphere-soft) 55%, transparent),
+			transparent 78%
+		),
+		radial-gradient(
+			58% 62% at 64% 96%,
+			color-mix(in oklab, var(--atmosphere-deep) 92%, transparent),
+			transparent 78%
+		),
+		radial-gradient(
+			40% 44% at 22% 82%,
+			color-mix(in oklab, var(--atmosphere-bright) 72%, transparent),
+			transparent 80%
+		);
+	--atmosphere-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	background-color: var(--atmosphere-base);
+	color: var(--atmosphere-text);
+}
+
+.atmosphere::before {
+	content: "";
+	position: absolute;
+	inset: -35%;
+	z-index: -2;
+	pointer-events: none;
+	background-image: var(--atmosphere-field);
+	filter: blur(var(--atmosphere-blur)) saturate(1.15);
+}
+
+.atmosphere::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	opacity: var(--atmosphere-grain-opacity);
+	background-image: var(--atmosphere-noise);
+	background-size: 180px 180px;
+}
+
+.atmosphere-grid {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background-image:
+		linear-gradient(
+			oklch(from var(--paper) l c h / var(--atmosphere-grid-alpha)) 1px,
+			transparent 1px
+		),
+		linear-gradient(
+			90deg,
+			oklch(from var(--paper) l c h / var(--atmosphere-grid-alpha)) 1px,
+			transparent 1px
+		);
+	background-size: 25% 25%;
+}
+
+/* Small label on an atmosphere field: solid ink chip with paper text. */
+.ink-chip {
+	display: inline-flex;
+	align-items: center;
+	width: fit-content;
+	padding: var(--space-1) var(--space-2);
+	background: var(--atmosphere-base);
+	color: var(--atmosphere-text);
+	font-family: var(--font-mono);
+	font-size: var(--text-2xs);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: var(--tracking-meta);
+	border-radius: var(--radius-sm);
+}
+
+/* ---------- Motion -------------------------------------------------------- */
+@keyframes block-reveal {
+	from {
+		clip-path: inset(0 0 100% 0);
+	}
+	to {
+		clip-path: inset(0 0 0 0);
+	}
+}
+
+@keyframes wipe-reveal {
+	from {
+		opacity: 0;
+		clip-path: inset(0 100% 0 0);
+	}
+	to {
+		opacity: 1;
+		clip-path: inset(0);
+	}
+}
+
+.overlay-reveal {
+	animation: block-reveal var(--duration-slow) var(--ease-out) both;
+}
+
+.status-reveal {
+	animation: wipe-reveal var(--duration-fast) var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override component animation. */
+		animation-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override component animation. */
+		animation-iteration-count: 1 !important;
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override component transitions. */
+		transition-duration: 0.01ms !important;
+		/* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override smooth scrolling. */
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Preview of the simple content dialect. Mirrors the public sites' markdown
+   structure on Studio's semantic tokens. */
+.studio-markdown {
+	color: var(--fg-muted);
+	font-size: var(--text-sm);
+	line-height: 1.7;
+}
+.studio-markdown h1,
+.studio-markdown h2,
+.studio-markdown h3 {
+	margin: 1.2em 0 0.4em;
+	color: var(--fg);
+	font-weight: 600;
+	line-height: 1.25;
+}
+.studio-markdown h1 {
+	font-size: var(--text-xl);
+}
+.studio-markdown h2 {
+	font-size: var(--text-lg);
+}
+.studio-markdown h3 {
+	font-size: var(--text-base);
+}
+.studio-markdown p {
+	margin: 0 0 0.8em;
+}
+.studio-markdown ul {
+	margin: 0 0 0.8em;
+	padding-left: 1.2em;
+	list-style: disc;
+}
+.studio-markdown li {
+	margin: 0.25em 0;
+}
+.studio-markdown blockquote {
+	margin: 0.8em 0;
+	border-left: 2px solid var(--line-strong);
+	padding-left: 0.8em;
+	color: var(--fg-muted);
+}
+.studio-markdown code {
+	border-radius: var(--radius-sm);
+	padding: 0.1em 0.3em;
+	background: var(--surface-raised);
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+}
+.studio-markdown a {
+	color: var(--accent-text);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+.studio-markdown hr {
+	margin: 1em 0;
+	border: 0;
+	border-top: 1px solid var(--line);
+}
+.studio-markdown > :first-child {
+	margin-top: 0;
+}
+.studio-markdown > :last-child {
+	margin-bottom: 0;
+}

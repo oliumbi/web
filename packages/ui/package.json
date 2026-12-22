@@ -1,0 +1,29 @@
+{
+  "name": "@oliumbi/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./alert": "./src/alert.tsx",
+    "./paginated-list": "./src/paginated-list.tsx",
+    "./pagination-state": "./src/pagination-state.ts",
+    "./responsive-image": "./src/responsive-image.tsx",
+    "./simple-markdown": "./src/simple-markdown.tsx",
+    "./submission-types": "./src/submission-types.ts",
+    "./use-submission-form": "./src/use-submission-form.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "@oliumbi/contracts": "workspace:*",
+    "@oliumbi/i18n": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "react": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "typescript": "catalog:"
+  }
+}

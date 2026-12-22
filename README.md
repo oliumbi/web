@@ -1,20 +1,87 @@
 # Web
 
-TanStack Start public sites and Studio for OliUmbi projects.
+Thin TanStack Start SSR/BFF applications for OliUmbi projects: four public
+sites (`jublawoma`, `unclet`, `zelglihof`, `oliumbi`) and Studio. Domain rules,
+persistence, sessions, assets, templates and notifications live in `../platform`;
+this repo owns routing, UI, translations, presentation and degraded-mode
+handling.
 
-**Status:** Reserved for extraction — code currently lives in `../apps/web`. Extraction starts after platform domain slices make the web layer thin; schema stays frozen through the split checkpoint.
+## Boundaries
 
-## What this repo will own
+- Browser traffic goes browser → web → platform `/api/v1`; browsers never call
+  platform directly for web pages.
+- Web never receives database credentials, contains Drizzle schemas, or stores
+  sessions. The platform-issued opaque session token is forwarded from the
+  TanStack cookie (`__Host-studio_session` in production).
+- Platform error messages are English developer-facing; web translates stable
+  error codes with a mandatory generic fallback.
+- Static/legal pages stay available when platform is down. Dynamic pages render
+  a clearly disclosed degraded state instead of hanging or blanking.
+- Generated platform client files are never hand-edited.
 
-- TanStack public sites + Studio, SSR/BFF, routing, UI, accessibility
-- Visual/flow state, metadata/SEO, static/legal pages and degraded mode
-- Generated platform API client, contract validation, UI/validation/error translations
-- Minimal caching; no domain logic, DB access, secrets or session store
+## Requirements
 
-## Planned work
+- Node.js 26+
+- pnpm 12+ (`packageManager` pins the version)
 
-- Follow the accepted ADRs in `../apps/assessment/adrs/` and standards in `../standards`.
-- Consume the platform `/api/v1` OpenAPI contract via a generated client.
-- Forward the platform-issued session token in a `__Host-studio_session` cookie; TanStack holds no session state.
-- Serve static/legal pages independently of platform; show the documented degraded state when platform is unavailable.
-- Release tags use `vMAJOR.MINOR.PATCH`.
+## Local development
+
+Run platform infrastructure from `../infrastructure` (PostgreSQL, Mailpit,
+platform, migrations):
+
+```sh
+cp ../infrastructure/.env.local.example ../infrastructure/.env.local
+docker compose -f ../infrastructure/compose.local.yaml --env-file ../infrastructure/.env.local up -d postgres mailpit platform
+```
+
+Then from this repo:
+
+```sh
+pnpm install
+pnpm generate
+PLATFORM_URL=http://localhost:8080 pnpm dev:studio
+```
+
+Site ports: studio 8000, jublawoma 8001, unclet 8002, zelglihof 8003,
+oliumbi 8004. The full local stack including web containers is
+`docker compose -f ../infrastructure/compose.local.yaml --env-file ../infrastructure/.env.local up -d --build`.
+
+## Commands
+
+```powershell
+pnpm check        # Biome style/lint
+pnpm generate     # i18n messages + generated platform client types
+pnpm typecheck    # generate, workspace type checks, test type checks
+pnpm test         # node:test web/contract tests
+pnpm build        # all five sites
+pnpm --filter studio build
+```
+
+## Configuration
+
+- `PLATFORM_URL` — platform base URL (default `http://localhost:8080`)
+- `PLATFORM_TIMEOUT_MS` — server-side platform timeout (default `5000`)
+- `STUDIO_SECURE_COOKIES` — `true` in production to use the `__Host-` cookie and
+  `Secure` flag; `false` for local HTTP development
+- `ZELGLIHOF_PUBLIC_URL` is only needed by platform email templates, not web
+
+No database credentials are read by web.
+
+## Contract
+
+Platform owns the OpenAPI contract at `../platform/openapi/openapi-v1.json`.
+`packages/platform-client/openapi-v1.json` is the checked-in copy used to
+generate `packages/platform-client/src/schema.d.ts`; sync it when platform
+publishes contract changes and regenerate. `@oliumbi/platform-client` wraps
+`openapi-fetch` with platform error-envelope → typed `AppError` mapping and
+bearer token forwarding.
+
+## Documentation
+
+- [documentation/README.md](documentation/README.md) — decisions, design,
+  features, operations and assumptions.
+- Standards: `../standards`.
+- Migration plan/ADRs: `../apps/assessment/adrs/` and
+  `../apps/documentation/work/backend-platform-migration-plan.md`.
+
+Release tags use `vMAJOR.MINOR.PATCH`.

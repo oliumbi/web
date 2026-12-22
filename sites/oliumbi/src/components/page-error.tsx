@@ -1,0 +1,36 @@
+import { isAppError } from "@oliumbi/contracts";
+import { useRouter } from "@tanstack/react-router";
+
+export function PageError({ error }: { error?: unknown }) {
+	const router = useRouter();
+	const degraded = isAppError(error) && error.code === "unavailable";
+	return (
+		<div className="frame">
+			<section className="status">
+				<p className="label">{degraded ? "DEGRADED / 503" : "ERR / 500"}</p>
+				<h1 className="status-title">
+					{degraded
+						? "Dynamic content is temporarily unavailable."
+						: "Page could not be loaded."}
+				</h1>
+				<p className="status-copy">
+					{degraded
+						? "The site itself is online, but the shared platform cannot be reached right now. Static pages remain available; please try again shortly."
+						: "The request was interrupted. Try again - if it keeps failing, come back in a moment."}
+				</p>
+				<div className="status-actions">
+					<button
+						className="btn btn-signal"
+						type="button"
+						onClick={() => void router.invalidate()}
+					>
+						Try again
+					</button>
+					<a className="btn btn-default" href="/">
+						Back to home
+					</a>
+				</div>
+			</section>
+		</div>
+	);
+}

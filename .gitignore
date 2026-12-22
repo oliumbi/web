@@ -3,3 +3,10 @@
 node_modules/
 .DS_Store
 Thumbs.db
+packages/i18n/src/paraglide/
+sites/*/.output/
+sites/*/dist/
+sites/*/.tanstack/
+.env
+.env.local
+.env.*.local

@@ -1,0 +1,351 @@
+@import "tailwindcss";
+@import "./fonts.css";
+@source "../../../packages/ui/src";
+
+@theme {
+	--font-sans: "sans-geist", sans-serif;
+	--font-serif: "serif-playfair", serif;
+	--font-mono: "mono-geist", monospace;
+	--color-ink: #1d291f;
+	--color-forest: #5c6530;
+	--color-forest-dark: #4a5327;
+	--color-moss: #6a6b32;
+	--color-sage: #c9cdb2;
+	--color-oat: #f2ecdf;
+	--color-cream: #fbf8f1;
+	--color-cream-veil: rgb(251 248 241 / 72%);
+	--color-hairline: rgb(92 101 48 / 16%);
+	--color-clay: #954428;
+	--color-sun: #d7ccb0;
+	--color-danger: #b91c1c;
+	--color-success: #5c6530;
+	--radius-card: 1.5rem;
+	--shadow-card: 0 24px 70px rgb(92 101 48 / 8%);
+}
+
+/* Base element styles: not expressible as utilities. */
+:root {
+	color: var(--color-ink);
+	background: var(--color-oat);
+	font-family: var(--font-sans);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+* {
+	box-sizing: border-box;
+}
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background:
+		radial-gradient(
+			circle at 10% 4%,
+			color-mix(in srgb, var(--color-sun) 12%, transparent),
+			transparent 28rem
+		),
+		var(--color-oat);
+}
+
+/* A pre-rasterised grain tile paints far cheaper than an inline SVG
+   feTurbulence filter, which has to be re-rendered for the whole viewport. */
+body::before {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	content: "";
+	opacity: 0.16;
+	background-image: url("/images/noise.webp?v=2026-11");
+	background-repeat: repeat;
+	background-size: 96px 96px;
+}
+
+a,
+button,
+input,
+textarea,
+select {
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* German legal and page headings contain long compounds; never let a single
+   word widen the layout viewport on a phone. Headings also balance their line
+   lengths so a two-line title does not end in a lone word ("Was auf dem Hof /
+   läuft."), and prose keeps the last line from stranding an orphan. These sit
+   in the base layer so `text-balance`/`text-pretty` utilities can override
+   them per element. */
+@layer base {
+	h1,
+	h2,
+	h3 {
+		overflow-wrap: break-word;
+		hyphens: auto;
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+}
+button,
+a {
+	transition:
+		color 180ms ease,
+		background-color 180ms ease,
+		border-color 180ms ease,
+		transform 180ms ease;
+}
+/*
+ * Two-tone focus ring: no single accent clears 3:1 on both the light surfaces
+ * (oat, cream, sage tints) and the forest panels. Forest carries the ring on
+ * light surfaces (9.1:1 on oat, 10.1:1 on cream); the cream inner band carries
+ * it on forest (10:1), so the pair stays visible on every surface.
+ */
+:is(
+	a,
+	button,
+	input,
+	select,
+	textarea,
+	summary,
+	[tabindex]:not([tabindex="-1"]),
+	[role="button"],
+	[role="link"],
+	[role="combobox"],
+	[role="option"],
+	[role="switch"],
+	[role="checkbox"],
+	[role="tab"]
+):focus-visible {
+	outline: 3px solid var(--color-forest);
+	outline-offset: 3px;
+	box-shadow: 0 0 0 3px var(--color-cream);
+}
+::selection {
+	color: var(--color-cream);
+	background: var(--color-forest);
+}
+
+/*
+ * Why the classes below exist (plain CSS on purpose):
+ * - `.shell`, `.cta` and `.eyebrow` are the three repeated flat utility
+ *   strings this site pastes across its pages; defined once, the page
+ *   container, the primary button and the kicker line stay consistent.
+ * - `.newsletter-benefits`, `.newsletter-form`, `.contact-form-card`,
+ *   `.two-column-form` and `.updates-empty` anchor descendant/child
+ *   selectors, so replacing the anchor with utilities would orphan the
+ *   children.
+ * - `.farm-markdown` styles HTML emitted by the markdown renderer, which
+ *   cannot carry utility classes.
+ */
+.shell {
+	@apply mx-auto w-[calc(100%_-_2rem)] max-w-[76rem] md:w-[calc(100%_-_4rem)];
+}
+.cta {
+	@apply inline-flex min-h-12 items-center justify-center gap-[0.55rem] rounded-full border border-transparent bg-forest px-[1.15rem] py-3 text-[0.9rem] font-[720] leading-none text-cream transition hover:-translate-y-0.5 hover:bg-forest-dark disabled:opacity-50;
+}
+.eyebrow {
+	@apply inline-flex items-center gap-[0.55rem] text-[0.72rem] font-bold uppercase leading-none tracking-[0.16em] before:h-px before:w-[1.8rem] before:bg-current before:content-[''];
+}
+
+.newsletter-benefits {
+	display: grid;
+	gap: 0.8rem;
+	margin: 0 0 2rem;
+	padding: 0;
+	list-style: none;
+	color: var(--color-cream-veil);
+}
+.newsletter-benefits li {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+}
+.newsletter-benefits svg {
+	color: var(--color-sun);
+}
+.newsletter-form {
+	display: grid;
+	gap: 1rem;
+}
+/* Submit button is rendered by SubmissionForm, so it cannot carry a variant class. */
+.newsletter-form button {
+	color: var(--color-ink);
+	background: var(--color-sun);
+}
+
+/* `.cta` carries a forest hover; at this specificity it would beat the
+   newsletter override and produce dark-on-dark text while the touch hover
+   state sticks after a tap. Keep the sun surface for hover and press. */
+.newsletter-form button:hover,
+.newsletter-form button:active {
+	color: var(--color-ink);
+	background: var(--color-sun);
+}
+
+/* The form sits on the forest section and would otherwise inherit its cream
+   text into the light input field. */
+.newsletter-form input {
+	color: var(--color-ink);
+	caret-color: var(--color-ink);
+}
+
+.contact-form-card {
+	position: relative;
+	border: 1px solid var(--color-hairline);
+	border-radius: var(--radius-card);
+	padding: clamp(1.5rem, 5vw, 3.5rem);
+	background: var(--color-cream-veil);
+	box-shadow: var(--shadow-card);
+}
+.contact-form-card > header {
+	margin-bottom: 2.5rem;
+}
+
+.two-column-form {
+	display: grid;
+	gap: 1.25rem 1.5rem;
+}
+/* `Alert` reserves its slot with role="alert" (error) or role="status" (ok). */
+.two-column-form .form-control-wrap.is-wide,
+.two-column-form > [role="alert"],
+.two-column-form > [role="status"],
+.two-column-form > button {
+	grid-column: 1 / -1;
+}
+
+.updates-empty {
+	display: grid;
+	min-height: 18rem;
+	place-items: center;
+	border: 1px dashed color-mix(in srgb, var(--color-forest) 25%, transparent);
+	border-radius: var(--radius-card);
+	padding: 3rem;
+	text-align: center;
+	background: color-mix(in srgb, var(--color-cream) 45%, transparent);
+}
+.updates-empty h3 {
+	margin: 0.8rem 0;
+	font-family: var(--font-serif);
+	font-size: 2rem;
+}
+
+.farm-markdown {
+	color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+	font-size: 1.05rem;
+	line-height: 1.8;
+}
+.farm-markdown h1,
+.farm-markdown h2,
+.farm-markdown h3 {
+	margin: 2.6rem 0 0.8rem;
+	color: var(--color-ink);
+	font-family: var(--font-serif);
+	line-height: 1.1;
+}
+.farm-markdown h1 {
+	font-size: 2.6rem;
+}
+.farm-markdown h2 {
+	font-size: 2rem;
+}
+.farm-markdown h3 {
+	font-size: 1.45rem;
+}
+.farm-markdown p {
+	margin: 0 0 1.4rem;
+}
+.farm-markdown a {
+	color: var(--color-forest);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.farm-markdown hr {
+	margin: 2.7rem 0;
+	border: 0;
+	border-top: 1px solid color-mix(in srgb, var(--color-forest) 22%, transparent);
+}
+.farm-markdown ul {
+	margin: 0 0 1.4rem;
+	padding-left: 1.35rem;
+	list-style: disc;
+}
+.farm-markdown li {
+	margin: 0.45rem 0;
+}
+.farm-markdown li::marker {
+	color: color-mix(in srgb, var(--color-forest) 55%, transparent);
+}
+.farm-markdown blockquote {
+	margin: 0 0 1.4rem;
+	padding-left: 1.25rem;
+	border-left: 3px solid
+		color-mix(in srgb, var(--color-forest) 25%, transparent);
+	font-style: italic;
+}
+.farm-markdown code {
+	border-radius: 0.35rem;
+	padding: 0.1em 0.35em;
+	background: color-mix(in srgb, var(--color-forest) 10%, transparent);
+	font-size: 0.92em;
+}
+
+/* Product copy sits in a narrow column beside the product facts. */
+.product-markdown {
+	font-size: 1rem;
+	line-height: 1.7;
+}
+.product-markdown h1,
+.product-markdown h2,
+.product-markdown h3 {
+	margin: 1.8rem 0 0.55rem;
+}
+.product-markdown h1 {
+	font-size: 1.9rem;
+}
+.product-markdown h2 {
+	font-size: 1.5rem;
+}
+.product-markdown h3 {
+	font-size: 1.2rem;
+}
+.product-markdown p {
+	margin: 0 0 1rem;
+	text-wrap: balance;
+}
+.product-markdown ul {
+	margin: 0 0 1rem;
+	padding-left: 1.25rem;
+}
+.product-markdown li {
+	margin: 0.35rem 0;
+}
+.product-markdown blockquote {
+	margin: 0 0 1rem;
+}
+.product-markdown hr {
+	margin: 1.8rem 0;
+}
+
+@media (min-width: 768px) {
+	.two-column-form {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms;
+		animation-duration: 0.01ms;
+		animation-iteration-count: 1;
+	}
+}

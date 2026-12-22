@@ -1,0 +1,25 @@
+{
+  "name": "@oliumbi/unclet-data",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./forms": "./src/forms.ts",
+    "./statuses": "./src/statuses.ts",
+    "./content/inquiry": "./src/content/inquiry.ts",
+    "./content/review": "./src/content/review.ts",
+    "./content/showcase": "./src/content/showcase.ts",
+    "./content/showcase-image": "./src/content/showcase-image.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oliumbi/contracts": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

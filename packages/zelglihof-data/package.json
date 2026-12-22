@@ -1,0 +1,32 @@
+{
+  "name": "@oliumbi/zelglihof-data",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./forms": "./src/forms.ts",
+    "./statuses": "./src/statuses.ts",
+    "./reservation.types": "./src/reservation.types.ts",
+    "./newsletter.types": "./src/newsletter.types.ts",
+    "./content/article": "./src/content/article.ts",
+    "./content/article-image": "./src/content/article-image.ts",
+    "./content/campaign": "./src/content/campaign.ts",
+    "./content/inquiry": "./src/content/inquiry.ts",
+    "./content/product": "./src/content/product.ts",
+    "./content/product-reservation": "./src/content/product-reservation.ts",
+    "./content/product-variant": "./src/content/product-variant.ts",
+    "./content/promotion": "./src/content/promotion.ts",
+    "./content/subscriber": "./src/content/subscriber.ts"
+  },
+  "scripts": {
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@oliumbi/contracts": "workspace:*",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
