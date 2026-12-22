@@ -59,11 +59,14 @@ export const listDonationCommitments = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ donationId: idSchema.optional() }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/donation-commitments", {
-				params: {
-					query: { ...pagedStringQuery(data), donationId: data.donationId },
+			platformForRequest().GET(
+				"/api/v1/studio/jublawoma/donation-commitments",
+				{
+					params: {
+						query: { ...pagedStringQuery(data), donationId: data.donationId },
+					},
 				},
-			}),
+			),
 		);
 		return mapPage(
 			page as unknown as Paged<DonationCommitmentDto>,
@@ -77,7 +80,7 @@ export const getDonationCommitment = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/jublawoma/donation-commitments/{id}",
+				"/api/v1/studio/jublawoma/donation-commitments/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);
@@ -90,7 +93,7 @@ export const deleteDonationCommitment = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/jublawoma/donation-commitments/{id}",
+				"/api/v1/studio/jublawoma/donation-commitments/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);

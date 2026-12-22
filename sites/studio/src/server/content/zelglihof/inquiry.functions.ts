@@ -12,7 +12,7 @@ import { platformForRequest } from "../../platform.server";
 import { studioAuthorization } from "../../studio-authorization";
 import { mapPage, nullable, pagedStringQuery } from "../mapping";
 
-type InquiryDto = components["schemas"]["ZelglihofAdminInquiryResponse"];
+type InquiryDto = components["schemas"]["ZelglihofStudioInquiryResponse"];
 
 function inquiryFromDto(dto: InquiryDto): Inquiry {
 	return {
@@ -34,7 +34,7 @@ export const listInquiries = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/inquiries", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/inquiries", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -46,7 +46,7 @@ export const getInquiry = createServerFn({ method: "GET" })
 	.validator(inquiryKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/inquiries/{id}", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/inquiries/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -64,7 +64,7 @@ export const updateInquiry = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/zelglihof/inquiries/{id}", {
+			platformForRequest().PUT("/api/v1/studio/zelglihof/inquiries/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: { status: data.values.status },
@@ -80,7 +80,7 @@ export const deleteInquiry = createServerFn({ method: "POST" })
 	.validator(inquiryKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/zelglihof/inquiries/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/zelglihof/inquiries/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

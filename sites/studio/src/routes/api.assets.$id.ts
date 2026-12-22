@@ -19,12 +19,12 @@ export const Route = createFileRoute("/api/assets/$id")({
 					const client = platformForRequest();
 					const result =
 						kind === "images"
-							? await client.GET("/api/v1/admin/assets/images/{id}/content", {
+							? await client.GET("/api/v1/studio/assets/images/{id}/content", {
 									params: { path: { id }, query: { site, size: "sm" } },
 									parseAs: "stream",
 								})
 							: await client.GET(
-									"/api/v1/admin/assets/documents/{id}/content",
+									"/api/v1/studio/assets/documents/{id}/content",
 									{
 										params: { path: { id }, query: { site } },
 										parseAs: "stream",

@@ -24,7 +24,7 @@ export const sendCampaign = createServerFn({ method: "POST" })
 		return mapErrors(async (): Promise<CampaignSendResult> => {
 			const result = await dataOf(
 				platformForRequest().POST(
-					"/api/v1/admin/zelglihof/campaigns/{id}/send",
+					"/api/v1/studio/zelglihof/campaigns/{id}/send",
 					{
 						params: { path: { id: data.id } },
 						body: { updatedAt: data.updatedAt },
@@ -55,7 +55,7 @@ export const sendCampaignTest = createServerFn({ method: "POST" })
 		return mapErrors(async () => {
 			const result = await dataOf(
 				platformForRequest().POST(
-					"/api/v1/admin/zelglihof/campaigns/{id}/test",
+					"/api/v1/studio/zelglihof/campaigns/{id}/test",
 					{ params: { path: { id: data.id } } },
 				),
 			);
@@ -69,7 +69,7 @@ export const getCampaignDelivery = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const result = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/zelglihof/campaigns/{id}/delivery",
+				"/api/v1/studio/zelglihof/campaigns/{id}/delivery",
 				{ params: { path: { id: data.id } } },
 			),
 		);
@@ -96,7 +96,7 @@ export const requestSubscriberConfirmation = createServerFn({ method: "POST" })
 		return mapErrors(async () => {
 			const result = await dataOf(
 				platformForRequest().POST(
-					"/api/v1/admin/zelglihof/subscribers/confirmation-requests",
+					"/api/v1/studio/zelglihof/subscribers/confirmation-requests",
 					{ body: { email: data.email } },
 				),
 			);
@@ -116,7 +116,7 @@ export const unsubscribeSubscriber = createServerFn({ method: "POST" })
 		return mapErrors(async () => {
 			await dataOf(
 				platformForRequest().POST(
-					"/api/v1/admin/zelglihof/subscribers/{id}/unsubscribe",
+					"/api/v1/studio/zelglihof/subscribers/{id}/unsubscribe",
 					{ params: { path: { id: data.id } } },
 				),
 			);
@@ -131,7 +131,7 @@ export const correctSubscriberEmail = createServerFn({ method: "POST" })
 		return mapErrors(async () => {
 			const result = await dataOf(
 				platformForRequest().PUT(
-					"/api/v1/admin/zelglihof/subscribers/{id}/email",
+					"/api/v1/studio/zelglihof/subscribers/{id}/email",
 					{
 						params: { path: { id: data.id } },
 						body: { email: data.email },

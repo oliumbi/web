@@ -13,7 +13,7 @@ import { platformForRequest } from "../../platform.server";
 import { studioAuthorization } from "../../studio-authorization";
 import { mapPage, nullable, optional, pagedStringQuery } from "../mapping";
 
-type ProductDto = components["schemas"]["ZelglihofAdminProductResponse"];
+type ProductDto = components["schemas"]["ZelglihofStudioProductResponse"];
 
 function productFromDto(dto: ProductDto): Product {
 	return {
@@ -51,7 +51,7 @@ export const listProducts = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/products", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/products", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -63,7 +63,7 @@ export const getProduct = createServerFn({ method: "GET" })
 	.validator(productKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/products/{id}", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/products/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -75,7 +75,7 @@ export const createProduct = createServerFn({ method: "POST" })
 	.validator(productInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/zelglihof/products", {
+			platformForRequest().POST("/api/v1/studio/zelglihof/products", {
 				body: productBody(data),
 			}),
 		);
@@ -93,7 +93,7 @@ export const updateProduct = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/zelglihof/products/{id}", {
+			platformForRequest().PUT("/api/v1/studio/zelglihof/products/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: productBody(data.values),
@@ -115,7 +115,7 @@ export const archiveProduct = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().POST(
-				"/api/v1/admin/zelglihof/products/{id}/archive",
+				"/api/v1/studio/zelglihof/products/{id}/archive",
 				{
 					params: { path: { id: data.key.id } },
 					body: { updatedAt: data.updatedAt },
@@ -130,7 +130,7 @@ export const deleteProduct = createServerFn({ method: "POST" })
 	.validator(productKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/zelglihof/products/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/zelglihof/products/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

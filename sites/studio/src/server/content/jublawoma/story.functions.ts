@@ -49,7 +49,7 @@ export const listStories = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/stories", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/stories", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -61,7 +61,7 @@ export const getStory = createServerFn({ method: "GET" })
 	.validator(storyKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/stories/{id}", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/stories/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -73,7 +73,7 @@ export const createStory = createServerFn({ method: "POST" })
 	.validator(storyInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/stories", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/stories", {
 				body: storyBody(data),
 			}),
 		);
@@ -91,7 +91,7 @@ export const updateStory = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/jublawoma/stories/{id}", {
+			platformForRequest().PUT("/api/v1/studio/jublawoma/stories/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: storyBody(data.values),
@@ -107,7 +107,7 @@ export const deleteStory = createServerFn({ method: "POST" })
 	.validator(storyKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/jublawoma/stories/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/jublawoma/stories/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

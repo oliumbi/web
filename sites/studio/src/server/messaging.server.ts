@@ -60,7 +60,7 @@ export const messaging = {
 		correlationId?: string,
 	): Promise<{ items: Message[]; nextPage: number | null }> {
 		const result = await dataOf(
-			platformForRequest().GET("/api/v1/messages", {
+			platformForRequest().GET("/api/v1/studio/messages", {
 				params: {
 					query: {
 						status,
@@ -79,7 +79,7 @@ export const messaging = {
 	},
 	async get(id: string): Promise<MessageDetail> {
 		const detail = await dataOf(
-			platformForRequest().GET("/api/v1/messages/{id}", {
+			platformForRequest().GET("/api/v1/studio/messages/{id}", {
 				params: { path: { id } },
 			}),
 		);
@@ -90,7 +90,7 @@ export const messaging = {
 	},
 	async summary(correlationId: string) {
 		const summary = await dataOf(
-			platformForRequest().GET("/api/v1/messages/summary", {
+			platformForRequest().GET("/api/v1/studio/messages/summary", {
 				params: { query: { correlationId } },
 			}),
 		);

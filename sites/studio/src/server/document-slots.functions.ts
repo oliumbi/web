@@ -16,7 +16,7 @@ export const listDocumentSlots = createServerFn({ method: "GET" })
 	.middleware([studioAuthorization(slotSite)])
 	.handler(async () => {
 		const rows = await dataOf(
-			platformForRequest().GET("/api/v1/admin/assets/document-slots", {
+			platformForRequest().GET("/api/v1/studio/assets/document-slots", {
 				params: { query: { site: slotSite } },
 			}),
 		);
@@ -44,7 +44,7 @@ export const assignDocumentSlot = createServerFn({ method: "POST" })
 	.validator(z.object({ key: documentSlotKeySchema, documentId: idSchema }))
 	.handler(async ({ data }) => {
 		const result = await dataOf(
-			platformForRequest().POST("/api/v1/admin/assets/document-slots/{key}", {
+			platformForRequest().POST("/api/v1/studio/assets/document-slots/{key}", {
 				params: { path: { key: data.key }, query: { site: slotSite } },
 				body: { documentId: data.documentId },
 			}),
@@ -62,9 +62,12 @@ export const clearDocumentSlot = createServerFn({ method: "POST" })
 	.validator(z.object({ key: documentSlotKeySchema }))
 	.handler(async ({ data }) => {
 		const result = await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/assets/document-slots/{key}", {
-				params: { path: { key: data.key }, query: { site: slotSite } },
-			}),
+			platformForRequest().DELETE(
+				"/api/v1/studio/assets/document-slots/{key}",
+				{
+					params: { path: { key: data.key }, query: { site: slotSite } },
+				},
+			),
 		);
 		return {
 			key: result.key ?? data.key,

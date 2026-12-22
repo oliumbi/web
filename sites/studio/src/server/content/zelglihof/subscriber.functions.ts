@@ -30,7 +30,7 @@ export const listSubscribers = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/subscribers", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/subscribers", {
 				params: { query: pagedNumberQuery(data) },
 			}),
 		);
@@ -45,7 +45,7 @@ export const getSubscriber = createServerFn({ method: "GET" })
 	.validator(subscriberKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/subscribers/{id}", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/subscribers/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -57,7 +57,7 @@ export const deleteSubscriber = createServerFn({ method: "POST" })
 	.validator(subscriberKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/zelglihof/subscribers/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/zelglihof/subscribers/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

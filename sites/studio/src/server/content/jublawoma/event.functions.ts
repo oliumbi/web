@@ -45,7 +45,7 @@ export const listEvents = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/events", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/events", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -57,7 +57,7 @@ export const getEvent = createServerFn({ method: "GET" })
 	.validator(eventKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/events/{id}", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/events/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -69,7 +69,7 @@ export const createEvent = createServerFn({ method: "POST" })
 	.validator(eventInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/events", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/events", {
 				body: eventBody(data),
 			}),
 		);
@@ -87,7 +87,7 @@ export const updateEvent = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/jublawoma/events/{id}", {
+			platformForRequest().PUT("/api/v1/studio/jublawoma/events/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: eventBody(data.values),
@@ -103,7 +103,7 @@ export const deleteEvent = createServerFn({ method: "POST" })
 	.validator(eventKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/jublawoma/events/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/jublawoma/events/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

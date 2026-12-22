@@ -38,7 +38,7 @@ export const listStoryImages = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ storyId: idSchema }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/story-images", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/story-images", {
 				params: {
 					query: { ...pagedStringQuery(data), storyId: data.storyId },
 				},
@@ -53,7 +53,7 @@ export const getStoryImage = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/jublawoma/story-images/{storyId}/{imageId}",
+				"/api/v1/studio/jublawoma/story-images/{storyId}/{imageId}",
 				{ params: { path: { storyId: data.storyId, imageId: data.imageId } } },
 			),
 		);
@@ -65,7 +65,7 @@ export const createStoryImage = createServerFn({ method: "POST" })
 	.validator(storyImageInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/story-images", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/story-images", {
 				body: storyImageBody(data),
 			}),
 		);
@@ -84,7 +84,7 @@ export const updateStoryImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().PUT(
-				"/api/v1/admin/jublawoma/story-images/{storyId}/{imageId}",
+				"/api/v1/studio/jublawoma/story-images/{storyId}/{imageId}",
 				{
 					params: {
 						path: {
@@ -108,7 +108,7 @@ export const deleteStoryImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/jublawoma/story-images/{storyId}/{imageId}",
+				"/api/v1/studio/jublawoma/story-images/{storyId}/{imageId}",
 				{ params: { path: { storyId: data.storyId, imageId: data.imageId } } },
 			),
 		);

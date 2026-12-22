@@ -47,7 +47,7 @@ export const listArticles = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/articles", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/articles", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -59,7 +59,7 @@ export const getArticle = createServerFn({ method: "GET" })
 	.validator(articleKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/articles/{id}", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/articles/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -71,7 +71,7 @@ export const createArticle = createServerFn({ method: "POST" })
 	.validator(articleInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/zelglihof/articles", {
+			platformForRequest().POST("/api/v1/studio/zelglihof/articles", {
 				body: articleBody(data),
 			}),
 		);
@@ -89,7 +89,7 @@ export const updateArticle = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/zelglihof/articles/{id}", {
+			platformForRequest().PUT("/api/v1/studio/zelglihof/articles/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: articleBody(data.values),
@@ -105,7 +105,7 @@ export const deleteArticle = createServerFn({ method: "POST" })
 	.validator(articleKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/zelglihof/articles/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/zelglihof/articles/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

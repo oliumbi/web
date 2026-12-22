@@ -47,7 +47,7 @@ export const listProductVariants = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ productId: idSchema }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/product-variants", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/product-variants", {
 				params: {
 					query: { ...pagedStringQuery(data), productId: data.productId },
 				},
@@ -62,7 +62,7 @@ export const getProductVariant = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/zelglihof/product-variants/{id}",
+				"/api/v1/studio/zelglihof/product-variants/{id}",
 				{
 					params: { path: { id: data.id } },
 				},
@@ -76,7 +76,7 @@ export const createProductVariant = createServerFn({ method: "POST" })
 	.validator(productVariantInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/zelglihof/product-variants", {
+			platformForRequest().POST("/api/v1/studio/zelglihof/product-variants", {
 				body: productVariantBody(data),
 			}),
 		);
@@ -95,7 +95,7 @@ export const updateProductVariant = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().PUT(
-				"/api/v1/admin/zelglihof/product-variants/{id}",
+				"/api/v1/studio/zelglihof/product-variants/{id}",
 				{
 					params: { path: { id: data.key.id } },
 					body: {
@@ -119,7 +119,7 @@ export const archiveProductVariant = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().POST(
-				"/api/v1/admin/zelglihof/product-variants/{id}/archive",
+				"/api/v1/studio/zelglihof/product-variants/{id}/archive",
 				{
 					params: { path: { id: data.key.id } },
 					body: { updatedAt: data.updatedAt },
@@ -135,7 +135,7 @@ export const deleteProductVariant = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/zelglihof/product-variants/{id}",
+				"/api/v1/studio/zelglihof/product-variants/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);

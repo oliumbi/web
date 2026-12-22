@@ -31,7 +31,7 @@ export const listCampaigns = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/campaigns", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/campaigns", {
 				params: { query: pagedNumberQuery(data) },
 			}),
 		);
@@ -46,7 +46,7 @@ export const getCampaign = createServerFn({ method: "GET" })
 	.validator(campaignKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/campaigns/{id}", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/campaigns/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -58,7 +58,7 @@ export const createCampaign = createServerFn({ method: "POST" })
 	.validator(campaignInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/zelglihof/campaigns", {
+			platformForRequest().POST("/api/v1/studio/zelglihof/campaigns", {
 				body: { subject: data.subject, body: data.body },
 			}),
 		);
@@ -76,7 +76,7 @@ export const updateCampaign = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/zelglihof/campaigns/{id}", {
+			platformForRequest().PUT("/api/v1/studio/zelglihof/campaigns/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					subject: data.values.subject,
@@ -93,7 +93,7 @@ export const deleteCampaign = createServerFn({ method: "POST" })
 	.validator(campaignKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/zelglihof/campaigns/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/zelglihof/campaigns/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

@@ -102,7 +102,7 @@ export const assets = {
 			options: { search?: string; visible?: boolean } = {},
 		): Promise<{ items: AssetImage[]; nextPage: number | null }> {
 			const result = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/images", {
+				platformForRequest().GET("/api/v1/studio/assets/images", {
 					params: {
 						query: {
 							site,
@@ -122,7 +122,7 @@ export const assets = {
 		},
 		async get(site: SiteId, id: string): Promise<AssetImage> {
 			const detail = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/images/{id}", {
+				platformForRequest().GET("/api/v1/studio/assets/images/{id}", {
 					params: { path: { id }, query: { site } },
 				}),
 			);
@@ -138,7 +138,7 @@ export const assets = {
 				file,
 			);
 			const detail = await dataOf(
-				platformForRequest().POST("/api/v1/admin/assets/images", {
+				platformForRequest().POST("/api/v1/studio/assets/images", {
 					params: { query: { site } },
 					body: form as unknown as {
 						metadata: { visible?: boolean; alt?: string };
@@ -151,7 +151,7 @@ export const assets = {
 		async visibility(site: SiteId, id: string, visible: boolean) {
 			await dataOf(
 				platformForRequest().PATCH(
-					"/api/v1/admin/assets/images/{id}/visibility",
+					"/api/v1/studio/assets/images/{id}/visibility",
 					{
 						params: { path: { id }, query: { site } },
 						body: { visible },
@@ -161,7 +161,7 @@ export const assets = {
 		},
 		async alt(site: SiteId, id: string, alt: string): Promise<AssetImage> {
 			const updated = await dataOf(
-				platformForRequest().PATCH("/api/v1/admin/assets/images/{id}", {
+				platformForRequest().PATCH("/api/v1/studio/assets/images/{id}", {
 					params: { path: { id }, query: { site } },
 					body: { alt },
 				}),
@@ -170,14 +170,14 @@ export const assets = {
 		},
 		async delete(site: SiteId, id: string) {
 			await dataOf(
-				platformForRequest().DELETE("/api/v1/admin/assets/images/{id}", {
+				platformForRequest().DELETE("/api/v1/studio/assets/images/{id}", {
 					params: { path: { id }, query: { site } },
 				}),
 			);
 		},
 		async usage(site: SiteId, id: string): Promise<AssetUsageEntry[]> {
 			const entries = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/images/{id}/usage", {
+				platformForRequest().GET("/api/v1/studio/assets/images/{id}/usage", {
 					params: { path: { id }, query: { site } },
 				}),
 			);
@@ -192,7 +192,7 @@ export const assets = {
 			options: { visible?: boolean } = {},
 		): Promise<{ items: AssetDocument[]; nextPage: number | null }> {
 			const result = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/documents", {
+				platformForRequest().GET("/api/v1/studio/assets/documents", {
 					params: {
 						query: {
 							site,
@@ -211,7 +211,7 @@ export const assets = {
 		},
 		async get(site: SiteId, id: string): Promise<AssetDocument> {
 			const document = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/documents/{id}", {
+				platformForRequest().GET("/api/v1/studio/assets/documents/{id}", {
 					params: { path: { id }, query: { site } },
 				}),
 			);
@@ -227,7 +227,7 @@ export const assets = {
 				file,
 			);
 			const document = await dataOf(
-				platformForRequest().POST("/api/v1/admin/assets/documents", {
+				platformForRequest().POST("/api/v1/studio/assets/documents", {
 					params: { query: { site } },
 					body: form as unknown as {
 						metadata: { slug: string; visible?: boolean };
@@ -240,7 +240,7 @@ export const assets = {
 		async visibility(site: SiteId, id: string, visible: boolean) {
 			await dataOf(
 				platformForRequest().PATCH(
-					"/api/v1/admin/assets/documents/{id}/visibility",
+					"/api/v1/studio/assets/documents/{id}/visibility",
 					{
 						params: { path: { id }, query: { site } },
 						body: { visible },
@@ -250,14 +250,14 @@ export const assets = {
 		},
 		async delete(site: SiteId, id: string) {
 			await dataOf(
-				platformForRequest().DELETE("/api/v1/admin/assets/documents/{id}", {
+				platformForRequest().DELETE("/api/v1/studio/assets/documents/{id}", {
 					params: { path: { id }, query: { site } },
 				}),
 			);
 		},
 		async usage(site: SiteId, id: string): Promise<AssetUsageEntry[]> {
 			const entries = await dataOf(
-				platformForRequest().GET("/api/v1/admin/assets/documents/{id}/usage", {
+				platformForRequest().GET("/api/v1/studio/assets/documents/{id}/usage", {
 					params: { path: { id }, query: { site } },
 				}),
 			);

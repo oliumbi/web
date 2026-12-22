@@ -25,7 +25,7 @@ export const listAudit = createServerFn({ method: "GET" })
 	.validator(z.object({ site: auditScopeSchema.nullable() }))
 	.handler(async ({ data }) => {
 		const events = await dataOf(
-			platformForRequest().GET("/api/v1/admin/audit", {
+			platformForRequest().GET("/api/v1/studio/audit", {
 				params: { query: { site: data.site ?? undefined, limit: 200 } },
 			}),
 		);

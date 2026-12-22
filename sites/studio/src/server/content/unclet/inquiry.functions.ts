@@ -52,7 +52,7 @@ export const listInquiries = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/inquiries", {
+			platformForRequest().GET("/api/v1/studio/unclet/inquiries", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -64,7 +64,7 @@ export const getInquiry = createServerFn({ method: "GET" })
 	.validator(inquiryKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/inquiries/{id}", {
+			platformForRequest().GET("/api/v1/studio/unclet/inquiries/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -82,7 +82,7 @@ export const updateInquiry = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/unclet/inquiries/{id}", {
+			platformForRequest().PUT("/api/v1/studio/unclet/inquiries/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: { status: data.values.status },
@@ -98,7 +98,7 @@ export const deleteInquiry = createServerFn({ method: "POST" })
 	.validator(inquiryKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/unclet/inquiries/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/unclet/inquiries/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

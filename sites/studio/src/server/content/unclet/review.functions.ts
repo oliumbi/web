@@ -41,7 +41,7 @@ export const listReviews = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/reviews", {
+			platformForRequest().GET("/api/v1/studio/unclet/reviews", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -53,7 +53,7 @@ export const getReview = createServerFn({ method: "GET" })
 	.validator(reviewKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/reviews/{id}", {
+			platformForRequest().GET("/api/v1/studio/unclet/reviews/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -65,7 +65,7 @@ export const createReview = createServerFn({ method: "POST" })
 	.validator(reviewInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/unclet/reviews", {
+			platformForRequest().POST("/api/v1/studio/unclet/reviews", {
 				body: reviewBody(data),
 			}),
 		);
@@ -83,7 +83,7 @@ export const updateReview = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/unclet/reviews/{id}", {
+			platformForRequest().PUT("/api/v1/studio/unclet/reviews/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: reviewBody(data.values),
@@ -99,7 +99,7 @@ export const deleteReview = createServerFn({ method: "POST" })
 	.validator(reviewKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/unclet/reviews/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/unclet/reviews/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

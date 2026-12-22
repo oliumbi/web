@@ -4,7 +4,7 @@
  */
 
 export interface paths {
-    "/api/v1/admin/zelglihof/subscribers/{id}/email": {
+    "/api/v1/studio/zelglihof/subscribers/{id}/email": {
         parameters: {
             query?: never;
             header?: never;
@@ -20,87 +20,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/zelglihof/promotions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getPromotion"];
-        put: operations["updatePromotion"];
-        post?: never;
-        delete: operations["deletePromotion"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/products/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getProduct"];
-        put: operations["updateProduct"];
-        post?: never;
-        delete: operations["deleteProduct"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-variants/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getProductVariant"];
-        put: operations["updateProductVariant"];
-        post?: never;
-        delete: operations["deleteProductVariant"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-reservations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getProductReservation"];
-        put: operations["updateProductReservation"];
-        post?: never;
-        delete: operations["deleteProductReservation"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/inquiries/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getInquiry"];
-        put: operations["updateInquiry"];
-        post?: never;
-        delete: operations["deleteInquiry"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/campaigns/{id}": {
+    "/api/v1/studio/zelglihof/promotions/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -116,215 +36,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/zelglihof/articles/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getArticle"];
-        put: operations["updateArticle"];
-        post?: never;
-        delete: operations["deleteArticle"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/article-images/{articleId}/{imageId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getArticleImage"];
-        put: operations["updateArticleImage"];
-        post?: never;
-        delete: operations["deleteArticleImage"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/showcases/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getShowcase"];
-        put: operations["updateShowcase"];
-        post?: never;
-        delete: operations["deleteShowcase"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/showcase-images/{showcaseId}/{imageId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getShowcaseImage"];
-        put: operations["updateShowcaseImage"];
-        post?: never;
-        delete: operations["deleteShowcaseImage"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/reviews/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getReview"];
-        put: operations["updateReview"];
-        post?: never;
-        delete: operations["deleteReview"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/inquiries/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getInquiry_1"];
-        put: operations["updateInquiry_1"];
-        post?: never;
-        delete: operations["deleteInquiry_1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/story-images/{storyId}/{imageId}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getStoryImage"];
-        put: operations["updateStoryImage"];
-        post?: never;
-        delete: operations["deleteStoryImage"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/stories/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getStory"];
-        put: operations["updateStory"];
-        post?: never;
-        delete: operations["deleteStory"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/promotions/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getPromotion_1"];
-        put: operations["updatePromotion_1"];
-        post?: never;
-        delete: operations["deletePromotion_1"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/members/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getMember"];
-        put: operations["updateMember"];
-        post?: never;
-        delete: operations["deleteMember"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/events/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getEvent"];
-        put: operations["updateEvent"];
-        post?: never;
-        delete: operations["deleteEvent"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donations/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getDonation"];
-        put: operations["updateDonation"];
-        post?: never;
-        delete: operations["deleteDonation"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donation-items/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getDonationItem"];
-        put: operations["updateDonationItem"];
-        post?: never;
-        delete: operations["deleteDonationItem"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/accounts/{accountId}": {
+    "/api/v1/studio/zelglihof/products/{id}": {
         parameters: {
             query?: never;
             header?: never;
@@ -340,7 +52,295 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/accounts/{accountId}/permissions": {
+    "/api/v1/studio/zelglihof/product-variants/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_2"];
+        put: operations["update_2"];
+        post?: never;
+        delete: operations["delete_2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/product-reservations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_3"];
+        put: operations["update_3"];
+        post?: never;
+        delete: operations["delete_3"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/inquiries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_4"];
+        put: operations["update_4"];
+        post?: never;
+        delete: operations["delete_4"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/campaigns/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_5"];
+        put: operations["update_5"];
+        post?: never;
+        delete: operations["delete_5"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/articles/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_6"];
+        put: operations["update_6"];
+        post?: never;
+        delete: operations["delete_6"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/article-images/{articleId}/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_7"];
+        put: operations["update_7"];
+        post?: never;
+        delete: operations["delete_7"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/showcases/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_8"];
+        put: operations["update_8"];
+        post?: never;
+        delete: operations["delete_8"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/showcase-images/{showcaseId}/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_9"];
+        put: operations["update_9"];
+        post?: never;
+        delete: operations["delete_9"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_10"];
+        put: operations["update_10"];
+        post?: never;
+        delete: operations["delete_10"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/inquiries/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_11"];
+        put: operations["update_11"];
+        post?: never;
+        delete: operations["delete_11"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/story-images/{storyId}/{imageId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_12"];
+        put: operations["update_12"];
+        post?: never;
+        delete: operations["delete_12"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/stories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_13"];
+        put: operations["update_13"];
+        post?: never;
+        delete: operations["delete_13"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/promotions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_14"];
+        put: operations["update_14"];
+        post?: never;
+        delete: operations["delete_14"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/members/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_15"];
+        put: operations["update_15"];
+        post?: never;
+        delete: operations["delete_15"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/events/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_16"];
+        put: operations["update_16"];
+        post?: never;
+        delete: operations["delete_16"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donations/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_17"];
+        put: operations["update_17"];
+        post?: never;
+        delete: operations["delete_17"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donation-items/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_18"];
+        put: operations["update_18"];
+        post?: never;
+        delete: operations["delete_18"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/accounts/{accountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_19"];
+        put: operations["update_19"];
+        post?: never;
+        delete: operations["delete_19"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/accounts/{accountId}/permissions": {
         parameters: {
             query?: never;
             header?: never;
@@ -356,7 +356,7 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/accounts/{accountId}/password": {
+    "/api/v1/studio/accounts/{accountId}/password": {
         parameters: {
             query?: never;
             header?: never;
@@ -420,6 +420,438 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/studio/zelglihof/subscribers/{id}/unsubscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["unsubscribe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/subscribers/confirmation-requests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["requestConfirmation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list"];
+        put?: never;
+        post: operations["create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/products": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/products/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/product-variants": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_2"];
+        put?: never;
+        post: operations["create_2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/product-variants/{id}/archive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["archive_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/product-reservations/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["cancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/campaigns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_3"];
+        put?: never;
+        post: operations["create_3"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/campaigns/{id}/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["test"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/campaigns/{id}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["send"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/articles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_4"];
+        put?: never;
+        post: operations["create_4"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/article-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_5"];
+        put?: never;
+        post: operations["create_5"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/showcases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_6"];
+        put?: never;
+        post: operations["create_6"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/showcase-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_7"];
+        put?: never;
+        post: operations["create_7"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_8"];
+        put?: never;
+        post: operations["create_8"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/story-images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_9"];
+        put?: never;
+        post: operations["create_9"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_10"];
+        put?: never;
+        post: operations["create_10"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/promotions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_11"];
+        put?: never;
+        post: operations["create_11"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_12"];
+        put?: never;
+        post: operations["create_12"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_13"];
+        put?: never;
+        post: operations["create_13"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_14"];
+        put?: never;
+        post: operations["create_14"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donation-items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_15"];
+        put?: never;
+        post: operations["create_15"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_16"];
+        put?: never;
+        post: operations["create_16"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_17"];
+        put?: never;
+        post: operations["create_17"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/document-slots/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["assign"];
+        delete: operations["clear"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_18"];
+        put?: never;
+        post: operations["create_18"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/public/zelglihof/reservations": {
         parameters: {
             query?: never;
@@ -429,7 +861,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["create"];
+        post: operations["create_19"];
         delete?: never;
         options?: never;
         head?: never;
@@ -445,7 +877,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["unsubscribe"];
+        post: operations["unsubscribe_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -507,9 +939,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["reviews"];
+        get: operations["list_19"];
         put?: never;
-        post: operations["review"];
+        post: operations["submit_1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -525,7 +957,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["inquiry"];
+        post: operations["submit_2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -573,439 +1005,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["create_1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/subscribers/{id}/unsubscribe": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["unsubscribe_1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/subscribers/confirmation-requests": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["requestConfirmation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/promotions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listPromotions"];
-        put?: never;
-        post: operations["createPromotion"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/products": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listProducts"];
-        put?: never;
-        post: operations["createProduct"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/products/{id}/archive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["archiveProduct"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-variants": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listProductVariants"];
-        put?: never;
-        post: operations["createProductVariant"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-variants/{id}/archive": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["archiveProductVariant"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-reservations/{id}/cancel": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["cancelProductReservation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/campaigns": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list"];
-        put?: never;
-        post: operations["create_2"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/campaigns/{id}/test": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["test"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/campaigns/{id}/send": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["send"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/articles": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listArticles"];
-        put?: never;
-        post: operations["createArticle"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/article-images": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listArticleImages"];
-        put?: never;
-        post: operations["createArticleImage"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/showcases": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listShowcases"];
-        put?: never;
-        post: operations["createShowcase"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/showcase-images": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listShowcaseImages"];
-        put?: never;
-        post: operations["createShowcaseImage"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/reviews": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listReviews"];
-        put?: never;
-        post: operations["createReview"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/story-images": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listStoryImages"];
-        put?: never;
-        post: operations["createStoryImage"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/stories": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listStories"];
-        put?: never;
-        post: operations["createStory"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/promotions": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listPromotions_1"];
-        put?: never;
-        post: operations["createPromotion_1"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/members": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listMembers"];
-        put?: never;
-        post: operations["createMember"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/events": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listEvents"];
-        put?: never;
-        post: operations["createEvent"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listDonations"];
-        put?: never;
-        post: operations["createDonation"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donation-items": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listDonationItems"];
-        put?: never;
-        post: operations["createDonationItem"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/images": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_1"];
-        put?: never;
-        post: operations["create_3"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/documents": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_2"];
-        put?: never;
-        post: operations["create_4"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/document-slots/{key}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post: operations["assign"];
-        delete: operations["clear"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/accounts": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_3"];
-        put?: never;
-        post: operations["create_5"];
+        post: operations["create_20"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1044,23 +1044,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/assets/images/{id}": {
+    "/api/v1/studio/assets/images/{id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["get_2"];
+        get: operations["get_20"];
         put?: never;
         post?: never;
-        delete: operations["delete_2"];
+        delete: operations["delete_20"];
         options?: never;
         head?: never;
         patch: operations["alt"];
         trace?: never;
     };
-    "/api/v1/admin/assets/images/{id}/visibility": {
+    "/api/v1/studio/assets/images/{id}/visibility": {
         parameters: {
             query?: never;
             header?: never;
@@ -1076,7 +1076,7 @@ export interface paths {
         patch: operations["visibility"];
         trace?: never;
     };
-    "/api/v1/admin/assets/documents/{id}/visibility": {
+    "/api/v1/studio/assets/documents/{id}/visibility": {
         parameters: {
             query?: never;
             header?: never;
@@ -1090,6 +1090,310 @@ export interface paths {
         options?: never;
         head?: never;
         patch: operations["visibility_1"];
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/subscribers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_20"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/subscribers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_21"];
+        put?: never;
+        post?: never;
+        delete: operations["delete_21"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/product-reservations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_21"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/inquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_22"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/zelglihof/campaigns/{id}/delivery": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["delivery"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/unclet/inquiries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_23"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/traffic": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["traffic"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/messages/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_22"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/messages/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donation-commitments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_24"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/jublawoma/donation-commitments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_23"];
+        put?: never;
+        post?: never;
+        delete: operations["delete_22"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_25"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/images/{id}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["usage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/images/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["content"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["get_24"];
+        put?: never;
+        post?: never;
+        delete: operations["delete_23"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/documents/{id}/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["usage_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/documents/{id}/content": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["content_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/studio/assets/document-slots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_26"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/v1/public/zelglihof/promotions": {
@@ -1179,7 +1483,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["showcases"];
+        get: operations["list_27"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1195,7 +1499,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["showcase"];
+        get: operations["detail"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1364,54 +1668,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/messages": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["history"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/messages/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["get_3"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/messages/summary": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["summary"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/auth/session": {
         parameters: {
             query?: never;
@@ -1428,262 +1684,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/v1/admin/zelglihof/subscribers": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_4"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/subscribers/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["get_4"];
-        put?: never;
-        post?: never;
-        delete: operations["delete_3"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/product-reservations": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listProductReservations"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/inquiries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listInquiries"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/zelglihof/campaigns/{id}/delivery": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["delivery"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/unclet/inquiries": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listInquiries_1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/traffic": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["traffic"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donation-commitments": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["listDonationCommitments"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/jublawoma/donation-commitments/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["getDonationCommitment"];
-        put?: never;
-        post?: never;
-        delete: operations["deleteDonationCommitment"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/audit": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_5"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/images/{id}/usage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["usage"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/images/{id}/content": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["content"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/documents/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["get_5"];
-        put?: never;
-        post?: never;
-        delete: operations["delete_4"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/documents/{id}/usage": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["usage_1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/documents/{id}/content": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["content_1"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/admin/assets/document-slots": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get: operations["list_6"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/account/notifications": {
         parameters: {
             query?: never;
@@ -1691,7 +1691,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_7"];
+        get: operations["list_28"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1764,7 +1764,7 @@ export interface components {
             values: components["schemas"]["ProductInput"];
             updatedAt: string;
         };
-        ZelglihofAdminProductResponse: {
+        ZelglihofStudioProductResponse: {
             id?: string;
             name?: string;
             description?: string;
@@ -1845,7 +1845,7 @@ export interface components {
             values: components["schemas"]["InquiryInput"];
             updatedAt: string;
         };
-        ZelglihofAdminInquiryResponse: {
+        ZelglihofStudioInquiryResponse: {
             id?: string;
             status?: string;
             subject?: string;
@@ -1982,7 +1982,7 @@ export interface components {
             createdAt?: string;
             updatedAt?: string;
         };
-        UncletAdminInquiryResponse: {
+        UncletStudioInquiryResponse: {
             id?: string;
             status?: string;
             name?: string;
@@ -2161,118 +2161,11 @@ export interface components {
             inApp?: boolean;
             email?: boolean;
         };
-        ReservationRequest: {
-            /** Format: uuid */
-            submissionId: string;
-            /** Format: uuid */
-            productId: string;
-            /** Format: uuid */
-            variantId: string;
-            name: string;
-            email?: string;
-            phone: string;
-            /** Format: int32 */
-            quantity: number;
-            note?: string;
-            website?: string;
-        };
-        ReservationResponse: {
-            outcome?: string;
-            reference?: string;
-        };
         UnsubscribeResponse: {
             outcome?: string;
         };
-        SubscriptionRequest: {
-            /** Format: email */
-            email: string;
-            website?: string;
-        };
         SubscriptionResponse: {
             outcome?: string;
-        };
-        ConfirmationResponse: {
-            outcome?: string;
-        };
-        InquiryRequest: {
-            /** Format: uuid */
-            submissionId: string;
-            name: string;
-            email?: string;
-            phone: string;
-            subject: string;
-            message: string;
-            website?: string;
-        };
-        ZelglihofInquirySubmissionResponse: {
-            outcome?: string;
-            reference?: string;
-        };
-        ReviewSubmissionRequest: {
-            /** Format: uuid */
-            submissionId: string;
-            /** Format: int32 */
-            stars: number;
-            name: string;
-            description: string;
-            website?: string;
-        };
-        ReviewSubmissionResponse: {
-            outcome?: string;
-        };
-        InquirySubmissionRequest: {
-            /** Format: uuid */
-            submissionId: string;
-            name: string;
-            email: string;
-            phone: string;
-            date?: string;
-            location?: string;
-            /** Format: int32 */
-            guests: number;
-            note?: string;
-            website?: string;
-        };
-        InquirySubmissionResponse: {
-            outcome?: string;
-            reference?: string;
-        };
-        DonationCommitmentRequest: {
-            /** Format: uuid */
-            submissionId: string;
-            /** Format: uuid */
-            donationId?: string;
-            /** Format: uuid */
-            itemId: string;
-            name: string;
-            phone: string;
-            quantity: string;
-            note?: string;
-            website?: string;
-        };
-        JublawomaDonationCommitmentOutcome: {
-            outcome?: string;
-            reference?: string;
-        };
-        AnalyticsViewRequest: {
-            site?: string;
-            route?: string;
-        };
-        SessionCreateRequest: {
-            name: string;
-            password: string;
-        };
-        ActorResponse: {
-            /** Format: uuid */
-            id?: string;
-            name?: string;
-            permissions?: string[];
-        };
-        SessionCreateResponse: {
-            token?: string;
-            /** Format: date-time */
-            expiresAt?: string;
-            actor?: components["schemas"]["ActorResponse"];
         };
         ArchiveRequest: {
             updatedAt: string;
@@ -2367,11 +2260,407 @@ export interface components {
             email: string;
             password: string;
         };
+        ReservationRequest: {
+            /** Format: uuid */
+            submissionId: string;
+            /** Format: uuid */
+            productId: string;
+            /** Format: uuid */
+            variantId: string;
+            name: string;
+            email?: string;
+            phone: string;
+            /** Format: int32 */
+            quantity: number;
+            note?: string;
+            website?: string;
+        };
+        ReservationResponse: {
+            outcome?: string;
+            reference?: string;
+        };
+        SubscriptionRequest: {
+            /** Format: email */
+            email: string;
+            website?: string;
+        };
+        ConfirmationResponse: {
+            outcome?: string;
+        };
+        InquiryRequest: {
+            /** Format: uuid */
+            submissionId: string;
+            name: string;
+            email?: string;
+            phone: string;
+            subject: string;
+            message: string;
+            website?: string;
+        };
+        ZelglihofInquirySubmissionResponse: {
+            outcome?: string;
+            reference?: string;
+        };
+        ReviewSubmissionRequest: {
+            /** Format: uuid */
+            submissionId: string;
+            /** Format: int32 */
+            stars: number;
+            name: string;
+            description: string;
+            website?: string;
+        };
+        ReviewSubmissionResponse: {
+            outcome?: string;
+        };
+        InquirySubmissionRequest: {
+            /** Format: uuid */
+            submissionId: string;
+            name: string;
+            email: string;
+            phone: string;
+            date?: string;
+            location?: string;
+            /** Format: int32 */
+            guests: number;
+            note?: string;
+            website?: string;
+        };
+        InquirySubmissionResponse: {
+            outcome?: string;
+            reference?: string;
+        };
+        DonationCommitmentRequest: {
+            /** Format: uuid */
+            submissionId: string;
+            /** Format: uuid */
+            donationId?: string;
+            /** Format: uuid */
+            itemId: string;
+            name: string;
+            phone: string;
+            quantity: string;
+            note?: string;
+            website?: string;
+        };
+        JublawomaDonationCommitmentOutcome: {
+            outcome?: string;
+            reference?: string;
+        };
+        AnalyticsViewRequest: {
+            site?: string;
+            route?: string;
+        };
+        SessionCreateRequest: {
+            name: string;
+            password: string;
+        };
+        ActorResponse: {
+            /** Format: uuid */
+            id?: string;
+            name?: string;
+            permissions?: string[];
+        };
+        SessionCreateResponse: {
+            token?: string;
+            /** Format: date-time */
+            expiresAt?: string;
+            actor?: components["schemas"]["ActorResponse"];
+        };
         ImageAltRequest: {
             alt: string;
         };
         VisibilityRequest: {
             visible: boolean;
+        };
+        PageResponseSubscriberResponse: {
+            items?: components["schemas"]["SubscriberResponse"][];
+            /** Format: int32 */
+            nextPage?: number;
+        };
+        SubscriberResponse: {
+            /** Format: uuid */
+            id?: string;
+            email?: string;
+            status?: string;
+            /** Format: date-time */
+            requestedAt?: string;
+            /** Format: date-time */
+            confirmedAt?: string;
+            /** Format: date-time */
+            unsubscribedAt?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        PageMetadata: {
+            /** Format: int64 */
+            size: number;
+            /** Format: int64 */
+            number: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int64 */
+            totalPages: number;
+        };
+        PagedModelPromotionResponse: {
+            content: components["schemas"]["PromotionResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelZelglihofStudioProductResponse: {
+            content: components["schemas"]["ZelglihofStudioProductResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelProductVariantResponse: {
+            content: components["schemas"]["ProductVariantResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelProductReservationResponse: {
+            content: components["schemas"]["ProductReservationResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelZelglihofStudioInquiryResponse: {
+            content: components["schemas"]["ZelglihofStudioInquiryResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PageResponseCampaignResponse: {
+            items?: components["schemas"]["CampaignResponse"][];
+            /** Format: int32 */
+            nextPage?: number;
+        };
+        CampaignDeliveryResponse: {
+            /** Format: int64 */
+            recipientCount?: number;
+            /** Format: int64 */
+            sent?: number;
+            /** Format: int64 */
+            failed?: number;
+            /** Format: int64 */
+            pending?: number;
+            failedMessages?: components["schemas"]["FailedMessageResponse"][];
+            canViewMessages?: boolean;
+        };
+        FailedMessageResponse: {
+            /** Format: uuid */
+            id?: string;
+            recipient?: string;
+            subject?: string;
+            /** Format: int32 */
+            attemptCount?: number;
+            /** Format: date-time */
+            finishedAt?: string;
+        };
+        PagedModelArticleResponse: {
+            content: components["schemas"]["ArticleResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelArticleImageResponse: {
+            content: components["schemas"]["ArticleImageResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelShowcaseResponse: {
+            content: components["schemas"]["ShowcaseResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelShowcaseImageResponse: {
+            content: components["schemas"]["ShowcaseImageResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelReviewResponse: {
+            content: components["schemas"]["ReviewResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelUncletStudioInquiryResponse: {
+            content: components["schemas"]["UncletStudioInquiryResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        TrafficDay: {
+            day?: string;
+            /** Format: int32 */
+            views?: number;
+        };
+        TrafficRemaining: {
+            /** Format: int32 */
+            routes?: number;
+            /** Format: int32 */
+            views?: number;
+        };
+        TrafficRoute: {
+            route?: string;
+            /** Format: int32 */
+            views?: number;
+        };
+        TrafficSummary: {
+            /** Format: int32 */
+            total?: number;
+            days?: components["schemas"]["TrafficDay"][];
+            routes?: components["schemas"]["TrafficRoute"][];
+            remaining?: components["schemas"]["TrafficRemaining"];
+            /** Format: int32 */
+            today?: number;
+            /** Format: int32 */
+            last7?: number;
+            /** Format: int32 */
+            previousTotal?: number;
+            peak?: components["schemas"]["TrafficDay"];
+        };
+        Pageable: {
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            sort?: string[];
+        };
+        MessageResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: uuid */
+            queueId?: string;
+            site?: string;
+            type?: string;
+            sender?: string;
+            recipient?: string;
+            replyTo?: string;
+            subject?: string;
+            status?: string;
+            /** Format: int32 */
+            attemptCount?: number;
+            /** Format: date-time */
+            availableAt?: string;
+            /** Format: date-time */
+            lockedAt?: string;
+            /** Format: date-time */
+            requestedAt?: string;
+            /** Format: date-time */
+            finishedAt?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+            mailbox?: string;
+            /** Format: uuid */
+            correlationId?: string;
+        };
+        PagedModelMessageResponse: {
+            content: components["schemas"]["MessageResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        FailureDetail: {
+            code?: string;
+            message?: string;
+        };
+        MessageAttemptResponse: {
+            /** Format: int32 */
+            attemptNumber?: number;
+            outcome?: string;
+            detail?: components["schemas"]["FailureDetail"];
+            /** Format: date-time */
+            startedAt?: string;
+            /** Format: date-time */
+            finishedAt?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        MessageDetailResponse: {
+            message?: components["schemas"]["MessageResponse"];
+            attempts?: components["schemas"]["MessageAttemptResponse"][];
+        };
+        MessageSummaryResponse: {
+            /** Format: int64 */
+            pending?: number;
+            /** Format: int64 */
+            processing?: number;
+            /** Format: int64 */
+            sent?: number;
+            /** Format: int64 */
+            failed?: number;
+        };
+        PagedModelStoryImageResponse: {
+            content: components["schemas"]["StoryImageResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelStoryResponse: {
+            content: components["schemas"]["StoryResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelMemberResponse: {
+            content: components["schemas"]["MemberResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelEventResponse: {
+            content: components["schemas"]["EventResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelDonationResponse: {
+            content: components["schemas"]["DonationResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelDonationItemResponse: {
+            content: components["schemas"]["DonationItemResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        JublawomaStudioDonationCommitmentResponse: {
+            id?: string;
+            donationId?: string;
+            donationItemId?: string;
+            donationTitle?: string;
+            itemName?: string;
+            itemDetail?: string;
+            itemQuantity?: string;
+            step?: string;
+            unit?: string;
+            name?: string;
+            phone?: string;
+            quantity?: string;
+            note?: string;
+            submissionId?: string;
+            createdAt?: string;
+            updatedAt?: string;
+        };
+        PagedModelJublawomaStudioDonationCommitmentResponse: {
+            content: components["schemas"]["JublawomaStudioDonationCommitmentResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        AuditEventResponse: {
+            /** Format: uuid */
+            id?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            site?: string;
+            actorName?: string;
+            action?: string;
+            entity?: string;
+            entityId?: string;
+            summary?: string;
+        };
+        PagedModelImageResponse: {
+            content: components["schemas"]["ImageResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        AssetUsageEntry: {
+            site?: string;
+            section?: string;
+            recordId?: string;
+            label?: string;
+            field?: string;
+        };
+        PagedModelDocumentResponse: {
+            content: components["schemas"]["DocumentResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        PagedModelAccountResponse: {
+            content: components["schemas"]["AccountResponse"][];
+            page: components["schemas"]["PageMetadata"];
+        };
+        AccountDetailResponse: {
+            account?: components["schemas"]["AccountResponse"];
+            permissions?: components["schemas"]["PermissionResponse"][];
+        };
+        PermissionResponse: {
+            permission?: string;
         };
         ImageSummary: {
             id?: string;
@@ -2601,295 +2890,6 @@ export interface components {
             id?: string;
             alt?: string;
         };
-        Pageable: {
-            /** Format: int32 */
-            page?: number;
-            /** Format: int32 */
-            size?: number;
-            sort?: string[];
-        };
-        MessageResponse: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: uuid */
-            queueId?: string;
-            site?: string;
-            type?: string;
-            sender?: string;
-            recipient?: string;
-            replyTo?: string;
-            subject?: string;
-            status?: string;
-            /** Format: int32 */
-            attemptCount?: number;
-            /** Format: date-time */
-            availableAt?: string;
-            /** Format: date-time */
-            lockedAt?: string;
-            /** Format: date-time */
-            requestedAt?: string;
-            /** Format: date-time */
-            finishedAt?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-            mailbox?: string;
-            /** Format: uuid */
-            correlationId?: string;
-        };
-        PageMetadata: {
-            /** Format: int64 */
-            size: number;
-            /** Format: int64 */
-            number: number;
-            /** Format: int64 */
-            totalElements: number;
-            /** Format: int64 */
-            totalPages: number;
-        };
-        PagedModelMessageResponse: {
-            content: components["schemas"]["MessageResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        FailureDetail: {
-            code?: string;
-            message?: string;
-        };
-        MessageAttemptResponse: {
-            /** Format: int32 */
-            attemptNumber?: number;
-            outcome?: string;
-            detail?: components["schemas"]["FailureDetail"];
-            /** Format: date-time */
-            startedAt?: string;
-            /** Format: date-time */
-            finishedAt?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-        };
-        MessageDetailResponse: {
-            message?: components["schemas"]["MessageResponse"];
-            attempts?: components["schemas"]["MessageAttemptResponse"][];
-        };
-        MessageSummaryResponse: {
-            /** Format: int64 */
-            pending?: number;
-            /** Format: int64 */
-            processing?: number;
-            /** Format: int64 */
-            sent?: number;
-            /** Format: int64 */
-            failed?: number;
-        };
-        PageResponseSubscriberResponse: {
-            items?: components["schemas"]["SubscriberResponse"][];
-            /** Format: int32 */
-            nextPage?: number;
-        };
-        SubscriberResponse: {
-            /** Format: uuid */
-            id?: string;
-            email?: string;
-            status?: string;
-            /** Format: date-time */
-            requestedAt?: string;
-            /** Format: date-time */
-            confirmedAt?: string;
-            /** Format: date-time */
-            unsubscribedAt?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            /** Format: date-time */
-            updatedAt?: string;
-        };
-        PagedModelPromotionResponse: {
-            content: components["schemas"]["PromotionResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelZelglihofAdminProductResponse: {
-            content: components["schemas"]["ZelglihofAdminProductResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelProductVariantResponse: {
-            content: components["schemas"]["ProductVariantResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelProductReservationResponse: {
-            content: components["schemas"]["ProductReservationResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelZelglihofAdminInquiryResponse: {
-            content: components["schemas"]["ZelglihofAdminInquiryResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PageResponseCampaignResponse: {
-            items?: components["schemas"]["CampaignResponse"][];
-            /** Format: int32 */
-            nextPage?: number;
-        };
-        CampaignDeliveryResponse: {
-            /** Format: int64 */
-            recipientCount?: number;
-            /** Format: int64 */
-            sent?: number;
-            /** Format: int64 */
-            failed?: number;
-            /** Format: int64 */
-            pending?: number;
-            failedMessages?: components["schemas"]["FailedMessageResponse"][];
-            canViewMessages?: boolean;
-        };
-        FailedMessageResponse: {
-            /** Format: uuid */
-            id?: string;
-            recipient?: string;
-            subject?: string;
-            /** Format: int32 */
-            attemptCount?: number;
-            /** Format: date-time */
-            finishedAt?: string;
-        };
-        PagedModelArticleResponse: {
-            content: components["schemas"]["ArticleResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelArticleImageResponse: {
-            content: components["schemas"]["ArticleImageResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelShowcaseResponse: {
-            content: components["schemas"]["ShowcaseResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelShowcaseImageResponse: {
-            content: components["schemas"]["ShowcaseImageResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelReviewResponse: {
-            content: components["schemas"]["ReviewResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelUncletAdminInquiryResponse: {
-            content: components["schemas"]["UncletAdminInquiryResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        TrafficDay: {
-            day?: string;
-            /** Format: int32 */
-            views?: number;
-        };
-        TrafficRemaining: {
-            /** Format: int32 */
-            routes?: number;
-            /** Format: int32 */
-            views?: number;
-        };
-        TrafficRoute: {
-            route?: string;
-            /** Format: int32 */
-            views?: number;
-        };
-        TrafficSummary: {
-            /** Format: int32 */
-            total?: number;
-            days?: components["schemas"]["TrafficDay"][];
-            routes?: components["schemas"]["TrafficRoute"][];
-            remaining?: components["schemas"]["TrafficRemaining"];
-            /** Format: int32 */
-            today?: number;
-            /** Format: int32 */
-            last7?: number;
-            /** Format: int32 */
-            previousTotal?: number;
-            peak?: components["schemas"]["TrafficDay"];
-        };
-        PagedModelStoryImageResponse: {
-            content: components["schemas"]["StoryImageResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelStoryResponse: {
-            content: components["schemas"]["StoryResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelMemberResponse: {
-            content: components["schemas"]["MemberResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelEventResponse: {
-            content: components["schemas"]["EventResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelDonationResponse: {
-            content: components["schemas"]["DonationResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelDonationItemResponse: {
-            content: components["schemas"]["DonationItemResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        JublawomaAdminDonationCommitmentResponse: {
-            id?: string;
-            donationId?: string;
-            donationItemId?: string;
-            donationTitle?: string;
-            itemName?: string;
-            itemDetail?: string;
-            itemQuantity?: string;
-            step?: string;
-            unit?: string;
-            name?: string;
-            phone?: string;
-            quantity?: string;
-            note?: string;
-            submissionId?: string;
-            createdAt?: string;
-            updatedAt?: string;
-        };
-        PagedModelJublawomaAdminDonationCommitmentResponse: {
-            content: components["schemas"]["JublawomaAdminDonationCommitmentResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        AuditEventResponse: {
-            /** Format: uuid */
-            id?: string;
-            /** Format: date-time */
-            createdAt?: string;
-            site?: string;
-            actorName?: string;
-            action?: string;
-            entity?: string;
-            entityId?: string;
-            summary?: string;
-        };
-        PagedModelImageResponse: {
-            content: components["schemas"]["ImageResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        AssetUsageEntry: {
-            site?: string;
-            section?: string;
-            recordId?: string;
-            label?: string;
-            field?: string;
-        };
-        PagedModelDocumentResponse: {
-            content: components["schemas"]["DocumentResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        PagedModelAccountResponse: {
-            content: components["schemas"]["AccountResponse"][];
-            page: components["schemas"]["PageMetadata"];
-        };
-        AccountDetailResponse: {
-            account?: components["schemas"]["AccountResponse"];
-            permissions?: components["schemas"]["PermissionResponse"][];
-        };
-        PermissionResponse: {
-            permission?: string;
-        };
         ListResponse: {
             items?: components["schemas"]["NotificationResponse"][];
         };
@@ -2952,7 +2952,7 @@ export interface operations {
             };
         };
     };
-    getPromotion: {
+    get: {
         parameters: {
             query?: never;
             header?: {
@@ -2976,7 +2976,7 @@ export interface operations {
             };
         };
     };
-    updatePromotion: {
+    update: {
         parameters: {
             query?: never;
             header?: {
@@ -3004,7 +3004,7 @@ export interface operations {
             };
         };
     };
-    deletePromotion: {
+    delete: {
         parameters: {
             query?: never;
             header?: {
@@ -3026,7 +3026,7 @@ export interface operations {
             };
         };
     };
-    getProduct: {
+    get_1: {
         parameters: {
             query?: never;
             header?: {
@@ -3045,12 +3045,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ZelglihofAdminProductResponse"];
+                    "*/*": components["schemas"]["ZelglihofStudioProductResponse"];
                 };
             };
         };
     };
-    updateProduct: {
+    update_1: {
         parameters: {
             query?: never;
             header?: {
@@ -3073,12 +3073,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ZelglihofAdminProductResponse"];
+                    "*/*": components["schemas"]["ZelglihofStudioProductResponse"];
                 };
             };
         };
     };
-    deleteProduct: {
+    delete_1: {
         parameters: {
             query?: never;
             header?: {
@@ -3100,7 +3100,7 @@ export interface operations {
             };
         };
     };
-    getProductVariant: {
+    get_2: {
         parameters: {
             query?: never;
             header?: {
@@ -3124,7 +3124,7 @@ export interface operations {
             };
         };
     };
-    updateProductVariant: {
+    update_2: {
         parameters: {
             query?: never;
             header?: {
@@ -3152,7 +3152,7 @@ export interface operations {
             };
         };
     };
-    deleteProductVariant: {
+    delete_2: {
         parameters: {
             query?: never;
             header?: {
@@ -3174,7 +3174,7 @@ export interface operations {
             };
         };
     };
-    getProductReservation: {
+    get_3: {
         parameters: {
             query?: never;
             header?: {
@@ -3198,7 +3198,7 @@ export interface operations {
             };
         };
     };
-    updateProductReservation: {
+    update_3: {
         parameters: {
             query?: never;
             header?: {
@@ -3226,7 +3226,7 @@ export interface operations {
             };
         };
     };
-    deleteProductReservation: {
+    delete_3: {
         parameters: {
             query?: never;
             header?: {
@@ -3248,7 +3248,7 @@ export interface operations {
             };
         };
     };
-    getInquiry: {
+    get_4: {
         parameters: {
             query?: never;
             header?: {
@@ -3267,12 +3267,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ZelglihofAdminInquiryResponse"];
+                    "*/*": components["schemas"]["ZelglihofStudioInquiryResponse"];
                 };
             };
         };
     };
-    updateInquiry: {
+    update_4: {
         parameters: {
             query?: never;
             header?: {
@@ -3295,12 +3295,12 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ZelglihofAdminInquiryResponse"];
+                    "*/*": components["schemas"]["ZelglihofStudioInquiryResponse"];
                 };
             };
         };
     };
-    deleteInquiry: {
+    delete_4: {
         parameters: {
             query?: never;
             header?: {
@@ -3322,7 +3322,7 @@ export interface operations {
             };
         };
     };
-    get: {
+    get_5: {
         parameters: {
             query?: never;
             header?: {
@@ -3346,7 +3346,7 @@ export interface operations {
             };
         };
     };
-    update: {
+    update_5: {
         parameters: {
             query?: never;
             header?: {
@@ -3374,7 +3374,7 @@ export interface operations {
             };
         };
     };
-    delete: {
+    delete_5: {
         parameters: {
             query?: never;
             header?: {
@@ -3396,7 +3396,7 @@ export interface operations {
             };
         };
     };
-    getArticle: {
+    get_6: {
         parameters: {
             query?: never;
             header?: {
@@ -3420,7 +3420,7 @@ export interface operations {
             };
         };
     };
-    updateArticle: {
+    update_6: {
         parameters: {
             query?: never;
             header?: {
@@ -3448,7 +3448,7 @@ export interface operations {
             };
         };
     };
-    deleteArticle: {
+    delete_6: {
         parameters: {
             query?: never;
             header?: {
@@ -3470,7 +3470,7 @@ export interface operations {
             };
         };
     };
-    getArticleImage: {
+    get_7: {
         parameters: {
             query?: never;
             header?: {
@@ -3495,7 +3495,7 @@ export interface operations {
             };
         };
     };
-    updateArticleImage: {
+    update_7: {
         parameters: {
             query?: never;
             header?: {
@@ -3524,7 +3524,7 @@ export interface operations {
             };
         };
     };
-    deleteArticleImage: {
+    delete_7: {
         parameters: {
             query?: never;
             header?: {
@@ -3547,10 +3547,12 @@ export interface operations {
             };
         };
     };
-    getShowcase: {
+    get_8: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3569,10 +3571,12 @@ export interface operations {
             };
         };
     };
-    updateShowcase: {
+    update_8: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3595,10 +3599,12 @@ export interface operations {
             };
         };
     };
-    deleteShowcase: {
+    delete_8: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3615,10 +3621,12 @@ export interface operations {
             };
         };
     };
-    getShowcaseImage: {
+    get_9: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 showcaseId: string;
                 imageId: string;
@@ -3638,10 +3646,12 @@ export interface operations {
             };
         };
     };
-    updateShowcaseImage: {
+    update_9: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 showcaseId: string;
                 imageId: string;
@@ -3665,10 +3675,12 @@ export interface operations {
             };
         };
     };
-    deleteShowcaseImage: {
+    delete_9: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 showcaseId: string;
                 imageId: string;
@@ -3686,10 +3698,12 @@ export interface operations {
             };
         };
     };
-    getReview: {
+    get_10: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3708,10 +3722,12 @@ export interface operations {
             };
         };
     };
-    updateReview: {
+    update_10: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3734,10 +3750,12 @@ export interface operations {
             };
         };
     };
-    deleteReview: {
+    delete_10: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3754,10 +3772,12 @@ export interface operations {
             };
         };
     };
-    getInquiry_1: {
+    get_11: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3771,15 +3791,17 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["UncletAdminInquiryResponse"];
+                    "*/*": components["schemas"]["UncletStudioInquiryResponse"];
                 };
             };
         };
     };
-    updateInquiry_1: {
+    update_11: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3797,15 +3819,17 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["UncletAdminInquiryResponse"];
+                    "*/*": components["schemas"]["UncletStudioInquiryResponse"];
                 };
             };
         };
     };
-    deleteInquiry_1: {
+    delete_11: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3822,10 +3846,12 @@ export interface operations {
             };
         };
     };
-    getStoryImage: {
+    get_12: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 storyId: string;
                 imageId: string;
@@ -3845,10 +3871,12 @@ export interface operations {
             };
         };
     };
-    updateStoryImage: {
+    update_12: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 storyId: string;
                 imageId: string;
@@ -3872,10 +3900,12 @@ export interface operations {
             };
         };
     };
-    deleteStoryImage: {
+    delete_12: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 storyId: string;
                 imageId: string;
@@ -3893,10 +3923,12 @@ export interface operations {
             };
         };
     };
-    getStory: {
+    get_13: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3915,10 +3947,12 @@ export interface operations {
             };
         };
     };
-    updateStory: {
+    update_13: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3941,10 +3975,12 @@ export interface operations {
             };
         };
     };
-    deleteStory: {
+    delete_13: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3961,10 +3997,12 @@ export interface operations {
             };
         };
     };
-    getPromotion_1: {
+    get_14: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -3983,10 +4021,12 @@ export interface operations {
             };
         };
     };
-    updatePromotion_1: {
+    update_14: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4009,10 +4049,12 @@ export interface operations {
             };
         };
     };
-    deletePromotion_1: {
+    delete_14: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4029,10 +4071,12 @@ export interface operations {
             };
         };
     };
-    getMember: {
+    get_15: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4051,10 +4095,12 @@ export interface operations {
             };
         };
     };
-    updateMember: {
+    update_15: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4077,10 +4123,12 @@ export interface operations {
             };
         };
     };
-    deleteMember: {
+    delete_15: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4097,10 +4145,12 @@ export interface operations {
             };
         };
     };
-    getEvent: {
+    get_16: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4119,10 +4169,12 @@ export interface operations {
             };
         };
     };
-    updateEvent: {
+    update_16: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4145,10 +4197,12 @@ export interface operations {
             };
         };
     };
-    deleteEvent: {
+    delete_16: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4165,10 +4219,12 @@ export interface operations {
             };
         };
     };
-    getDonation: {
+    get_17: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4187,10 +4243,12 @@ export interface operations {
             };
         };
     };
-    updateDonation: {
+    update_17: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4213,10 +4271,12 @@ export interface operations {
             };
         };
     };
-    deleteDonation: {
+    delete_17: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4233,10 +4293,12 @@ export interface operations {
             };
         };
     };
-    getDonationItem: {
+    get_18: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4255,10 +4317,12 @@ export interface operations {
             };
         };
     };
-    updateDonationItem: {
+    update_18: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4281,10 +4345,12 @@ export interface operations {
             };
         };
     };
-    deleteDonationItem: {
+    delete_18: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -4301,7 +4367,7 @@ export interface operations {
             };
         };
     };
-    get_1: {
+    get_19: {
         parameters: {
             query?: never;
             header?: {
@@ -4325,7 +4391,7 @@ export interface operations {
             };
         };
     };
-    update_1: {
+    update_19: {
         parameters: {
             query?: never;
             header?: {
@@ -4353,7 +4419,7 @@ export interface operations {
             };
         };
     };
-    delete_1: {
+    delete_19: {
         parameters: {
             query?: never;
             header?: {
@@ -4573,7 +4639,1269 @@ export interface operations {
             };
         };
     };
+    unsubscribe: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["UnsubscribeResponse"];
+                };
+            };
+        };
+    };
+    requestConfirmation: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscriberEmailRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SubscriptionResponse"];
+                };
+            };
+        };
+    };
+    list: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelPromotionResponse"];
+                };
+            };
+        };
+    };
     create: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromotionInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PromotionResponse"];
+                };
+            };
+        };
+    };
+    list_1: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelZelglihofStudioProductResponse"];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ZelglihofStudioProductResponse"];
+                };
+            };
+        };
+    };
+    archive: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArchiveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ZelglihofStudioProductResponse"];
+                };
+            };
+        };
+    };
+    list_2: {
+        parameters: {
+            query?: {
+                productId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelProductVariantResponse"];
+                };
+            };
+        };
+    };
+    create_2: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProductVariantInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductVariantResponse"];
+                };
+            };
+        };
+    };
+    archive_1: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArchiveRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductVariantResponse"];
+                };
+            };
+        };
+    };
+    cancel: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReservationCancelRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ProductReservationResponse"];
+                };
+            };
+        };
+    };
+    list_3: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+                search?: string;
+                status?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseCampaignResponse"];
+                };
+            };
+        };
+    };
+    create_3: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CampaignResponse"];
+                };
+            };
+        };
+    };
+    test: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CampaignTestResponse"];
+                };
+            };
+        };
+    };
+    send: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CampaignSendRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CampaignSendResponse"];
+                };
+            };
+        };
+    };
+    list_4: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelArticleResponse"];
+                };
+            };
+        };
+    };
+    create_4: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArticleInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArticleResponse"];
+                };
+            };
+        };
+    };
+    list_5: {
+        parameters: {
+            query?: {
+                articleId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelArticleImageResponse"];
+                };
+            };
+        };
+    };
+    create_5: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ArticleImageInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ArticleImageResponse"];
+                };
+            };
+        };
+    };
+    list_6: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelShowcaseResponse"];
+                };
+            };
+        };
+    };
+    create_6: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShowcaseInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShowcaseResponse"];
+                };
+            };
+        };
+    };
+    list_7: {
+        parameters: {
+            query?: {
+                showcaseId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelShowcaseImageResponse"];
+                };
+            };
+        };
+    };
+    create_7: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ShowcaseImageInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ShowcaseImageResponse"];
+                };
+            };
+        };
+    };
+    list_8: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelReviewResponse"];
+                };
+            };
+        };
+    };
+    create_8: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ReviewResponse"];
+                };
+            };
+        };
+    };
+    list_9: {
+        parameters: {
+            query?: {
+                storyId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelStoryImageResponse"];
+                };
+            };
+        };
+    };
+    create_9: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoryImageInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StoryImageResponse"];
+                };
+            };
+        };
+    };
+    list_10: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelStoryResponse"];
+                };
+            };
+        };
+    };
+    create_10: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StoryInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StoryResponse"];
+                };
+            };
+        };
+    };
+    list_11: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelPromotionResponse"];
+                };
+            };
+        };
+    };
+    create_11: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PromotionInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PromotionResponse"];
+                };
+            };
+        };
+    };
+    list_12: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelMemberResponse"];
+                };
+            };
+        };
+    };
+    create_12: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MemberInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MemberResponse"];
+                };
+            };
+        };
+    };
+    list_13: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelEventResponse"];
+                };
+            };
+        };
+    };
+    create_13: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EventInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["EventResponse"];
+                };
+            };
+        };
+    };
+    list_14: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelDonationResponse"];
+                };
+            };
+        };
+    };
+    create_14: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DonationInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DonationResponse"];
+                };
+            };
+        };
+    };
+    list_15: {
+        parameters: {
+            query?: {
+                donationId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelDonationItemResponse"];
+                };
+            };
+        };
+    };
+    create_15: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DonationItemInput"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DonationItemResponse"];
+                };
+            };
+        };
+    };
+    list_16: {
+        parameters: {
+            query: {
+                site?: string;
+                visible?: boolean;
+                search?: string;
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelImageResponse"];
+                };
+            };
+        };
+    };
+    create_16: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    metadata: components["schemas"]["ImageCreateRequest"];
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ImageDetailResponse"];
+                };
+            };
+        };
+    };
+    list_17: {
+        parameters: {
+            query: {
+                site?: string;
+                visible?: boolean;
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelDocumentResponse"];
+                };
+            };
+        };
+    };
+    create_17: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    metadata: components["schemas"]["DocumentCreateRequest"];
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DocumentResponse"];
+                };
+            };
+        };
+    };
+    assign: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DocumentSlotAssignRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DocumentSlotResponse"];
+                };
+            };
+        };
+    };
+    clear: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DocumentSlotResponse"];
+                };
+            };
+        };
+    };
+    list_18: {
+        parameters: {
+            query: {
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelAccountResponse"];
+                };
+            };
+        };
+    };
+    create_18: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountCreateRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AccountResponse"];
+                };
+            };
+        };
+    };
+    create_19: {
         parameters: {
             query?: never;
             header?: never;
@@ -4597,7 +5925,7 @@ export interface operations {
             };
         };
     };
-    unsubscribe: {
+    unsubscribe_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4689,7 +6017,7 @@ export interface operations {
             };
         };
     };
-    reviews: {
+    list_19: {
         parameters: {
             query?: {
                 page?: number;
@@ -4711,7 +6039,7 @@ export interface operations {
             };
         };
     };
-    review: {
+    submit_1: {
         parameters: {
             query?: never;
             header?: never;
@@ -4735,7 +6063,7 @@ export interface operations {
             };
         };
     };
-    inquiry: {
+    submit_2: {
         parameters: {
             query?: never;
             header?: never;
@@ -4805,7 +6133,7 @@ export interface operations {
             };
         };
     };
-    create_1: {
+    create_20: {
         parameters: {
             query?: never;
             header?: never;
@@ -4825,1216 +6153,6 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["SessionCreateResponse"];
-                };
-            };
-        };
-    };
-    unsubscribe_1: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["UnsubscribeResponse"];
-                };
-            };
-        };
-    };
-    requestConfirmation: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SubscriberEmailRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["SubscriptionResponse"];
-                };
-            };
-        };
-    };
-    listPromotions: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelPromotionResponse"];
-                };
-            };
-        };
-    };
-    createPromotion: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PromotionInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PromotionResponse"];
-                };
-            };
-        };
-    };
-    listProducts: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelZelglihofAdminProductResponse"];
-                };
-            };
-        };
-    };
-    createProduct: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ProductInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ZelglihofAdminProductResponse"];
-                };
-            };
-        };
-    };
-    archiveProduct: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ArchiveRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ZelglihofAdminProductResponse"];
-                };
-            };
-        };
-    };
-    listProductVariants: {
-        parameters: {
-            query?: {
-                productId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelProductVariantResponse"];
-                };
-            };
-        };
-    };
-    createProductVariant: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ProductVariantInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ProductVariantResponse"];
-                };
-            };
-        };
-    };
-    archiveProductVariant: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ArchiveRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ProductVariantResponse"];
-                };
-            };
-        };
-    };
-    cancelProductReservation: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReservationCancelRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ProductReservationResponse"];
-                };
-            };
-        };
-    };
-    list: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-                search?: string;
-                status?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PageResponseCampaignResponse"];
-                };
-            };
-        };
-    };
-    create_2: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CampaignRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CampaignResponse"];
-                };
-            };
-        };
-    };
-    test: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CampaignTestResponse"];
-                };
-            };
-        };
-    };
-    send: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["CampaignSendRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CampaignSendResponse"];
-                };
-            };
-        };
-    };
-    listArticles: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelArticleResponse"];
-                };
-            };
-        };
-    };
-    createArticle: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ArticleInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ArticleResponse"];
-                };
-            };
-        };
-    };
-    listArticleImages: {
-        parameters: {
-            query?: {
-                articleId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelArticleImageResponse"];
-                };
-            };
-        };
-    };
-    createArticleImage: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ArticleImageInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ArticleImageResponse"];
-                };
-            };
-        };
-    };
-    listShowcases: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelShowcaseResponse"];
-                };
-            };
-        };
-    };
-    createShowcase: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ShowcaseInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ShowcaseResponse"];
-                };
-            };
-        };
-    };
-    listShowcaseImages: {
-        parameters: {
-            query?: {
-                showcaseId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelShowcaseImageResponse"];
-                };
-            };
-        };
-    };
-    createShowcaseImage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ShowcaseImageInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ShowcaseImageResponse"];
-                };
-            };
-        };
-    };
-    listReviews: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelReviewResponse"];
-                };
-            };
-        };
-    };
-    createReview: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["ReviewInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ReviewResponse"];
-                };
-            };
-        };
-    };
-    listStoryImages: {
-        parameters: {
-            query?: {
-                storyId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelStoryImageResponse"];
-                };
-            };
-        };
-    };
-    createStoryImage: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StoryImageInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["StoryImageResponse"];
-                };
-            };
-        };
-    };
-    listStories: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelStoryResponse"];
-                };
-            };
-        };
-    };
-    createStory: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["StoryInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["StoryResponse"];
-                };
-            };
-        };
-    };
-    listPromotions_1: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelPromotionResponse"];
-                };
-            };
-        };
-    };
-    createPromotion_1: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["PromotionInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PromotionResponse"];
-                };
-            };
-        };
-    };
-    listMembers: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelMemberResponse"];
-                };
-            };
-        };
-    };
-    createMember: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["MemberInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MemberResponse"];
-                };
-            };
-        };
-    };
-    listEvents: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelEventResponse"];
-                };
-            };
-        };
-    };
-    createEvent: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EventInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["EventResponse"];
-                };
-            };
-        };
-    };
-    listDonations: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelDonationResponse"];
-                };
-            };
-        };
-    };
-    createDonation: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DonationInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DonationResponse"];
-                };
-            };
-        };
-    };
-    listDonationItems: {
-        parameters: {
-            query?: {
-                donationId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelDonationItemResponse"];
-                };
-            };
-        };
-    };
-    createDonationItem: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DonationItemInput"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DonationItemResponse"];
-                };
-            };
-        };
-    };
-    list_1: {
-        parameters: {
-            query: {
-                site?: string;
-                visible?: boolean;
-                search?: string;
-                pageable: components["schemas"]["Pageable"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelImageResponse"];
-                };
-            };
-        };
-    };
-    create_3: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "multipart/form-data": {
-                    metadata: components["schemas"]["ImageCreateRequest"];
-                    /** Format: binary */
-                    file: string;
-                };
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ImageDetailResponse"];
-                };
-            };
-        };
-    };
-    list_2: {
-        parameters: {
-            query: {
-                site?: string;
-                visible?: boolean;
-                pageable: components["schemas"]["Pageable"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelDocumentResponse"];
-                };
-            };
-        };
-    };
-    create_4: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: {
-            content: {
-                "multipart/form-data": {
-                    metadata: components["schemas"]["DocumentCreateRequest"];
-                    /** Format: binary */
-                    file: string;
-                };
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DocumentResponse"];
-                };
-            };
-        };
-    };
-    assign: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                key: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["DocumentSlotAssignRequest"];
-            };
-        };
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DocumentSlotResponse"];
-                };
-            };
-        };
-    };
-    clear: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                key: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DocumentSlotResponse"];
-                };
-            };
-        };
-    };
-    list_3: {
-        parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelAccountResponse"];
-                };
-            };
-        };
-    };
-    create_5: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["AccountCreateRequest"];
-            };
-        };
-        responses: {
-            /** @description Created */
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AccountResponse"];
                 };
             };
         };
@@ -6081,12 +6199,14 @@ export interface operations {
             };
         };
     };
-    get_2: {
+    get_20: {
         parameters: {
             query?: {
                 site?: string;
             };
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -6105,12 +6225,14 @@ export interface operations {
             };
         };
     };
-    delete_2: {
+    delete_20: {
         parameters: {
             query?: {
                 site?: string;
             };
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -6132,7 +6254,9 @@ export interface operations {
             query?: {
                 site?: string;
             };
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -6160,7 +6284,9 @@ export interface operations {
             query?: {
                 site?: string;
             };
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -6188,7 +6314,9 @@ export interface operations {
             query?: {
                 site?: string;
             };
-            header?: never;
+            header?: {
+                Authorization?: string;
+            };
             path: {
                 id: string;
             };
@@ -6207,6 +6335,562 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["DocumentResponse"];
+                };
+            };
+        };
+    };
+    list_20: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+                search?: string;
+                status?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PageResponseSubscriberResponse"];
+                };
+            };
+        };
+    };
+    get_21: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["SubscriberResponse"];
+                };
+            };
+        };
+    };
+    delete_21: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_21: {
+        parameters: {
+            query?: {
+                productId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelProductReservationResponse"];
+                };
+            };
+        };
+    };
+    list_22: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelZelglihofStudioInquiryResponse"];
+                };
+            };
+        };
+    };
+    delivery: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CampaignDeliveryResponse"];
+                };
+            };
+        };
+    };
+    list_23: {
+        parameters: {
+            query?: {
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelUncletStudioInquiryResponse"];
+                };
+            };
+        };
+    };
+    traffic: {
+        parameters: {
+            query: {
+                site: string;
+                days?: number;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["TrafficSummary"];
+                };
+            };
+        };
+    };
+    history: {
+        parameters: {
+            query: {
+                status?: string;
+                correlationId?: string;
+                pageable: components["schemas"]["Pageable"];
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelMessageResponse"];
+                };
+            };
+        };
+    };
+    get_22: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageDetailResponse"];
+                };
+            };
+        };
+    };
+    summary: {
+        parameters: {
+            query?: {
+                correlationId?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MessageSummaryResponse"];
+                };
+            };
+        };
+    };
+    list_24: {
+        parameters: {
+            query?: {
+                donationId?: string;
+                page?: string;
+                size?: string;
+                search?: string;
+                sort?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["PagedModelJublawomaStudioDonationCommitmentResponse"];
+                };
+            };
+        };
+    };
+    get_23: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["JublawomaStudioDonationCommitmentResponse"];
+                };
+            };
+        };
+    };
+    delete_22: {
+        parameters: {
+            query?: never;
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    list_25: {
+        parameters: {
+            query?: {
+                site?: string;
+                limit?: number;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuditEventResponse"][];
+                };
+            };
+        };
+    };
+    usage: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetUsageEntry"][];
+                };
+            };
+        };
+    };
+    content: {
+        parameters: {
+            query?: {
+                site?: string;
+                size?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    get_24: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DocumentResponse"];
+                };
+            };
+        };
+    };
+    delete_23: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    usage_1: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetUsageEntry"][];
+                };
+            };
+        };
+    };
+    content_1: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    list_26: {
+        parameters: {
+            query?: {
+                site?: string;
+            };
+            header?: {
+                Authorization?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DocumentSlotResponse"][];
                 };
             };
         };
@@ -6324,7 +7008,7 @@ export interface operations {
             };
         };
     };
-    showcases: {
+    list_27: {
         parameters: {
             query?: {
                 page?: number;
@@ -6346,7 +7030,7 @@ export interface operations {
             };
         };
     };
-    showcase: {
+    detail: {
         parameters: {
             query?: never;
             header?: never;
@@ -6584,80 +7268,6 @@ export interface operations {
             };
         };
     };
-    history: {
-        parameters: {
-            query: {
-                status?: string;
-                correlationId?: string;
-                pageable: components["schemas"]["Pageable"];
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelMessageResponse"];
-                };
-            };
-        };
-    };
-    get_3: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MessageDetailResponse"];
-                };
-            };
-        };
-    };
-    summary: {
-        parameters: {
-            query?: {
-                correlationId?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["MessageSummaryResponse"];
-                };
-            };
-        };
-    };
     current: {
         parameters: {
             query?: never;
@@ -6700,467 +7310,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
-        parameters: {
-            query?: {
-                page?: number;
-                size?: number;
-                search?: string;
-                status?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PageResponseSubscriberResponse"];
-                };
-            };
-        };
-    };
-    get_4: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["SubscriberResponse"];
-                };
-            };
-        };
-    };
-    delete_3: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    listProductReservations: {
-        parameters: {
-            query?: {
-                productId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelProductReservationResponse"];
-                };
-            };
-        };
-    };
-    listInquiries: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelZelglihofAdminInquiryResponse"];
-                };
-            };
-        };
-    };
-    delivery: {
-        parameters: {
-            query?: never;
-            header?: {
-                Authorization?: string;
-            };
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["CampaignDeliveryResponse"];
-                };
-            };
-        };
-    };
-    listInquiries_1: {
-        parameters: {
-            query?: {
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelUncletAdminInquiryResponse"];
-                };
-            };
-        };
-    };
-    traffic: {
-        parameters: {
-            query: {
-                site: string;
-                days?: number;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["TrafficSummary"];
-                };
-            };
-        };
-    };
-    listDonationCommitments: {
-        parameters: {
-            query?: {
-                donationId?: string;
-                page?: string;
-                size?: string;
-                search?: string;
-                sort?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["PagedModelJublawomaAdminDonationCommitmentResponse"];
-                };
-            };
-        };
-    };
-    getDonationCommitment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["JublawomaAdminDonationCommitmentResponse"];
-                };
-            };
-        };
-    };
-    deleteDonationCommitment: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    list_5: {
-        parameters: {
-            query?: {
-                site?: string;
-                limit?: number;
-            };
-            header?: {
-                Authorization?: string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AuditEventResponse"][];
-                };
-            };
-        };
-    };
-    usage: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AssetUsageEntry"][];
-                };
-            };
-        };
-    };
-    content: {
-        parameters: {
-            query?: {
-                site?: string;
-                size?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": string;
-                };
-            };
-        };
-    };
-    get_5: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DocumentResponse"];
-                };
-            };
-        };
-    };
-    delete_4: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description No Content */
-            204: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    usage_1: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["AssetUsageEntry"][];
-                };
-            };
-        };
-    };
-    content_1: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path: {
-                id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": string;
-                };
-            };
-        };
-    };
-    list_6: {
-        parameters: {
-            query?: {
-                site?: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["DocumentSlotResponse"][];
-                };
-            };
-        };
-    };
-    list_7: {
+    list_28: {
         parameters: {
             query?: never;
             header?: {

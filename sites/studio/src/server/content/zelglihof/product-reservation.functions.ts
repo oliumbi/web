@@ -45,11 +45,14 @@ export const listProductReservations = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ productId: idSchema.optional() }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/product-reservations", {
-				params: {
-					query: { ...pagedStringQuery(data), productId: data.productId },
+			platformForRequest().GET(
+				"/api/v1/studio/zelglihof/product-reservations",
+				{
+					params: {
+						query: { ...pagedStringQuery(data), productId: data.productId },
+					},
 				},
-			}),
+			),
 		);
 		return mapPage(page, reservationFromDto);
 	});
@@ -60,7 +63,7 @@ export const getProductReservation = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/zelglihof/product-reservations/{id}",
+				"/api/v1/studio/zelglihof/product-reservations/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);
@@ -79,7 +82,7 @@ export const updateProductReservation = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().PUT(
-				"/api/v1/admin/zelglihof/product-reservations/{id}",
+				"/api/v1/studio/zelglihof/product-reservations/{id}",
 				{
 					params: { path: { id: data.key.id } },
 					body: {
@@ -104,7 +107,7 @@ export const cancelProductReservation = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().POST(
-				"/api/v1/admin/zelglihof/product-reservations/{id}/cancel",
+				"/api/v1/studio/zelglihof/product-reservations/{id}/cancel",
 				{
 					params: { path: { id: data.key.id } },
 					body: {
@@ -123,7 +126,7 @@ export const deleteProductReservation = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/zelglihof/product-reservations/{id}",
+				"/api/v1/studio/zelglihof/product-reservations/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);

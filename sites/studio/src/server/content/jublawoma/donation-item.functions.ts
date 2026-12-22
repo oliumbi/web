@@ -45,7 +45,7 @@ export const listDonationItems = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ donationId: idSchema }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/donation-items", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/donation-items", {
 				params: {
 					query: { ...pagedStringQuery(data), donationId: data.donationId },
 				},
@@ -59,7 +59,7 @@ export const getDonationItem = createServerFn({ method: "GET" })
 	.validator(donationItemKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/donation-items/{id}", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/donation-items/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -71,7 +71,7 @@ export const createDonationItem = createServerFn({ method: "POST" })
 	.validator(donationItemInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/donation-items", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/donation-items", {
 				body: donationItemBody(data),
 			}),
 		);
@@ -89,7 +89,7 @@ export const updateDonationItem = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/jublawoma/donation-items/{id}", {
+			platformForRequest().PUT("/api/v1/studio/jublawoma/donation-items/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: donationItemBody(data.values),
@@ -106,7 +106,7 @@ export const deleteDonationItem = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/jublawoma/donation-items/{id}",
+				"/api/v1/studio/jublawoma/donation-items/{id}",
 				{ params: { path: { id: data.id } } },
 			),
 		);

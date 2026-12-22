@@ -45,7 +45,7 @@ export const listPromotions = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/promotions", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/promotions", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -57,7 +57,7 @@ export const getPromotion = createServerFn({ method: "GET" })
 	.validator(promotionKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/promotions/{id}", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/promotions/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -69,7 +69,7 @@ export const createPromotion = createServerFn({ method: "POST" })
 	.validator(promotionInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/promotions", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/promotions", {
 				body: promotionBody(data),
 			}),
 		);
@@ -87,7 +87,7 @@ export const updatePromotion = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/jublawoma/promotions/{id}", {
+			platformForRequest().PUT("/api/v1/studio/jublawoma/promotions/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: promotionBody(data.values),
@@ -103,7 +103,7 @@ export const deletePromotion = createServerFn({ method: "POST" })
 	.validator(promotionKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/jublawoma/promotions/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/jublawoma/promotions/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

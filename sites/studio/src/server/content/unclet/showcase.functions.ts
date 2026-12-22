@@ -49,7 +49,7 @@ export const listShowcases = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/showcases", {
+			platformForRequest().GET("/api/v1/studio/unclet/showcases", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -61,7 +61,7 @@ export const getShowcase = createServerFn({ method: "GET" })
 	.validator(showcaseKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/showcases/{id}", {
+			platformForRequest().GET("/api/v1/studio/unclet/showcases/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -73,7 +73,7 @@ export const createShowcase = createServerFn({ method: "POST" })
 	.validator(showcaseInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/unclet/showcases", {
+			platformForRequest().POST("/api/v1/studio/unclet/showcases", {
 				body: showcaseBody(data),
 			}),
 		);
@@ -91,7 +91,7 @@ export const updateShowcase = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/unclet/showcases/{id}", {
+			platformForRequest().PUT("/api/v1/studio/unclet/showcases/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: showcaseBody(data.values),
@@ -107,7 +107,7 @@ export const deleteShowcase = createServerFn({ method: "POST" })
 	.validator(showcaseKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/unclet/showcases/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/unclet/showcases/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

@@ -38,7 +38,7 @@ export const listShowcaseImages = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ showcaseId: idSchema }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/unclet/showcase-images", {
+			platformForRequest().GET("/api/v1/studio/unclet/showcase-images", {
 				params: {
 					query: { ...pagedStringQuery(data), showcaseId: data.showcaseId },
 				},
@@ -53,7 +53,7 @@ export const getShowcaseImage = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/unclet/showcase-images/{showcaseId}/{imageId}",
+				"/api/v1/studio/unclet/showcase-images/{showcaseId}/{imageId}",
 				{
 					params: {
 						path: {
@@ -72,7 +72,7 @@ export const createShowcaseImage = createServerFn({ method: "POST" })
 	.validator(showcaseImageInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/unclet/showcase-images", {
+			platformForRequest().POST("/api/v1/studio/unclet/showcase-images", {
 				body: showcaseImageBody(data),
 			}),
 		);
@@ -91,7 +91,7 @@ export const updateShowcaseImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().PUT(
-				"/api/v1/admin/unclet/showcase-images/{showcaseId}/{imageId}",
+				"/api/v1/studio/unclet/showcase-images/{showcaseId}/{imageId}",
 				{
 					params: {
 						path: {
@@ -115,7 +115,7 @@ export const deleteShowcaseImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/unclet/showcase-images/{showcaseId}/{imageId}",
+				"/api/v1/studio/unclet/showcase-images/{showcaseId}/{imageId}",
 				{
 					params: {
 						path: {

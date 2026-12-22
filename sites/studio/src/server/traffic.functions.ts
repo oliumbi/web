@@ -32,7 +32,7 @@ export const listTraffic = createServerFn({ method: "GET" })
 	.validator(z.object({ site: siteSchema }))
 	.handler(async ({ data }) => {
 		const summary = await dataOf(
-			platformForRequest().GET("/api/v1/admin/traffic", {
+			platformForRequest().GET("/api/v1/studio/traffic", {
 				params: { query: { site: data.site, days: 30 } },
 			}),
 		);

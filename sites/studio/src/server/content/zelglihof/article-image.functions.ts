@@ -38,7 +38,7 @@ export const listArticleImages = createServerFn({ method: "GET" })
 	.validator(pageSchema.extend({ articleId: idSchema }))
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/zelglihof/article-images", {
+			platformForRequest().GET("/api/v1/studio/zelglihof/article-images", {
 				params: {
 					query: { ...pagedStringQuery(data), articleId: data.articleId },
 				},
@@ -53,7 +53,7 @@ export const getArticleImage = createServerFn({ method: "GET" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().GET(
-				"/api/v1/admin/zelglihof/article-images/{articleId}/{imageId}",
+				"/api/v1/studio/zelglihof/article-images/{articleId}/{imageId}",
 				{
 					params: {
 						path: { articleId: data.articleId, imageId: data.imageId },
@@ -69,7 +69,7 @@ export const createArticleImage = createServerFn({ method: "POST" })
 	.validator(articleImageInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/zelglihof/article-images", {
+			platformForRequest().POST("/api/v1/studio/zelglihof/article-images", {
 				body: articleImageBody(data),
 			}),
 		);
@@ -88,7 +88,7 @@ export const updateArticleImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
 			platformForRequest().PUT(
-				"/api/v1/admin/zelglihof/article-images/{articleId}/{imageId}",
+				"/api/v1/studio/zelglihof/article-images/{articleId}/{imageId}",
 				{
 					params: {
 						path: {
@@ -112,7 +112,7 @@ export const deleteArticleImage = createServerFn({ method: "POST" })
 	.handler(async ({ data }) => {
 		await dataOf(
 			platformForRequest().DELETE(
-				"/api/v1/admin/zelglihof/article-images/{articleId}/{imageId}",
+				"/api/v1/studio/zelglihof/article-images/{articleId}/{imageId}",
 				{
 					params: {
 						path: { articleId: data.articleId, imageId: data.imageId },

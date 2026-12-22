@@ -41,7 +41,7 @@ export const listMembers = createServerFn({ method: "GET" })
 	.validator(pageSchema)
 	.handler(async ({ data }) => {
 		const page = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/members", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/members", {
 				params: { query: pagedStringQuery(data) },
 			}),
 		);
@@ -53,7 +53,7 @@ export const getMember = createServerFn({ method: "GET" })
 	.validator(memberKeySchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().GET("/api/v1/admin/jublawoma/members/{id}", {
+			platformForRequest().GET("/api/v1/studio/jublawoma/members/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);
@@ -65,7 +65,7 @@ export const createMember = createServerFn({ method: "POST" })
 	.validator(memberInputSchema)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().POST("/api/v1/admin/jublawoma/members", {
+			platformForRequest().POST("/api/v1/studio/jublawoma/members", {
 				body: memberBody(data),
 			}),
 		);
@@ -83,7 +83,7 @@ export const updateMember = createServerFn({ method: "POST" })
 	)
 	.handler(async ({ data }) => {
 		const dto = await dataOf(
-			platformForRequest().PUT("/api/v1/admin/jublawoma/members/{id}", {
+			platformForRequest().PUT("/api/v1/studio/jublawoma/members/{id}", {
 				params: { path: { id: data.key.id } },
 				body: {
 					values: memberBody(data.values),
@@ -99,7 +99,7 @@ export const deleteMember = createServerFn({ method: "POST" })
 	.validator(memberKeySchema)
 	.handler(async ({ data }) => {
 		await dataOf(
-			platformForRequest().DELETE("/api/v1/admin/jublawoma/members/{id}", {
+			platformForRequest().DELETE("/api/v1/studio/jublawoma/members/{id}", {
 				params: { path: { id: data.id } },
 			}),
 		);

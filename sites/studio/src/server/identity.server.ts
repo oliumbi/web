@@ -30,7 +30,7 @@ export const identity = {
 	},
 	listAccounts() {
 		return dataOf(
-			platformForRequest().GET("/api/v1/admin/accounts", {
+			platformForRequest().GET("/api/v1/studio/accounts", {
 				params: { query: { pageable: { size: 100 } } },
 				querySerializer: { object: { style: "form", explode: true } },
 			}),
@@ -38,14 +38,14 @@ export const identity = {
 	},
 	getAccount(id: string) {
 		return dataOf(
-			platformForRequest().GET("/api/v1/admin/accounts/{accountId}", {
+			platformForRequest().GET("/api/v1/studio/accounts/{accountId}", {
 				params: { path: { accountId: id } },
 			}),
 		);
 	},
 	createAccount(input: { name: string; email: string; password: string }) {
 		return dataOf(
-			platformForRequest().POST("/api/v1/admin/accounts", { body: input }),
+			platformForRequest().POST("/api/v1/studio/accounts", { body: input }),
 		);
 	},
 	updateProfile(id: string, input: { name: string; email: string }) {
@@ -59,7 +59,7 @@ export const identity = {
 		input: { name: string; email: string; enabled: boolean },
 	) {
 		return dataOf(
-			platformForRequest().PUT("/api/v1/admin/accounts/{accountId}", {
+			platformForRequest().PUT("/api/v1/studio/accounts/{accountId}", {
 				params: { path: { accountId: id } },
 				body: input,
 			}),
@@ -67,14 +67,14 @@ export const identity = {
 	},
 	deleteAccount(id: string) {
 		return platformForRequest()
-			.DELETE("/api/v1/admin/accounts/{accountId}", {
+			.DELETE("/api/v1/studio/accounts/{accountId}", {
 				params: { path: { accountId: id } },
 			})
 			.then(() => undefined);
 	},
 	changePassword(id: string, password: string) {
 		return platformForRequest()
-			.PUT("/api/v1/admin/accounts/{accountId}/password", {
+			.PUT("/api/v1/studio/accounts/{accountId}/password", {
 				params: { path: { accountId: id } },
 				body: { password },
 			})
@@ -87,7 +87,7 @@ export const identity = {
 	},
 	grantPermission(id: string, permission: string) {
 		return platformForRequest()
-			.PUT("/api/v1/admin/accounts/{accountId}/permissions", {
+			.PUT("/api/v1/studio/accounts/{accountId}/permissions", {
 				params: { path: { accountId: id } },
 				body: { permission },
 			})
@@ -95,7 +95,7 @@ export const identity = {
 	},
 	revokePermission(id: string, permission: string) {
 		return platformForRequest()
-			.DELETE("/api/v1/admin/accounts/{accountId}/permissions", {
+			.DELETE("/api/v1/studio/accounts/{accountId}/permissions", {
 				params: { path: { accountId: id } },
 				body: { permission },
 			})
