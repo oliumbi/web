@@ -26,17 +26,19 @@ Accepted directions from the split ADRs and repo-local decisions.
   properties may be absent/null to match Spring's generated schemas; Zelglihof's
   local `parsePlatform` view-model schemas remain as extra mapping guards.
   Non-JSON asset/document streams skip JSON validation.
-- Rate-limit/error direction (accepted 2026-12-23, web side implemented):
-  edge/Caddy/web limit browser traffic; platform adds app-level limits with a
-  distinct rate-limit error code (`rate.limited`); web maps HTTP 429 or that code
-  to `AppError("rate-limited")` and renders a distinct rate-limit page/login
-  message instead of `unavailable`. Platform app-level limits themselves remain
-  open in `platform`/`infrastructure`.
-- Design tokens/fonts consume a tagged exported design artifact with
-  version/checksum parity once publishing is implemented; inline copies remain
-  interim. `pnpm check:design-tokens` (in workspace/full verification) checks
-  Studio/Oliumbi dark semantic color tokens against sibling design v0.19;
-  `study` and `cv` token scripts check byte-identical copies.
+- Rate-limit/error direction (accepted 2026-12-23): edge/Caddy/web limit browser
+  traffic; platform adds app-level limits with a distinct rate-limit error code
+  (`rate.limited`); web maps HTTP 429 or that code to `AppError("rate-limited")`
+  and renders a distinct rate-limit page/login message instead of `unavailable`.
+  Platform app-level limits are implemented; Caddy edge limits and trusted
+  client-IP forwarding remain infrastructure extraction work.
+- Design tokens/fonts pin the tagged design artifact: `design.lock.json` pins
+  design.oliumbi `v0.19.0` and `tokens/tokens.css` sha256;
+  `pnpm check:design-tokens` (in workspace/full verification) verifies the
+  sibling `../design` (or `DESIGN_TOKENS_DIR`) tokens file against the pin, then
+  checks Studio/Oliumbi dark semantic color tokens. `study` and `cv` pin their
+  copied token files the same way; bump `design.lock.json` together with copies
+  when adopting a new design version.
 - Public site server functions map platform DTOs into the existing view-model
   shapes so UI behavior and copy stay stable during the split.
 - `PLATFORM_TIMEOUT_MS` defaults to 5 seconds so platform outages fail fast on

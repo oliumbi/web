@@ -6,6 +6,7 @@
  *
  * Usage: node scripts/check-design-tokens.mjs
  */
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,7 +15,25 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const designDir = process.env.DESIGN_TOKENS_DIR || path.resolve(ROOT, "..", "design", "tokens");
 const designPath = path.join(designDir, "tokens.css");
 if (!existsSync(designPath)) {
-	console.error(`design tokens not found at ${designPath}; set DESIGN_TOKENS_DIR to the design checkout`);
+	console.error(`design tokens not found at ${designPath}; set DESIGN_TOKENS_DIR to the pinned design.oliumbi tokens`);
+	process.exit(1);
+}
+const lockPath = path.join(ROOT, "design.lock.json");
+if (!existsSync(lockPath)) {
+	console.error(`missing ${lockPath}; pin design.oliumbi version and checksums`);
+	process.exit(1);
+}
+const lock = JSON.parse(readFileSync(lockPath, "utf8"));
+const expectedHash = lock.files?.["tokens/tokens.css"];
+if (lock.design !== "design.oliumbi" || typeof lock.version !== "string" || typeof expectedHash !== "string") {
+	console.error(`${lockPath} must pin design.oliumbi version and tokens/tokens.css sha256`);
+	process.exit(1);
+}
+const designHash = createHash("sha256").update(readFileSync(designPath)).digest("hex");
+if (designHash !== expectedHash) {
+	console.error(
+		`design tokens at ${designPath} do not match pinned design.oliumbi v${lock.version} (expected ${expectedHash.slice(0, 12)}…, got ${designHash.slice(0, 12)}…); update web/design.lock.json when adopting a new design version`,
+	);
 	process.exit(1);
 }
 
