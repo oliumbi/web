@@ -1,12 +1,12 @@
 import { Button } from "@base-ui/react/button";
-import { isAppError } from "@oliumbi/contracts";
+import { isAppError, isPlatformUnavailable } from "@oliumbi/contracts";
 import { m } from "@oliumbi/i18n/messages";
 import { useRouter, useRouterState } from "@tanstack/react-router";
 
 export function PageError({ error }: { error?: unknown }) {
 	const router = useRouter();
 	const pending = useRouterState({ select: (state) => state.isLoading });
-	const degraded = isAppError(error) && error.code === "unavailable";
+	const degraded = isPlatformUnavailable(error);
 	const rateLimited = isAppError(error) && error.code === "rate-limited";
 
 	return (

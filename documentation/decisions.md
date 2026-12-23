@@ -44,6 +44,11 @@ Accepted directions from the split ADRs and repo-local decisions.
 - `AppError` identity is structural across the TanStack server-function boundary:
   `isAppError` accepts any `Error` with a known code because Seroval reconstructs
   errors without the class prototype. Wire identity is `code`, not JS class.
+  TanStack SSR route errors additionally dehydrate as plain
+  `Error(message)` without custom properties; degraded-mode detection uses
+  `isPlatformUnavailable(error)` (code `unavailable` or the stable
+  `Platform is unavailable` message) so initial SSR hydration keeps the
+  disclosed degraded state (verified by `degraded-smoke.mjs`).
 - CSRF is explicit in every site's `src/start.ts` via `createCsrfMiddleware`;
   Studio's plain login route uses the shared same-origin request helper.
 - Session cookies are secure by default (`STUDIO_SECURE_COOKIES` defaults true);

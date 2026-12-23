@@ -6,6 +6,7 @@ import {
 	deriveErrorCode,
 	errorCode,
 	isAppError,
+	isPlatformUnavailable,
 	mapErrors,
 	toAppError,
 } from "../../packages/contracts/src";
@@ -25,6 +26,22 @@ test("statuses map to stable web error codes", () => {
 	assert.equal(deriveErrorCode(500), "internal");
 	assert.equal(deriveErrorCode(400), "validation");
 	assert.equal(deriveErrorCode(422), "validation");
+});
+
+test("platform unavailable is recognized after SSR serialization loses custom error code", () => {
+	assert.equal(
+		isPlatformUnavailable(new AppError("unavailable", "down")),
+		true,
+	);
+	assert.equal(
+		isPlatformUnavailable(new Error("Platform is unavailable")),
+		true,
+	);
+	assert.equal(isPlatformUnavailable(new Error("Other error")), false);
+	assert.equal(
+		isPlatformUnavailable(new AppError("internal", "Platform is unavailable")),
+		false,
+	);
 });
 
 test("AppError preserves code, request id, detail and field errors", () => {

@@ -1,9 +1,9 @@
-import { isAppError } from "@oliumbi/contracts";
+import { isAppError, isPlatformUnavailable } from "@oliumbi/contracts";
 import { useRouter } from "@tanstack/react-router";
 
 export function PageError({ error }: { error?: unknown }) {
 	const router = useRouter();
-	const degraded = isAppError(error) && error.code === "unavailable";
+	const degraded = isPlatformUnavailable(error);
 	const rateLimited = isAppError(error) && error.code === "rate-limited";
 	return (
 		<div className="frame">

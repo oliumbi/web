@@ -71,6 +71,18 @@ export function isAppError(error: unknown): error is AppError {
 	);
 }
 
+const PLATFORM_UNAVAILABLE_MESSAGE = "Platform is unavailable";
+
+// TanStack SSR serializes route errors as plain Error(message) without custom
+// code properties, so initial degraded rendering must recognize the stable
+// platform-client unavailable message in addition to the typed code.
+export function isPlatformUnavailable(error: unknown): boolean {
+	if (isAppError(error)) return error.code === "unavailable";
+	return (
+		error instanceof Error && error.message === PLATFORM_UNAVAILABLE_MESSAGE
+	);
+}
+
 // The code of a failure as a caller sees it after any boundary: typed errors
 // carry their code, everything else is an unclassified internal failure.
 export function errorCode(error: unknown): ErrorCode {
