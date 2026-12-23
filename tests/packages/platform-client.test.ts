@@ -74,6 +74,7 @@ test("maps auth and stale conflicts to stable web error codes", async () => {
 		{ status: 404, code: "resource.not_found", expected: "not-found" },
 		{ status: 409, code: "conflict.stale", expected: "conflict" },
 		{ status: 409, code: "asset.in_use", expected: "conflict" },
+		{ status: 429, code: "rate.limited", expected: "rate-limited" },
 		{ status: 503, code: "internal.unexpected", expected: "unavailable" },
 	] as const;
 	for (const item of cases) {
@@ -99,6 +100,46 @@ test("maps auth and stale conflicts to stable web error codes", async () => {
 				error instanceof AppError && error.code === item.expected,
 		);
 	}
+});
+
+test("validates successful JSON responses against the OpenAPI contract", async () => {
+	const client = createPlatformClient({
+		baseUrl: () => "http://platform.test",
+		fetch: async () => Response.json({ items: [], nextPage: null }),
+	});
+	const result = await client.GET("/api/v1/public/jublawoma/events");
+	assert.equal(result.response.status, 200);
+	assert.deepEqual(result.data, { items: [], nextPage: null });
+
+	const invalid = createPlatformClient({
+		baseUrl: () => "http://platform.test",
+		fetch: async () => Response.json({ items: "not-an-array" }),
+	});
+	await assert.rejects(
+		() => invalid.GET("/api/v1/public/jublawoma/events"),
+		(error: unknown) => {
+			assert.ok(error instanceof AppError);
+			assert.equal(error.code, "internal");
+			assert.match(error.detail ?? "", /^response\.validation/);
+			return true;
+		},
+	);
+});
+
+test("skips runtime schema validation for non-JSON responses", async () => {
+	const client = createPlatformClient({
+		baseUrl: () => "http://platform.test",
+		fetch: async () =>
+			new Response(new Uint8Array([1, 2, 3]), {
+				status: 200,
+				headers: { "content-type": "image/png" },
+			}),
+	});
+	const result = await client.GET("/api/v1/public/assets/images/{id}", {
+		params: { path: { id: "00000000-0000-0000-0000-000000000001" } },
+		parseAs: "stream",
+	});
+	assert.equal(result.response.status, 200);
 });
 
 test("transport failures become retryable unavailable errors", async () => {

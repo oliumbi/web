@@ -20,7 +20,7 @@ test("statuses map to stable web error codes", () => {
 	assert.equal(deriveErrorCode(403), "forbidden");
 	assert.equal(deriveErrorCode(404), "not-found");
 	assert.equal(deriveErrorCode(409), "conflict");
-	assert.equal(deriveErrorCode(429), "unavailable");
+	assert.equal(deriveErrorCode(429), "rate-limited");
 	assert.equal(deriveErrorCode(503), "unavailable");
 	assert.equal(deriveErrorCode(500), "internal");
 	assert.equal(deriveErrorCode(400), "validation");
@@ -65,7 +65,7 @@ test("unknown failures map to a safe internal error", () => {
 test("field errors still win as validation unless the status is more specific", () => {
 	assert.equal(deriveErrorCode(200, true), "validation");
 	assert.equal(deriveErrorCode(409, true), "conflict");
-	assert.equal(deriveErrorCode(429), "unavailable");
+	assert.equal(deriveErrorCode(429), "rate-limited");
 	assert.equal(deriveErrorCode(502), "unavailable");
 	assert.equal(deriveErrorCode(504), "unavailable");
 	assert.equal(deriveErrorCode(501), "internal");

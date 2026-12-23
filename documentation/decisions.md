@@ -18,15 +18,20 @@ Accepted directions from the split ADRs and repo-local decisions.
 
 - `packages/{site}-data` keep only pure content types and form validation
   schemas used by UI; repositories/services moved to platform.
-- Runtime response validation (accepted 2026-12-23): every platform response
-  crossing into web is validated against a runtime schema consistently across
-  all sites and Studio (Zelglihof's `parsePlatform` pattern is the baseline);
-  invalid/unexpected shapes map to the generic AppError fallback, never a raw
-  object. Implementation across Jublawoma/Uncle-T/Studio is open work.
-- Rate-limit/error direction (accepted 2026-12-23): edge/Caddy/web limit browser
-  traffic; platform adds app-level limits with a distinct rate-limit error code;
-  web maps that code to a dedicated rate-limit UX instead of `unavailable`
-  (currently 429 maps to `unavailable` in `platform-client`).
+- Runtime response validation (accepted and implemented 2026-12-23): every
+  successful JSON platform response is validated centrally in
+  `@oliumbi/platform-client` (`src/validate.ts`) against the checked-in OpenAPI
+  schemas; invalid JSON/shapes throw `AppError("internal", ...)` with
+  `detail` `response.invalid-json` / `response.validation: ...`. Optional
+  properties may be absent/null to match Spring's generated schemas; Zelglihof's
+  local `parsePlatform` view-model schemas remain as extra mapping guards.
+  Non-JSON asset/document streams skip JSON validation.
+- Rate-limit/error direction (accepted 2026-12-23, web side implemented):
+  edge/Caddy/web limit browser traffic; platform adds app-level limits with a
+  distinct rate-limit error code (`rate.limited`); web maps HTTP 429 or that code
+  to `AppError("rate-limited")` and renders a distinct rate-limit page/login
+  message instead of `unavailable`. Platform app-level limits themselves remain
+  open in `platform`/`infrastructure`.
 - Design tokens/fonts consume a tagged exported design artifact with
   version/checksum parity once publishing is implemented; inline copies remain
   interim.

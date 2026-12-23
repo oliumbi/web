@@ -19,7 +19,16 @@ export function LoginView() {
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(credentials),
 			});
-			if (!response.ok) throw new Error("Login failed");
+			if (!response.ok) {
+				const body = (await response.json().catch(() => null)) as {
+					error?: string;
+				} | null;
+				throw new Error(
+					response.status === 429 || body?.error === "rate-limited"
+						? "rate-limited"
+						: "Login failed",
+				);
+			}
 			return response.json();
 		},
 		onSuccess: () => router.invalidate(),
@@ -86,7 +95,12 @@ export function LoginView() {
 						    never moves when sign-in fails or the error clears. */}
 						<div className="min-h-[7rem]">
 							<Alert tone="error">
-								{mutation.isError ? m.studio_login_error() : null}
+								{mutation.isError
+									? mutation.error instanceof Error &&
+										mutation.error.message === "rate-limited"
+										? m.studio_login_rate_limited()
+										: m.studio_login_error()
+									: null}
 							</Alert>
 						</div>
 					</div>

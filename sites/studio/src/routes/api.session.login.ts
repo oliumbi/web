@@ -44,9 +44,11 @@ export const Route = createFileRoute("/api/session/login")({
 							? 401
 							: failure.code === "validation"
 								? 400
-								: failure.code === "unavailable"
-									? 503
-									: 500;
+								: failure.code === "rate-limited"
+									? 429
+									: failure.code === "unavailable"
+										? 503
+										: 500;
 					return Response.json({ error: failure.code }, { status });
 				}
 			},

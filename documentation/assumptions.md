@@ -30,7 +30,7 @@ Assumptions made while extracting `web` locally from `apps/web`:
   error round-trips, same-origin request checks and degraded/static routes;
   domain integration/concurrency tests live in platform. The suite is grouped by
   ownership under `tests/packages`, `tests/sites` and `tests/studio`; current
-  baseline is 145 tests with built-in Node coverage around 81.4% line / 82.6%
+  baseline is 147 tests with built-in Node coverage around 81.4% line / 82.6%
   branch / 79.5% functions over loaded modules (`pnpm test:coverage`). A full
   browser E2E harness against live platform is a remaining gap. Manual local
   smoke verification covered public pages, Studio login/session cookie flow,

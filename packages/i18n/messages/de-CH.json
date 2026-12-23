@@ -1130,5 +1130,8 @@
   "zelglihof_variant_stock_remaining": "Noch {quantity} verfügbar",
   "platform_unavailable_title": "Inhalte sind gerade nicht verfügbar.",
   "platform_unavailable_description": "Die Website ist erreichbar, aber die dynamischen Inhalte können gerade nicht geladen werden. Bitte versuche es später erneut.",
-  "platform_degraded_notice": "Einige Inhalte sind vorübergehend nicht verfügbar."
+  "platform_degraded_notice": "Einige Inhalte sind vorübergehend nicht verfügbar.",
+  "rate_limited_title": "Zu viele Anfragen.",
+  "rate_limited_description": "Bitte warte einen kurzen Moment und versuche es dann erneut.",
+  "studio_login_rate_limited": "Zu viele Anmeldeversuche. Bitte warte einen Moment."
 }

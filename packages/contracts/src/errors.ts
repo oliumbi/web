@@ -9,6 +9,7 @@ export type ErrorCode =
 	| "not-found"
 	| "conflict"
 	| "validation"
+	| "rate-limited"
 	| "unavailable"
 	| "internal";
 
@@ -51,6 +52,7 @@ const ERROR_CODES = new Set<ErrorCode>([
 	"not-found",
 	"conflict",
 	"validation",
+	"rate-limited",
 	"unavailable",
 	"internal",
 ]);
@@ -86,8 +88,8 @@ export function deriveErrorCode(
 	if (status === 403) return "forbidden";
 	if (status === 404) return "not-found";
 	if (status === 409) return "conflict";
-	if (status === 429 || status === 502 || status === 503 || status === 504)
-		return "unavailable";
+	if (status === 429) return "rate-limited";
+	if (status === 502 || status === 503 || status === 504) return "unavailable";
 	if (status >= 500) return "internal";
 	if (status === 400 || status === 422 || hasFieldErrors) return "validation";
 	return "internal";

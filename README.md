@@ -82,8 +82,10 @@ Platform owns the OpenAPI contract at `../platform/openapi/openapi-v1.json`.
 `packages/platform-client/openapi-v1.json` is the checked-in copy used to
 generate `packages/platform-client/src/schema.d.ts`; sync it when platform
 publishes contract changes and regenerate. `@oliumbi/platform-client` wraps
-`openapi-fetch` with platform error-envelope → typed `AppError` mapping and
-bearer token forwarding.
+`openapi-fetch` with platform error-envelope → typed `AppError` mapping, bearer
+token forwarding and runtime validation of every successful JSON response against
+the checked-in OpenAPI schemas (invalid shapes become generic `internal`
+AppErrors). Non-JSON streams (asset/document proxies) skip JSON validation.
 
 ## Documentation
 

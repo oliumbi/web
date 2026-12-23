@@ -10,16 +10,23 @@ export function PageError({ error }: { error?: unknown }) {
 	const router = useRouter();
 	const pending = useRouterState({ select: (state) => state.isLoading });
 	const degraded = isAppError(error) && error.code === "unavailable";
+	const rateLimited = isAppError(error) && error.code === "rate-limited";
 
 	return (
 		<MessageScreen brand={<StudioBrand />}>
 			<Title as="h1">
-				{degraded ? m.platform_unavailable_title() : m.page_error_title()}
+				{degraded
+					? m.platform_unavailable_title()
+					: rateLimited
+						? m.rate_limited_title()
+						: m.page_error_title()}
 			</Title>
 			<Body>
 				{degraded
 					? m.platform_unavailable_description()
-					: m.page_error_description()}
+					: rateLimited
+						? m.rate_limited_description()
+						: m.page_error_description()}
 			</Body>
 			<div className="flex flex-wrap gap-3">
 				<Button

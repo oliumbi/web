@@ -1,6 +1,7 @@
 import { AppError, type ErrorCode } from "@oliumbi/contracts";
 import createClient, { type Middleware } from "openapi-fetch";
 import type { components, paths } from "./schema";
+import { validatePlatformResponse } from "./validate";
 
 export type { components, paths } from "./schema";
 
@@ -32,16 +33,17 @@ function codeForStatus(status: number): ErrorCode {
 	if (status === 403) return "forbidden";
 	if (status === 404) return "not-found";
 	if (status === 409) return "conflict";
-	if (status === 429 || status === 502 || status === 503 || status === 504)
-		return "unavailable";
+	if (status === 429) return "rate-limited";
+	if (status === 502 || status === 503 || status === 504) return "unavailable";
 	if (status >= 500) return "internal";
 	if (status === 400 || status === 422) return "validation";
 	return "internal";
 }
 
 function codeForPlatformError(code: string, status: number): ErrorCode {
-	if (status === 429 || status === 502 || status === 503 || status === 504)
-		return "unavailable";
+	if (status === 502 || status === 503 || status === 504) return "unavailable";
+	if (status === 429 || code === "rate.limited" || code === "rate_limited")
+		return "rate-limited";
 	if (code === "auth.unauthorized") return "unauthorized";
 	if (code === "auth.forbidden") return "forbidden";
 	if (code === "resource.not_found" || code === "identity.not_found")
@@ -100,6 +102,44 @@ export function createPlatformClient(options: PlatformClientOptions) {
 			return response;
 		},
 	};
+	const validation: Middleware = {
+		async onResponse({ request, response, schemaPath }) {
+			const contentType = response.headers.get("content-type") ?? "";
+			if (!contentType.toLowerCase().includes("json")) return response;
+			const contentLength = response.headers.get("content-length");
+			if (response.status === 204 || contentLength === "0") return response;
+			const text = await response.clone().text();
+			if (!text.trim()) return response;
+			let body: unknown;
+			try {
+				body = JSON.parse(text);
+			} catch {
+				throw new AppError(
+					"internal",
+					"Platform returned an unexpected response",
+					{
+						detail: "response.invalid-json",
+					},
+				);
+			}
+			const problems = validatePlatformResponse(
+				request.method,
+				schemaPath,
+				response.status,
+				body,
+			);
+			if (problems.length) {
+				throw new AppError(
+					"internal",
+					"Platform returned an unexpected response",
+					{
+						detail: `response.validation: ${problems[0]}`,
+					},
+				);
+			}
+			return response;
+		},
+	};
 	const client = createClient<paths>({
 		baseUrl: options.baseUrl(),
 		fetch: async (request: Request) => {
@@ -117,7 +157,7 @@ export function createPlatformClient(options: PlatformClientOptions) {
 			}
 		},
 	});
-	client.use(auth, errors);
+	client.use(auth, validation, errors);
 	return client;
 }
 
