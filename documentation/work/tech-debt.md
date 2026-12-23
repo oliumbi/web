@@ -8,3 +8,8 @@ Structural debt and accepted trade-offs for `web`.
 | WTD-02 | Validation duplication | Low | UX Zod validation mirrors platform rules; add parity regression checks tracked in `open-work.md`, keep platform authoritative. |
 | WTD-03 | Generic field-error fallback | Low | Platform field codes are not fully translated in forms; implement mapping or accept fallback in ADR-005 debt register. |
 | WTD-04 | Shared CSRF/session snippets | Low | `start.ts` middleware and secure-cookie helper are duplicated per site; sites stay independent by design, revisit only if the middleware needs a shared package. |
+| WTD-05 | Manual OpenAPI copy | High | The checked-in platform spec copy can drift from `platform`; owned by workspace parity checks in `infrastructure` plus platform breaking-change gate. |
+| WTD-06 | Inconsistent response validation | Medium | Only Zelglihof runtime-validates platform responses; other sites/Studio trust generated types. Pick one boundary guarantee before cutover. |
+| WTD-07 | Sibling-path and archive references | Medium | Docs/AGENTS point at `../apps`, `../platform`, `../infrastructure` and `../standards`; isolated checkouts and the eventual `apps` archive need stable links/workspace bootstrap. |
+| WTD-08 | Stale copied Studio contract | Low | `sites/studio/DESIGN.md` describes the old monolith services/roles/test counts; refresh or mark historical. |
+| WTD-09 | Font/third-party notices | Low | `LICENSE` (MIT) and `THIRD-PARTY-NOTICES.md` + `third-party/fonts-OFL.txt` were added; keep them with bundled font changes. |

@@ -89,6 +89,8 @@ bearer token forwarding.
 
 - [documentation/README.md](documentation/README.md) — decisions, design,
   features, operations and assumptions.
+- [LICENSE](LICENSE) — MIT code license.
+- [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) — bundled font notices (SIL OFL 1.1).
 - Standards: `../standards`.
 - Migration plan/ADRs: `../apps/assessment/adrs/` and
   `../apps/documentation/work/backend-platform-migration-plan.md`.
