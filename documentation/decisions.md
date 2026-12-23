@@ -34,7 +34,9 @@ Accepted directions from the split ADRs and repo-local decisions.
   open in `platform`/`infrastructure`.
 - Design tokens/fonts consume a tagged exported design artifact with
   version/checksum parity once publishing is implemented; inline copies remain
-  interim.
+  interim. `pnpm check:design-tokens` (in workspace/full verification) checks
+  Studio/Oliumbi dark semantic color tokens against sibling design v0.19;
+  `study` and `cv` token scripts check byte-identical copies.
 - Public site server functions map platform DTOs into the existing view-model
   shapes so UI behavior and copy stay stable during the split.
 - `PLATFORM_TIMEOUT_MS` defaults to 5 seconds so platform outages fail fast on

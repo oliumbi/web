@@ -59,6 +59,7 @@ oliumbi 8004. The full local stack including web containers is
 
 ```powershell
 pnpm check        # Biome style/lint
+pnpm check:design-tokens # Studio/Oliumbi semantic color tokens vs sibling ../design/tokens
 pnpm generate     # i18n messages + generated platform client types
 pnpm typecheck    # generate, workspace type checks, test type checks
 pnpm test         # node:test suite (tests/packages, tests/sites, tests/studio)

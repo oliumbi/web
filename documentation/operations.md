@@ -29,6 +29,7 @@ local-HTTP opt-out; the default is Secure/`__Host-` cookies.
 
 ```powershell
 pnpm check
+pnpm check:design-tokens # requires sibling ../design (or DESIGN_TOKENS_DIR)
 pnpm typecheck
 pnpm test
 pnpm test:coverage   # optional coverage summary over loaded modules

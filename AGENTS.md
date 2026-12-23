@@ -36,5 +36,5 @@ own domain logic, database access, secrets or session state.
   hand-edited; regenerate from the checked-in OpenAPI copy.
 - Static/legal pages must remain available when platform is unavailable.
 - Release tags use `vMAJOR.MINOR.PATCH`.
-- Verification: `pnpm check`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
+- Verification: `pnpm check`, `pnpm check:design-tokens`, `pnpm typecheck`, `pnpm test`, `pnpm build`.
 - Keep a nearby README and `documentation/` page updated with behavior changes.

@@ -19,6 +19,7 @@
     "dev:unclet": "pnpm --filter unclet dev",
     "dev:zelglihof": "pnpm --filter zelglihof dev",
     "fix": "biome check --write",
+    "check:design-tokens": "node scripts/check-design-tokens.mjs",
     "generate": "pnpm --filter @oliumbi/i18n generate && pnpm --filter @oliumbi/platform-client generate",
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "test:coverage": "node --import tsx --test --experimental-test-coverage \"tests/**/*.test.ts\"",
