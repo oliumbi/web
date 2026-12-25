@@ -26,6 +26,7 @@ import { ImageChoice } from "../ui/image-choice";
 import { InlineFeedback } from "../ui/inline-feedback";
 import { LoadingState } from "../ui/loading";
 import { TextField } from "../ui/text-field";
+import { useContentFormImageUpload } from "./content-form";
 import { ImageThumbnail } from "./display";
 
 function ImageAltField({ site, imageId }: { site: SiteId; imageId: string }) {
@@ -158,6 +159,7 @@ export function ImageField({
 }) {
 	const cache = useQueryClient();
 	const list = useServerFn(listAssets);
+	const persistUploadedImage = useContentFormImageUpload();
 	const triggerId = useId();
 	const [open, setOpen] = useState(false);
 	const [uploadOpen, setUploadOpen] = useState(false);
@@ -361,6 +363,7 @@ export function ImageField({
 				onUploaded={async (image) => {
 					cache.setQueryData(["image-asset", site, image.id], image);
 					onChange(image.id);
+					await persistUploadedImage?.(image.id);
 					await cache.invalidateQueries({
 						queryKey: ["assets", site, "images"],
 					});

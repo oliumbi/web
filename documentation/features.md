@@ -20,8 +20,9 @@
   and permission administration, self-service profile/password, notifications
   inbox/preferences, audit trail, traffic, messaging delivery history, asset
   and document library with uploads/visibility/alt/usage/delete, document
-  slots, Jublawoma/Unclet/Zelglihof content CRUD, Zelglihof subscribers and
-  campaigns.
+  slots, Jublawoma/Unclet/Zelglihof content CRUD (uploads from an existing
+  content entry attach and save that entry immediately), Zelglihof subscribers
+  and campaigns.
 
 ## Shared packages
 

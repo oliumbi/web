@@ -1,6 +1,6 @@
 import { m } from "@oliumbi/i18n/messages";
 import { useBlocker } from "@tanstack/react-router";
-import { type ReactNode, useState } from "react";
+import { createContext, type ReactNode, useContext, useState } from "react";
 import { flushSync } from "react-dom";
 import type { z } from "zod";
 import { studioValidationMessage } from "../../model/validation";
@@ -21,6 +21,19 @@ export interface ContentEditor<Row, Input> {
 	initialValues: () => Input;
 	valuesFromRecord: (record: Row) => Input;
 	renderFields: (props: EditorFieldsProps<Input>) => ReactNode;
+}
+
+interface ContentFormImageUpload {
+	// Persist an uploaded image into an existing entry immediately, without
+	// requiring the separate Save action. New entries have no row to update yet.
+	persistUploadedImage: (imageId: string) => Promise<void>;
+}
+
+const ContentFormImageUploadContext =
+	createContext<ContentFormImageUpload | null>(null);
+
+export function useContentFormImageUpload() {
+	return useContext(ContentFormImageUploadContext)?.persistUploadedImage;
 }
 
 export function ContentForm<Row, Input>({
@@ -44,7 +57,7 @@ export function ContentForm<Row, Input>({
 	saved: boolean;
 	sideActions?: ReactNode;
 	dangerActions?: ReactNode;
-	onSave: (values: Input) => void;
+	onSave: (values: Input) => void | Promise<void>;
 	onReload: () => void;
 	onClose: () => void;
 }) {
@@ -77,6 +90,40 @@ export function ContentForm<Row, Input>({
 			return next;
 		});
 	};
+	const validate = (candidate: Input): Input | null => {
+		const result = editor.schema.safeParse(candidate);
+		if (result.success) {
+			setFieldErrors({});
+			setValidation("");
+			return result.data;
+		}
+		const nextErrors: Record<string, string> = {};
+		const unmatched: string[] = [];
+		for (const issue of result.error.issues) {
+			const message = studioValidationMessage(issue);
+			const field = issue.path.length > 0 ? String(issue.path[0]) : "";
+			if (field && !(field in nextErrors)) {
+				nextErrors[field] = message;
+			} else {
+				unmatched.push(message);
+			}
+		}
+		setFieldErrors(nextErrors);
+		setValidation([...new Set(unmatched)].join(" · "));
+		return null;
+	};
+	const persistUploadedImage = async (imageId: string) => {
+		if (record === null) return;
+		// Image uploads from an existing entry are a direct edit of that entry:
+		// update the local field, validate the current values and save at once so
+		// the new image is attached even if the user closes the editor afterwards.
+		const nextValues = { ...values, imageId } as Input;
+		setValues(nextValues);
+		setEdited(true);
+		const parsed = validate(nextValues);
+		if (!parsed) return;
+		await onSave(parsed);
+	};
 	const busy = pending || uploadPending;
 	const failure =
 		validation ||
@@ -99,33 +146,16 @@ export function ContentForm<Row, Input>({
 	}
 
 	return (
-		<>
+		<ContentFormImageUploadContext.Provider value={{ persistUploadedImage }}>
 			<Form
 				noValidate
 				errors={fieldErrors}
 				onSubmit={(event) => {
 					event.preventDefault();
 					if (busy) return;
-					const result = editor.schema.safeParse(values);
-					if (!result.success) {
-						const nextErrors: Record<string, string> = {};
-						const unmatched: string[] = [];
-						for (const issue of result.error.issues) {
-							const message = studioValidationMessage(issue);
-							const field = issue.path.length > 0 ? String(issue.path[0]) : "";
-							if (field && !(field in nextErrors)) {
-								nextErrors[field] = message;
-							} else {
-								unmatched.push(message);
-							}
-						}
-						setFieldErrors(nextErrors);
-						setValidation([...new Set(unmatched)].join(" · "));
-						return;
-					}
-					setFieldErrors({});
-					setValidation("");
-					onSave(result.data);
+					const parsed = validate(values);
+					if (!parsed) return;
+					void onSave(parsed);
 				}}
 			>
 				<FormFields disabled={busy}>
@@ -209,6 +239,6 @@ export function ContentForm<Row, Input>({
 						navigationBlocker.proceed();
 				}}
 			/>
-		</>
+		</ContentFormImageUploadContext.Provider>
 	);
 }

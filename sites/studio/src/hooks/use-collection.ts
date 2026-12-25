@@ -97,16 +97,17 @@ export function useCollection<Row, Input>(
 		record,
 		creating,
 		save,
-		saveRecord: (values: Input) =>
-			save.mutate(
-				{ record, values },
-				{
-					onSuccess: (saved) => {
-						setEditorVersion((version) => version + 1);
-						navigation.showRecord(saved);
-					},
-				},
-			),
+		saveRecord: async (values: Input) => {
+			try {
+				const saved = await save.mutateAsync({ record, values });
+				setEditorVersion((version) => version + 1);
+				navigation.showRecord(saved);
+			} catch {
+				// Error/conflict state is exposed through the save mutation for the
+				// form feedback; keep the returned promise settled so callers such as
+				// image upload do not report a failed upload for a save conflict.
+			}
+		},
 		conflict: save.isError && isUpdateConflict(save.error),
 		reload: async () => {
 			// Reload the record behind the editor and remount it, so the fields

@@ -263,7 +263,10 @@ Studio treats editing content and its images as the main job:
 - **Content forms.** `ImageField` shows the current preview, “Bild ändern” /
   “Bild auswählen” (library picker), “Neues Bild hochladen”, an inline alt-text
   editor for the chosen asset (saves on blur/Enter, updates every list via cache
-  invalidation) and the hint that content uploads are public. The picker
+  invalidation) and the hint that content uploads are public. Uploading a new
+  image from an existing content entry attaches and saves that entry
+  immediately instead of waiting for a separate Save click; new entries keep
+  the selected image locally until creation. The picker
   dialog searches by alt text server-side, shows each image’s alt text (or
   “Alt-Text fehlt”), supports infinite scroll plus a keyboard button, and
   offers “Keine Auswahl” for nullable fields. `/image-meta` failure degrades to
