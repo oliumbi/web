@@ -30,8 +30,9 @@ Accepted directions from the split ADRs and repo-local decisions.
   traffic; platform adds app-level limits with a distinct rate-limit error code
   (`rate.limited`); web maps HTTP 429 or that code to `AppError("rate-limited")`
   and renders a distinct rate-limit page/login message instead of `unavailable`.
-  Platform app-level limits are implemented; Caddy edge limits and trusted
-  client-IP forwarding remain infrastructure extraction work.
+  Platform app-level limits are implemented; Caddy edge limits extracted in
+  `infrastructure/caddy/Caddyfile`, with platform forwarded-header trust
+  disabled because web is the only internal caller (no proxy before Caddy).
 - Design tokens/fonts pin the tagged design artifact: `design.lock.json` pins
   design.oliumbi `v0.19.0` and `tokens/tokens.css` sha256;
   `pnpm check:design-tokens` (in workspace/full verification) verifies the
