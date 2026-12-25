@@ -33,5 +33,10 @@ export const subscriberStatusValues = [
 ] as const;
 export type SubscriberStatus = (typeof subscriberStatusValues)[number];
 
-export const campaignStatusValues = ["draft", "queued"] as const;
+export const campaignStatusValues = [
+	"draft",
+	"queued",
+	"sent",
+	"failed",
+] as const;
 export type CampaignStatus = (typeof campaignStatusValues)[number];

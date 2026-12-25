@@ -9,6 +9,8 @@ export function displayStatus(value: string) {
 		cancelled: m.studio_status_cancelled,
 		draft: m.studio_status_draft,
 		queued: m.studio_status_queued,
+		sent: m.studio_status_sent,
+		failed: m.studio_status_failed,
 		pending: m.studio_status_pending,
 		active: m.studio_status_active,
 		unsubscribed: m.studio_status_unsubscribed,

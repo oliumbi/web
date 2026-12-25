@@ -61,7 +61,7 @@ export function CampaignsView() {
 									{displayStatus(record.status)}
 								</RecordField>
 							</RecordFields>
-							{record.status === "queued" ? (
+							{record.status !== "draft" ? (
 								<CampaignDelivery id={record.id} />
 							) : null}
 						</div>

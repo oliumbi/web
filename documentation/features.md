@@ -22,7 +22,8 @@
   and document library with uploads/visibility/alt/usage/delete, document
   slots, Jublawoma/Unclet/Zelglihof content CRUD (uploads from an existing
   content entry attach and save that entry immediately), Zelglihof subscribers
-  and campaigns.
+  and campaigns (a sent campaign reports queued while deliveries are pending,
+  then sent or failed from its delivery state).
 
 ## Shared packages
 
