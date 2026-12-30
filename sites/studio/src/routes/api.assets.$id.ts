@@ -8,14 +8,14 @@ export const Route = createFileRoute("/api/assets/$id")({
 	server: {
 		handlers: {
 			GET: async ({ params, request }) => {
-				const search = new URL(request.url).searchParams;
-				const site = siteSchema.parse(search.get("site"));
-				const kind = z
-					.enum(["images", "documents"])
-					.parse(search.get("kind") ?? "images");
-				await requireActor(site);
-				const id = idSchema.parse(params.id);
 				try {
+					const search = new URL(request.url).searchParams;
+					const site = siteSchema.parse(search.get("site"));
+					const kind = z
+						.enum(["images", "documents"])
+						.parse(search.get("kind") ?? "images");
+					await requireActor(site);
+					const id = idSchema.parse(params.id);
 					const client = platformForRequest();
 					const result =
 						kind === "images"

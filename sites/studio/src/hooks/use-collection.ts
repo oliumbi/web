@@ -68,6 +68,8 @@ export function useCollection<Row, Input>(
 		enabled: Boolean(recordId && loadRecord && !selectedRecord),
 	});
 	const record = recordId ? (selectedRecord ?? detail.data ?? null) : null;
+	const missingDetail =
+		detail.isError && errorCode(detail.error) === "not-found";
 	const creating = Boolean(create) && selection.mode === "create";
 	const save = useMutation({
 		mutationFn: ({ record, values }: { record: Row | null; values: Input }) => {
@@ -83,7 +85,14 @@ export function useCollection<Row, Input>(
 	const deletion = useMutation({
 		mutationFn: async (record: Row) => {
 			if (!remove) throw new Error("This record cannot be deleted");
-			return remove(record);
+			try {
+				return await remove(record);
+			} catch (error) {
+				// Legacy Studio deletes were idempotent: a stale tab deleting a
+				// row that is already gone still closes the detail view cleanly.
+				if (errorCode(error) === "not-found") return;
+				throw error;
+			}
 		},
 		onSuccess: async (_, removed) => {
 			cache.removeQueries({
@@ -98,15 +107,18 @@ export function useCollection<Row, Input>(
 		creating,
 		save,
 		saveRecord: async (values: Input) => {
-			try {
-				const saved = await save.mutateAsync({ record, values });
-				setEditorVersion((version) => version + 1);
-				navigation.showRecord(saved);
-			} catch {
-				// Error/conflict state is exposed through the save mutation for the
-				// form feedback; keep the returned promise settled so callers such as
-				// image upload do not report a failed upload for a save conflict.
-			}
+			const saved = await save.mutateAsync({ record, values });
+			setEditorVersion((version) => version + 1);
+			navigation.showRecord(saved);
+		},
+		persistRecord: async (values: Input) => {
+			// Immediate image persistence updates the stored record in place so
+			// pending edits in the form are neither saved nor discarded.
+			if (!record || !update) throw new Error("This record cannot be saved");
+			const saved = await update(record, values);
+			cache.setQueryData([...collectionKey, "detail", rowKey(saved)], saved);
+			navigation.showRecord(saved);
+			await cache.invalidateQueries({ queryKey: collectionKey });
 		},
 		conflict: save.isError && isUpdateConflict(save.error),
 		reload: async () => {
@@ -152,9 +164,13 @@ export function useCollection<Row, Input>(
 		editorVersion,
 		inWorkspace: creating || Boolean(recordId),
 		loadingRecord: Boolean(recordId && !selectedRecord && detail.isPending),
-		recordError: Boolean(recordId && !selectedRecord && detail.isError),
+		recordError: Boolean(
+			recordId && !selectedRecord && detail.isError && !missingDetail,
+		),
 		recordMissing: Boolean(
-			recordId && !selectedRecord && detail.isSuccess && !detail.data,
+			recordId &&
+				!selectedRecord &&
+				((detail.isSuccess && !detail.data) || missingDetail),
 		),
 		close: navigation.showList,
 		open: navigation.showRecord,

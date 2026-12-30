@@ -2,7 +2,19 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { proxyPublicImage } from "../../packages/assets/src/public-image.server";
 import { emailSchema } from "../../packages/contracts/src";
+import { timestampSchema } from "../../packages/contracts/src/content-validation";
 import { responsiveSrcSet } from "../../packages/ui/src/responsive-image";
+
+test("timestamp validation accepts whole-minute platform timestamps with seconds", () => {
+	for (const value of [
+		"2026-06-01T07:00:00Z",
+		"2026-06-01T07:00:00.000Z",
+		"2026-06-01T09:00:00+02:00",
+	]) {
+		assert.equal(timestampSchema.safeParse(value).success, true, value);
+	}
+	assert.equal(timestampSchema.safeParse("2026-06-01T07:00Z").success, false);
+});
 
 test("email validation normalizes whitespace before validating", () => {
 	assert.equal(emailSchema.parse("  USER@EXAMPLE.COM  "), "user@example.com");

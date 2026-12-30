@@ -97,6 +97,19 @@ test("document proxy forwards platform errors without leaking bodies", async (co
 	assert.equal(response.headers.get("X-Content-Type-Options"), "nosniff");
 });
 
+test("document proxy preserves a 410 for an assigned hidden document", async (context) => {
+	context.mock.method(
+		globalThis,
+		"fetch",
+		async () => new Response(null, { status: 410 }),
+	);
+	const response = await proxyPublicDocument(
+		new Request("https://example.test/dokumente/join"),
+		id,
+	);
+	assert.equal(response.status, 410);
+});
+
 test("document proxy reports platform outage as 503", async (context) => {
 	context.mock.method(globalThis, "fetch", async () => {
 		throw new TypeError("fetch failed");

@@ -134,6 +134,7 @@ export function Collection<Row, Input = never>({
 		creating,
 		save,
 		saveRecord,
+		persistRecord,
 		conflict,
 		reload,
 		retryRecord,
@@ -222,6 +223,7 @@ export function Collection<Row, Input = never>({
 							sideActions={record ? renderSideActions?.(record) : null}
 							dangerActions={deleteAction}
 							onSave={saveRecord}
+							onPersist={persistRecord}
 							onReload={reload}
 							onClose={close}
 						/>

@@ -30,16 +30,23 @@ Assumptions made while extracting `web` locally from `apps/web`:
   error round-trips, same-origin request checks and degraded/static routes;
   domain integration/concurrency tests live in platform. The suite is grouped by
   ownership under `tests/packages`, `tests/sites` and `tests/studio`; current
-  baseline is 148 tests with built-in Node coverage around 81.4% line / 82.6%
-  branch / 79.5% functions over loaded modules (`pnpm test:coverage`). A full
-  browser E2E harness against live platform is a remaining gap. Manual local
-  smoke verification covered public pages, Studio login/session cookie flow,
-  platform-down degraded pages, static legal pages and asset/login `503`
-  responses.
+  baseline (2026-12-30) is 152 tests with built-in Node coverage around 85.9%
+  line / 82.6% branch / 79.4% functions over loaded modules
+  (`pnpm test:coverage`). Browser smoke (public forms -> Mailpit, Studio
+  login/upload/logout, CSRF 403s, degraded mode) lives in
+  `../infrastructure/scripts/browser-smoke.mjs` and is run by its
+  compose-backed `verify.mjs`; real-provider SMTP and TLS/restore remain
+  test-server rehearsal gates.
 - Platform OpenAPI schema-name collisions (public vs admin product/variant/
   inquiry/promotion/donation responses) were fixed with explicit schema names
   and the web generated types/schema references were regenerated.
 - Generated OpenAPI types use `openapi-typescript` pinned to TypeScript 5.9
   inside `packages/platform-client` because the workspace TypeScript 7 package
   does not expose the compiler API that tool needs.
-- No release tags have been created yet; tags will use `vMAJOR.MINOR.PATCH`.
+- Server-side platform calls forward the validated first Caddy
+  `X-Forwarded-For` value as `X-Forwarded-For` (stripped of control characters,
+  bounded length); platform trusts it only on the private network. Server calls
+  outside a request context omit the header.
+- Release tags use `vMAJOR.MINOR.PATCH`; `v0.1.0` is published pre-release
+  validation only, and the clean immutable launch release is `v1.0.0` at actual
+  go-live (2026-12-30 decision).

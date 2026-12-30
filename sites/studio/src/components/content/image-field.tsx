@@ -11,6 +11,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Images, Upload } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import {
+	deleteAsset,
 	getImageAsset,
 	listAssets,
 	updateImageAlt,
@@ -159,6 +160,7 @@ export function ImageField({
 }) {
 	const cache = useQueryClient();
 	const list = useServerFn(listAssets);
+	const removeAsset = useServerFn(deleteAsset);
 	const persistUploadedImage = useContentFormImageUpload();
 	const triggerId = useId();
 	const [open, setOpen] = useState(false);
@@ -363,7 +365,24 @@ export function ImageField({
 				onUploaded={async (image) => {
 					cache.setQueryData(["image-asset", site, image.id], image);
 					onChange(image.id);
-					await persistUploadedImage?.(image.id);
+					try {
+						await persistUploadedImage?.(image.id);
+					} catch (error) {
+						onChange(value);
+						cache.removeQueries({
+							queryKey: ["image-asset", site, image.id],
+						});
+						// The freshly uploaded image was never attached to the entry:
+						// remove it so a failed save does not leave an orphan behind.
+						try {
+							await removeAsset({
+								data: { site, kind: "images", id: image.id },
+							});
+						} catch {
+							// Best effort; the original save failure still reaches the dialog.
+						}
+						throw error;
+					}
 					await cache.invalidateQueries({
 						queryKey: ["assets", site, "images"],
 					});

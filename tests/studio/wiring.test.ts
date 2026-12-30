@@ -59,12 +59,20 @@ test("every Studio server function applies an authorization middleware", () => {
 	}
 });
 
-test("the Studio asset route checks the actor", () => {
+test("the Studio asset route checks the actor inside handled errors", () => {
 	const route = fs.readFileSync(
 		path.join(studioRoot, "routes", "api.assets.$id.ts"),
 		"utf8",
 	);
-	assert.match(route, /requireActor\(/);
+	const tryAt = route.indexOf("try {");
+	const parseAt = route.indexOf("siteSchema.parse");
+	const actorAt = route.indexOf("requireActor(");
+	const catchAt = route.indexOf("catch (error)");
+	assert.ok(tryAt >= 0 && parseAt > tryAt && actorAt > tryAt);
+	assert.ok(catchAt > actorAt);
+	assert.match(route, /failure\.code === "unauthorized"[\s\S]*\? 401/);
+	assert.match(route, /failure\.code === "forbidden"[\s\S]*\? 403/);
+	assert.match(route, /failure\.code === "validation"[\s\S]*\? 400/);
 });
 
 test("every site configures explicit CSRF request middleware", () => {

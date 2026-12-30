@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@oliumbi/contracts": "workspace:*",
+    "@tanstack/react-start": "catalog:",
     "openapi-fetch": "^0.15.1"
   },
   "devDependencies": {

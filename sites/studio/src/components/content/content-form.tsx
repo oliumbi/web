@@ -46,6 +46,7 @@ export function ContentForm<Row, Input>({
 	sideActions,
 	dangerActions,
 	onSave,
+	onPersist,
 	onReload,
 	onClose,
 }: {
@@ -58,6 +59,7 @@ export function ContentForm<Row, Input>({
 	sideActions?: ReactNode;
 	dangerActions?: ReactNode;
 	onSave: (values: Input) => void | Promise<void>;
+	onPersist: (values: Input) => Promise<unknown>;
 	onReload: () => void;
 	onClose: () => void;
 }) {
@@ -114,15 +116,14 @@ export function ContentForm<Row, Input>({
 	};
 	const persistUploadedImage = async (imageId: string) => {
 		if (record === null) return;
-		// Image uploads from an existing entry are a direct edit of that entry:
-		// update the local field, validate the current values and save at once so
-		// the new image is attached even if the user closes the editor afterwards.
-		const nextValues = { ...values, imageId } as Input;
-		setValues(nextValues);
-		setEdited(true);
+		// Image uploads from an existing entry persist only the stored record with
+		// the new image id; unrelated pending edits stay in the form until Save.
+		const nextValues = { ...editor.valuesFromRecord(record), imageId } as Input;
 		const parsed = validate(nextValues);
-		if (!parsed) return;
-		await onSave(parsed);
+		if (!parsed) throw new Error("The record cannot be saved");
+		await onPersist(parsed);
+		setValues((previous) => ({ ...previous, imageId }));
+		setEdited(true);
 	};
 	const busy = pending || uploadPending;
 	const failure =
@@ -155,7 +156,7 @@ export function ContentForm<Row, Input>({
 					if (busy) return;
 					const parsed = validate(values);
 					if (!parsed) return;
-					void onSave(parsed);
+					void Promise.resolve(onSave(parsed)).catch(() => {});
 				}}
 			>
 				<FormFields disabled={busy}>

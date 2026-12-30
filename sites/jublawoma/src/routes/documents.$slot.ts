@@ -28,6 +28,11 @@ export const Route = createFileRoute("/documents/$slot")({
 							})
 						: new Response(null, { status: 404 });
 				}
+				if (response.status === 410) {
+					// Assigned slot whose document is hidden/deleted: legacy stayed 404
+					// instead of redirecting to the bundled static fallback.
+					return new Response(null, { status: 404 });
+				}
 				return response;
 			},
 		},

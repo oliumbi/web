@@ -31,7 +31,7 @@ export const identity = {
 	listAccounts() {
 		return dataOf(
 			platformForRequest().GET("/api/v1/studio/accounts", {
-				params: { query: { pageable: { size: 100 } } },
+				params: { query: { pageable: { size: 50 } } },
 				querySerializer: { object: { style: "form", explode: true } },
 			}),
 		).then((page) => page.content ?? []);

@@ -1,5 +1,9 @@
 import { AppError } from "@oliumbi/contracts";
-import { createPlatformClient, type PlatformClient } from "./index";
+import {
+	createPlatformClient,
+	forwardedClientAddress,
+	type PlatformClient,
+} from "./index";
 
 const RAW_TIMEOUT_MS = 10_000;
 
@@ -7,11 +11,25 @@ export function platformBaseUrl() {
 	return process.env.PLATFORM_URL ?? "http://localhost:8080";
 }
 
+async function requestClientAddress() {
+	try {
+		// Loaded lazily so non-request consumers (tests/server jobs) can import
+		// this module without evaluating the TanStack request context.
+		const { getRequestHeader } = await import("@tanstack/react-start/server");
+		return forwardedClientAddress(getRequestHeader("x-forwarded-for"));
+	} catch {
+		// Server functions invoked outside a request context (startup/tests)
+		// simply omit the forwarded client identity.
+		return null;
+	}
+}
+
 /** Server-side platform client; public calls pass no token. */
 export function platform(token?: string | null): PlatformClient {
 	return createPlatformClient({
 		baseUrl: platformBaseUrl,
 		token: () => token ?? undefined,
+		clientAddress: requestClientAddress,
 		timeoutMs: Number(process.env.PLATFORM_TIMEOUT_MS ?? 5000),
 	});
 }

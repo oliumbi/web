@@ -22,8 +22,34 @@ export interface ErrorEnvelope {
 export interface PlatformClientOptions {
 	baseUrl: () => string;
 	token?: () => string | null | undefined;
+	clientAddress?: () =>
+		| string
+		| null
+		| undefined
+		| Promise<string | null | undefined>;
 	timeoutMs?: number;
 	fetch?: typeof fetch;
+}
+
+function hasControlCharacter(value: string) {
+	for (const character of value) {
+		const code = character.charCodeAt(0);
+		if (code <= 31 || code === 127) return true;
+	}
+	return false;
+}
+
+export function validClientAddress(raw: string | null | undefined) {
+	const address = raw?.trim();
+	if (!address || address.length > 120 || hasControlCharacter(address))
+		return null;
+	return address;
+}
+
+/** First hop address from Caddy's forwarded header; empty when unavailable. */
+export function forwardedClientAddress(header: string | null | undefined) {
+	if (!header) return null;
+	return validClientAddress(header.split(",")[0]);
 }
 
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -96,6 +122,13 @@ export function createPlatformClient(options: PlatformClientOptions) {
 			return request;
 		},
 	};
+	const clientAddress: Middleware = {
+		async onRequest({ request }) {
+			const address = validClientAddress(await options.clientAddress?.());
+			if (address) request.headers.set("X-Forwarded-For", address);
+			return request;
+		},
+	};
 	const errors: Middleware = {
 		async onResponse({ response }) {
 			if (!response.ok) throw await parseError(response);
@@ -157,7 +190,7 @@ export function createPlatformClient(options: PlatformClientOptions) {
 			}
 		},
 	});
-	client.use(auth, validation, errors);
+	client.use(auth, clientAddress, validation, errors);
 	return client;
 }
 

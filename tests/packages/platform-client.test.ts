@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { AppError } from "../../packages/contracts/src/errors";
-import { createPlatformClient } from "../../packages/platform-client/src";
+import {
+	createPlatformClient,
+	forwardedClientAddress,
+} from "../../packages/platform-client/src";
 
 test("forwards the platform bearer token on server requests", async () => {
 	let seenAuthorization: string | null = null;
@@ -25,6 +28,44 @@ test("forwards the platform bearer token on server requests", async () => {
 	const result = await client.GET("/api/v1/auth/session");
 	assert.equal(result.response.status, 200);
 	assert.equal(seenAuthorization, "Bearer opaque-token");
+});
+
+test("forwards the resolved browser client address to platform", async () => {
+	let seenForwardedFor: string | null = null;
+	const client = createPlatformClient({
+		baseUrl: () => "http://platform.test",
+		clientAddress: () => " 203.0.113.7 ",
+		fetch: async (input) => {
+			seenForwardedFor = new Headers(
+				input instanceof Request ? input.headers : undefined,
+			).get("X-Forwarded-For");
+			return Response.json({ items: [], nextPage: null });
+		},
+	});
+	await client.GET("/api/v1/public/jublawoma/events");
+	assert.equal(seenForwardedFor, "203.0.113.7");
+
+	const omitted = createPlatformClient({
+		baseUrl: () => "http://platform.test",
+		clientAddress: () => "203.0.113.7\r\nInjected: yes",
+		fetch: async (input) => {
+			seenForwardedFor = new Headers(
+				input instanceof Request ? input.headers : undefined,
+			).get("X-Forwarded-For");
+			return Response.json({ items: [], nextPage: null });
+		},
+	});
+	await omitted.GET("/api/v1/public/jublawoma/events");
+	assert.equal(seenForwardedFor, null);
+});
+
+test("extracts only the first valid Caddy forwarded address", () => {
+	assert.equal(forwardedClientAddress("203.0.113.7, 10.0.0.1"), "203.0.113.7");
+	assert.equal(forwardedClientAddress(" 198.51.100.2 "), "198.51.100.2");
+	assert.equal(forwardedClientAddress(""), null);
+	assert.equal(forwardedClientAddress(null), null);
+	assert.equal(forwardedClientAddress("203.0.113.7\r\nX: y"), null);
+	assert.equal(forwardedClientAddress("1".repeat(121)), null);
 });
 
 test("maps platform error envelopes to typed AppError codes", async () => {
