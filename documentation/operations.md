@@ -18,6 +18,9 @@ local-HTTP opt-out; the default is Secure/`__Host-` cookies.
 
 - `PLATFORM_URL` — platform base URL.
 - `PLATFORM_TIMEOUT_MS` — server-side request timeout (default 5000).
+  Production Studio sets 120000 because uploads are processed synchronously by
+  platform (large images/PDFs may take longer than 5s); public sites keep the
+  fast 5s SSR timeout.
 - `STUDIO_SECURE_COOKIES` — defaults to secure; set `false` only locally on HTTP.
 - No database credentials are passed to web containers.
 - Server functions use explicit TanStack CSRF middleware (`src/start.ts`); the

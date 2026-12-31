@@ -47,6 +47,7 @@ Assumptions made while extracting `web` locally from `apps/web`:
   `X-Forwarded-For` value as `X-Forwarded-For` (stripped of control characters,
   bounded length); platform trusts it only on the private network. Server calls
   outside a request context omit the header.
-- Release tags use `vMAJOR.MINOR.PATCH`; `v0.1.0` is published pre-release
-  validation only, and the clean immutable launch release is `v1.0.0` at actual
-  go-live (2026-12-30 decision).
+- Release tags use `vMAJOR.MINOR.PATCH` and never move once published;
+  `v0.1.0` is pre-release validation only. Web stays on immutable `v1.0.0`;
+  the 2026-12-31 cross-review cutover remediation release bumps platform and
+  infrastructure to `v1.0.1`.

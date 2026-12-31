@@ -43,7 +43,9 @@ Accepted directions from the split ADRs and repo-local decisions.
 - Public site server functions map platform DTOs into the existing view-model
   shapes so UI behavior and copy stay stable during the split.
 - `PLATFORM_TIMEOUT_MS` defaults to 5 seconds so platform outages fail fast on
-  SSR.
+  SSR. Production Studio overrides it to 120000ms because image/PDF uploads are
+  processed synchronously by platform and large uploads can exceed 5 seconds;
+  public sites and other SSR calls keep the 5s default.
 - `AppError` identity is structural across the TanStack server-function boundary:
   `isAppError` accepts any `Error` with a known code because Seroval reconstructs
   errors without the class prototype. Wire identity is `code`, not JS class.

@@ -71,7 +71,7 @@ pnpm --filter studio build
 ## Configuration
 
 - `PLATFORM_URL` — platform base URL (default `http://localhost:8080`)
-- `PLATFORM_TIMEOUT_MS` — server-side platform timeout (default `5000`)
+- `PLATFORM_TIMEOUT_MS` — server-side platform timeout (default `5000`; production Studio sets `120000` for synchronous large uploads)
 - `STUDIO_SECURE_COOKIES` — defaults to secure (`__Host-` cookie + `Secure` flag); set `false` only for local HTTP development
 - `ZELGLIHOF_PUBLIC_URL` is only needed by platform email templates, not web
 
