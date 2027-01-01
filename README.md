@@ -6,6 +6,14 @@ persistence, sessions, assets, templates and notifications live in `../platform`
 this repo owns routing, UI, translations, presentation and degraded-mode
 handling.
 
+**Status:** production runs the split stack since the 2027-01-01 cutover with
+web `v1.0.0` / platform `v1.0.1` / infrastructure/Caddy `v1.0.4`; owner
+end-user acceptance passed (sites/media, Studio login/features, uploads,
+real-provider SMTP delivery via forms and Studio) and the post-test backup was
+verified with the production recovery identity. Legacy `apps` artifacts remain
+preserved through stabilization as the rollback line; the production-domain
+DNS-01 renewal smoke check and stabilization cleanup remain.
+
 ## Boundaries
 
 - Browser traffic goes browser → web → platform `/api/v1`; browsers never call

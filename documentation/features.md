@@ -52,6 +52,8 @@
   coverage remain follow-ups. See
   [documentation/work/open-work.md](documentation/work/open-work.md).
 - Production infrastructure (Ansible/Caddy/monitoring/compose) lives in
-  `../infrastructure`; `apps` remains the untouched production rollback line
-  until the test-server rehearsal and cutover. Accepted post-cutover debt:
+  `../infrastructure`; production cut over on 2027-01-01 and owner acceptance
+  passed, while `apps` remains the untouched preserved legacy rollback line
+  through stabilization. Remaining: production-domain DNS-01 renewal smoke
+  check and stabilization cleanup. Accepted post-cutover debt:
   content-validation parity automation and server-side field-error mapping.

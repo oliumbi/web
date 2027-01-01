@@ -2,8 +2,11 @@
 
 Assumptions made while extracting `web` locally from `apps/web`:
 
-- `apps` remains the production reference; no production deployment or cutover
-  happened. Production code/data in `apps` was not changed.
+- Production cut over to the split stack on 2027-01-01 (web `v1.0.0`, platform
+  `v1.0.1`, infrastructure/Caddy `v1.0.4`) and owner end-user acceptance passed
+  the same day (sites/media, Studio login/features, uploads, real-provider SMTP
+  delivery via forms and Studio, post-test backup verified). `apps` remains the
+  untouched preserved legacy rollback line through stabilization.
 - Platform API shapes were designed during the split; web server functions map
   platform DTOs into the existing site view models where the shapes differ, so
   public UI behavior and copy remain stable.
@@ -35,8 +38,10 @@ Assumptions made while extracting `web` locally from `apps/web`:
   (`pnpm test:coverage`). Browser smoke (public forms -> Mailpit, Studio
   login/upload/logout, CSRF 403s, degraded mode) lives in
   `../infrastructure/scripts/browser-smoke.mjs` and is run by its
-  compose-backed `verify.mjs`; real-provider SMTP and TLS/restore remain
-  test-server rehearsal gates.
+  compose-backed `verify.mjs`; the 2026-12-30 test-server rehearsal and the
+  2027-01-01 production cutover/acceptance (including real-provider SMTP
+  delivery) passed, while the production-domain DNS-01 renewal smoke check and
+  stabilization cleanup remain.
 - Platform OpenAPI schema-name collisions (public vs admin product/variant/
   inquiry/promotion/donation responses) were fixed with explicit schema names
   and the web generated types/schema references were regenerated.
@@ -49,5 +54,6 @@ Assumptions made while extracting `web` locally from `apps/web`:
   outside a request context omit the header.
 - Release tags use `vMAJOR.MINOR.PATCH` and never move once published;
   `v0.1.0` is pre-release validation only. Web stays on immutable `v1.0.0`;
-  the 2026-12-31 cross-review cutover remediation release bumps platform and
-  infrastructure to `v1.0.1`.
+  the current production release line is platform `v1.0.1`, web `v1.0.0`,
+  infrastructure/Caddy `v1.0.4` (`v1.0.4` supersedes `v1.0.3` for the cutover
+  fix without moving it), and the 2027-01-01 cutover ran that pairing.

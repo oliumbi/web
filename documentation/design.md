@@ -49,6 +49,8 @@
   typed path/method calls.
 - Additive platform changes require regenerating and committing the schema.
   Platform CI verifies the checked-in spec matches generated `/v3/api-docs`; web
-  CI verifies generated `schema.d.ts` freshness. Breaking changes need a new
-  platform API version and coordinated web update (automated breaking-change
-  comparison remains open work).
+  CI verifies generated `schema.d.ts` freshness. Structural breaking-change
+  comparison runs in `../infrastructure/scripts/openapi-compat.mjs` via
+  workspace-check/verify; breaking changes still need a new platform API
+  version and coordinated web update (explicit base-SHA wiring in platform PR
+  CI remains open).

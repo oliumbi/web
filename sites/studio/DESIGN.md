@@ -2,8 +2,16 @@
 
 This document records how **studio.oliumbi** applies `design.oliumbi` (design
 ADR 0017 and 0018), how the application is organised, and how its common flows
-behave. It is the working reference for Studio changes: when a view or flow
-disagrees with this page, fix the disagreement in the same change.
+behave. It is the working reference for Studio UI/flow changes: when a view or
+flow disagrees with this page, fix the disagreement in the same change.
+
+**Split-ownership note (aligned 2027-01-01):** Studio UI, routing, i18n and
+degraded behavior live in `web`; domain rules, persistence, sessions, assets,
+messaging and PostgreSQL integration tests live in `../platform`; deployment,
+Caddy, monitoring and backups live in `../infrastructure`. References below to
+database implementation details are behavior contracts, not web code
+ownership; current verification numbers live in `../documentation/` and
+`../../standards/verification.md`.
 
 ## 1. Design adoption by principle
 
@@ -311,17 +319,17 @@ not deletable.
 The newsletter workflow is verified for an audience span, not only single
 records:
 
-- `web/tests/integration/newsletter-audience.test.ts` drives **150 addresses**
+- Platform integration tests drive an audience span of **150 addresses**
   through request → confirmation → pending/active/unsubscribed states → two
   campaigns (crossing the 100-recipient batch cursor) → per-recipient
-  unsubscribe tokens and one-click unsubscription from delivered mail. It
+  unsubscribe tokens and one-click unsubscription from delivered mail. This
   proves each active address gets exactly one mail per campaign with its own
   `List-Unsubscribe` URL and that pending, unsubscribed and departed addresses
   receive nothing.
-- Existing suites cover the 205-recipient batch cursor, the exact 500-recipient
-  boundary and refusal above it, pending/active/unsubscribed filtering,
-  concurrent send locking, confirmation expiry/replay and address correction
-  conflicts. Remaining gaps are listed in §8.
+- Existing platform/web suites cover the 205-recipient batch cursor, the exact
+  500-recipient boundary and refusal above it, pending/active/unsubscribed
+  filtering, concurrent send locking, confirmation expiry/replay and address
+  correction conflicts. Remaining gaps are listed in §8.
 
 ### Accounts, roles & notification preferences
 
@@ -347,12 +355,13 @@ explicit per-event channel choices (`in_app`, `email`); absence means both
 channels on. `studio.notification` is the per-account inbox row (site, event,
 entity, entity_id, title, body, created_at, read_at). The
 `studio.notification_recipient` view resolves enabled accounts with
-`studio.admin` or `<event site>.manage` — one row per account/site — and runs
-with owner rights so site services can read recipients without access to
-`identity.account`. The view and both notification tables are scoped by
-row-level security: a site role sees only its own site's recipients and
-preference rows and may insert inbox rows only for its own site, event prefix
-and eligible recipients. The `oliumbi` static role has no notification access.
+`studio.admin` or `<event site>.manage` — one row per account/site — and lets
+site services read recipients without direct access to `identity.account`. The
+frozen V017 schema still contains legacy NOLOGIN site roles and RLS policies,
+but they are not the runtime isolation boundary (the runtime role is DML-only
+across schemas with `studio` membership); application authorization and tests
+enforce site scoping, and schema cleanup retires the legacy roles/RLS. The
+`oliumbi` static role has no notification access.
 
 Each public submission service resolves recipients and dispatches inside the
 same transaction as the submission. `dispatchNotification` bounds the inbox
@@ -389,8 +398,8 @@ read and deep-links to the record (`zelglihof.inquiry`,
 `jublawoma.donation_commitment`). “Alle als gelesen markieren” marks only the
 account’s unread rows in visible sites read. Everything has loading/empty/error/
 retry states and focus returns to the content area on route change. Inbox rows
-age out after 180 days in `housekeep.sh`; the latest 100 visible rows are
-shown without paging.
+age out after 180 days in platform retention (previously host housekeeping);
+the latest 100 visible rows are shown without paging.
 
 ## 4. Stable-space contract
 
@@ -450,19 +459,25 @@ does not motivate changing primitives.
 
 ## 6. Design pass checks & evidence
 
+Current split verification baseline lives in `../documentation/assumptions.md`
+and `../../standards/verification.md`: web 152 tests and platform 388 tests /
+0 skipped (PostgreSQL integration suites) at the 2027-01-01 production release,
+plus workspace browser/Mailpit smoke and production acceptance. The detailed
+bullets below include the original Studio design-pass evidence and the current
+split equivalents.
+
 - TypeScript: `pnpm typecheck` passes all packages/sites/tests.
-- Unit tests: 213 passing (including role catalog, notification event mapping,
-  password validation, image alt fallback/batch/failure handling, navigation
-  deep links, lazy analytics allowlist and route-id collection, visible-site
-  filtering and invalid date/time drafts).
-- Integration tests (PostgreSQL): 104 passing, including 4 notification suites
-  (recipient expansion, channel preferences, dispatch, production grants,
-  max-length bounding, zero-recipient logging and site-role RLS scoping), the
-  150-subscriber newsletter audience lifecycle, the zero-filled/capped traffic
-  summary, max-length legal item/product names and updated inquiry/reservation/
-  donation notification assertions.
-- Java assets tests: `mvn -pl assets -am test` green (alt update, search,
-  public metadata deduplication, authorization endpoint coverage).
+- Web tests: 152 passing (role catalog, notification event mapping, password
+  validation, image alt fallback/batch/failure handling, navigation deep links,
+  lazy analytics allowlist and route-id collection, visible-site filtering and
+  invalid date/time drafts).
+- Platform PostgreSQL integration suites (388 tests / 0 skipped current):
+  notification recipient expansion, channel preferences, dispatch, grants,
+  max-length bounding, zero-recipient logging, the 150-subscriber newsletter
+  audience lifecycle, zero-filled/capped traffic summary, max-length legal
+  item/product names and inquiry/reservation/donation notification flows.
+- Platform asset tests: alt update, search, public metadata deduplication,
+  authorization, variants/storage and usage/delete guards.
 - Playwright (headless Chromium, local stack with PostgreSQL + identity +
   assets + Studio): login copy and 0px layout shift at 320/390/1440; axe
   WCAG 2.0/2.1/2.2 A/AA **0 violations** on login, site overview, audit,
@@ -547,9 +562,10 @@ hint). Root metadata includes canonical and `og:url` for `https://oliumbi.ch/`.
   the canonical asset alt. Asset deletion checks usage and lists references;
   content and document-slot foreign keys use `ON DELETE RESTRICT`.
 - **Newsletter delivery** is tested through queued mail and database state for
-  150+ users; real SMTP fan-out pacing, bounce suppression and explicit retry
-  rules for uncertain sends remain later work (open work). Queued campaigns show
-  aggregate delivery counts and the failed-recipient list from the messaging
-  correlation summary.
+  150+ users; real-provider SMTP delivery from both mailboxes was verified on
+  production via forms and Studio on 2027-01-01, while high-volume fan-out
+  pacing, bounce suppression and explicit retry rules for uncertain sends
+  remain later work (open work). Queued campaigns show aggregate delivery
+  counts and the failed-recipient list from the messaging correlation summary.
 - **Oliumbi.ch** remains a one-page root index; real personal content
   (portfolio/CV/projects/legal pages) is later work.
